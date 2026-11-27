@@ -91,7 +91,7 @@ By the end of this module, you should be able to:
 9. Evaluate a simple first-match firewall rule table and explain implicit deny.
 10. Explain stateful inspection and how it differs from stateless packet filtering.
 11. Identify common firewall limitations and explain why an allowed HTTPS connection does not prove that a downloaded file is safe.
-12. Apply a safe, evidence-based troubleshooting sequence without disrupting other users.
+12. Describe a network problem with evidence (what fails, for whom, what still works) and report it, without changing shared equipment.
 13. Use read-only network commands to inspect local IP configuration, ARP entries, and DNS resolution.
 14. Use browser DevTools to inspect requests, response headers, status codes, and timing information.
 15. Identify a shadowed firewall rule and explain how rule ordering can weaken a security policy.
@@ -1687,7 +1687,7 @@ Try every question, prediction and activity **before** you look here. If your an
 
 <a id="ak-06-x1"></a>
 
-#### Your task
+#### §23 Lab 15.3 — The Shadowed Rule Firewall Challenge
 
 Under the first-match model used in this lab, Rule 0 matches first. It allows TCP traffic from `192.0.2.10` to any destination and any destination port.
 
@@ -1697,13 +1697,45 @@ The firewall stops evaluating the rules for that flow. Rule 2 is never reached, 
 
 <a id="ak-06-x2"></a>
 
-#### Expected reasoning
+#### §24 Lab 15.4 — Reconstruct the Eight-Stage Website Journey
 
 The browser interprets the URL, checks available name information, and obtains an address if necessary. The device then uses the relevant transport and security mechanisms, sends traffic to the next hop, and relies on routers to reach the remote network. The server returns an HTTP response, and the browser processes the response and its related resources to render the page.
 
+<a id="ak-06-x6"></a>
+
+#### §27 Scenario-Based Assessment — Scenario A — DNS or Web Server?
+
+DNS should be investigated first because the hostname lookup is failing while an external IP test succeeds. IP reachability does not prove name resolution is functioning. Record the configured DNS resolver, the exact lookup error, the time of the test, and whether another authorized resolver or device produces the same result. Do not change DNS settings without permission.
+
+<a id="ak-06-x7"></a>
+
+#### §27 Scenario-Based Assessment — Scenario B — HTTPS Is Allowed, but the File Is Malicious
+
+The firewall rule allowed traffic that matched the permitted network flow. HTTPS protects communication in transit, but it does not guarantee that the content is safe. Endpoint protection, application control, secure web filtering, user awareness, least privilege, and timely updates provide additional layers of defense.
+
+<a id="ak-06-x8"></a>
+
+#### §27 Scenario-Based Assessment — Scenario C — A Specific Rule Does Not Work
+
+Check for an earlier broad allow rule that matches the same SSH traffic. Under first-match evaluation, that rule may prevent Rule 8 from being reached. The administrator must also confirm whether the firewall uses first-match ordering or another policy model.
+
+<a id="ak-06-x9"></a>
+
+#### §27 Scenario-Based Assessment — Scenario D — Local Printing Works, but the Web Does Not
+
+The local LAN may still be functioning. Investigate the default gateway, router WAN connection, ISP service, external routing, DNS, and shared firewall policy. Restarting a shared router can disrupt all users and may erase useful evidence without addressing the cause.
+
+<a id="ak-06-h1"></a>
+
+#### Lab 15.5 — Paper case: the portal that will not load
+
+1. **One website on one device**: other laptops reach the portal (card 1), and Leo's laptop reaches other sites (card 2). 2. Printing to `192.168.1.20` proves the Wi-Fi and LAN work; opening `www.bit.edu.cn` proves the router's Internet link and DNS in general work. 3. **DNS name resolution** (stage 3 of the journey) failed for this one name. With identical network settings to everyone else (card 4), the most likely cause is a **typo in the address** (card 3: typed from memory). 4. Check the spelling of the address, or open the portal from the official link. Do **not** restart the shared router, change DNS settings or turn off the firewall. 5. Example: "Since 10:05, only my laptop cannot open portal.lab404.example: the browser says ERR_NAME_NOT_RESOLVED. Other websites and the printer work, and I have checked the spelling."
+
+### C. Knowledge Check
+
 <a id="ak-06-x3"></a>
 
-#### 26. Knowledge Check (Answer key — Questions 1–10)
+#### Knowledge Check (Answer key — Questions 1–10)
 
 1. URL parsing; local cache check; DNS resolution; transport and TLS setup; local LAN hop; WAN routing; server processing and response; browser rendering.
 2. Scheme, hostname, optional port, path, query string, and fragment.
@@ -1718,7 +1750,7 @@ The browser interprets the URL, checks available name information, and obtains a
 
 <a id="ak-06-x4"></a>
 
-#### 26. Knowledge Check (Answer key — Questions 11–20)
+#### Knowledge Check (Answer key — Questions 11–20)
 
 11. NAT commonly translates a private source IP address and, in many home configurations, a source port to a public address and translated port.
 12. MAC addresses are link-layer addresses used for delivery on a particular local link. A router creates a new frame for the next link.
@@ -1733,7 +1765,7 @@ The browser interprets the URL, checks available name information, and obtains a
 
 <a id="ak-06-x5"></a>
 
-#### 26. Knowledge Check (Answer key — Questions 21–30)
+#### Knowledge Check (Answer key — Questions 21–30)
 
 21. Confidentiality restricts who can read information. Authentication verifies identity.
 22. A plain hash can help detect a change if compared with a trusted hash, but it does not authenticate the source by itself.
@@ -1745,37 +1777,6 @@ The browser interprets the URL, checks available name information, and obtains a
 28. Time To First Byte: the time from the start of a request until the first response byte is received.
 29. DNS may be cached and a transport connection may be reused; browser timing labels also vary by protocol and browser.
 30. Time, affected service and device, exact error, scope, IP configuration, DNS result, connectivity tests, DevTools evidence, and steps already attempted.
-
-<a id="ak-06-x6"></a>
-
-#### Scenario A — DNS or Web Server?
-
-DNS should be investigated first because the hostname lookup is failing while an external IP test succeeds. IP reachability does not prove name resolution is functioning. Record the configured DNS resolver, the exact lookup error, the time of the test, and whether another authorized resolver or device produces the same result. Do not change DNS settings without permission.
-
-<a id="ak-06-x7"></a>
-
-#### Scenario B — HTTPS Is Allowed, but the File Is Malicious
-
-The firewall rule allowed traffic that matched the permitted network flow. HTTPS protects communication in transit, but it does not guarantee that the content is safe. Endpoint protection, application control, secure web filtering, user awareness, least privilege, and timely updates provide additional layers of defense.
-
-<a id="ak-06-x8"></a>
-
-#### Scenario C — A Specific Rule Does Not Work
-
-Check for an earlier broad allow rule that matches the same SSH traffic. Under first-match evaluation, that rule may prevent Rule 8 from being reached. The administrator must also confirm whether the firewall uses first-match ordering or another policy model.
-
-<a id="ak-06-x9"></a>
-
-#### Scenario D — Local Printing Works, but the Web Does Not
-
-The local LAN may still be functioning. Investigate the default gateway, router WAN connection, ISP service, external routing, DNS, and shared firewall policy. Restarting a shared router can disrupt all users and may erase useful evidence without addressing the cause.
-
-<a id="ak-06-h1"></a>
-
-#### Lab 15.5 — Paper case: the portal that will not load
-
-1. **One website on one device**: other laptops reach the portal (card 1), and Leo's laptop reaches other sites (card 2). 2. Printing to `192.168.1.20` proves the Wi-Fi and LAN work; opening `www.bit.edu.cn` proves the router's Internet link and DNS in general work. 3. **DNS name resolution** (stage 3 of the journey) failed for this one name. With identical network settings to everyone else (card 4), the most likely cause is a **typo in the address** (card 3: typed from memory). 4. Check the spelling of the address, or open the portal from the official link. Do **not** restart the shared router, change DNS settings or turn off the firewall. 5. Example: "Since 10:05, only my laptop cannot open portal.lab404.example: the browser says ERR_NAME_NOT_RESOLVED. Other websites and the printer work, and I have checked the spelling."
-
 
 ---
 

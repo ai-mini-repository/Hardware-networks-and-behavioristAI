@@ -1369,60 +1369,6 @@ Try every question, prediction and activity **before** you look here. If your an
 
 ### B. Activities, labs and exercises
 
-<a id="ak-02-x1"></a>
-
-#### 16. Knowledge Check — Question 1
-
-**Answer:** Program instructions and data are represented in binary and stored in memory, allowing the same hardware to execute different programs.
-
-<a id="ak-02-x2"></a>
-
-#### 16. Knowledge Check — Question 2
-
-**Answer:** It holds the address of the next instruction to be fetched. Its value changes as instructions execute and may be redirected by branches, jumps, exceptions, or interrupts.
-
-<a id="ak-02-x3"></a>
-
-#### 16. Knowledge Check — Question 3
-
-**Answer:** The ALU performs arithmetic and logical operations. The Control Unit coordinates instruction interpretation and directs the processor's operations.
-
-<a id="ak-02-x4"></a>
-
-#### 16. Knowledge Check — Question 4
-
-**Answer:** Many matrix calculations can be divided into large numbers of similar, independent operations. GPUs are designed to execute many such operations in parallel.
-
-<a id="ak-02-x5"></a>
-
-#### 16. Knowledge Check — Question 5
-
-**Answer:** DRAM stores bits as electrical charge in capacitors. The charge leaks over time, so cells need refresh while power is supplied. Removing power causes the stored contents to be lost.
-
-<a id="ak-02-x6"></a>
-
-#### 16. Knowledge Check — Question 6
-
-**Answer:** SSDs are persistent block-storage devices with much higher access latency and different read/program/erase behavior. RAM is designed for direct, frequent working-memory access.
-
-<a id="ak-02-x7"></a>
-
-#### 16. Knowledge Check — Question 7
-
-**Answer:** A cache miss occurs when requested data is not present in the cache level being checked, so it must be obtained from a lower level of the memory hierarchy.
-
-<a id="ak-02-x8"></a>
-
-#### 16. Knowledge Check — Question 8
-
-**Answer:** No. A soft page fault can be resolved without reading from disk. A hard page fault requires data to be retrieved from backing storage.
-
-<a id="ak-02-x9"></a>
-
-#### 16. Knowledge Check — Question 9
-
-**Answer:** Thrashing occurs when active memory demands exceed available physical memory to such an extent that the system repeatedly moves pages between RAM and backing storage, reducing useful application work.
-
 <a id="ak-02-x10"></a>
 
 #### Exercise A — CPU clock period
@@ -1467,6 +1413,61 @@ Check memory pressure and paging. If the active workload regularly exceeds avail
 
 A GPU is often suitable because the work is highly data-parallel. The CPU may still coordinate the program, prepare data, and handle tasks that are less parallel.
 
+### C. Knowledge Check
+
+<a id="ak-02-x1"></a>
+
+#### Knowledge Check — Question 1
+
+**Answer:** Program instructions and data are represented in binary and stored in memory, allowing the same hardware to execute different programs.
+
+<a id="ak-02-x2"></a>
+
+#### Knowledge Check — Question 2
+
+**Answer:** It holds the address of the next instruction to be fetched. Its value changes as instructions execute and may be redirected by branches, jumps, exceptions, or interrupts.
+
+<a id="ak-02-x3"></a>
+
+#### Knowledge Check — Question 3
+
+**Answer:** The ALU performs arithmetic and logical operations. The Control Unit coordinates instruction interpretation and directs the processor's operations.
+
+<a id="ak-02-x4"></a>
+
+#### Knowledge Check — Question 4
+
+**Answer:** Many matrix calculations can be divided into large numbers of similar, independent operations. GPUs are designed to execute many such operations in parallel.
+
+<a id="ak-02-x5"></a>
+
+#### Knowledge Check — Question 5
+
+**Answer:** DRAM stores bits as electrical charge in capacitors. The charge leaks over time, so cells need refresh while power is supplied. Removing power causes the stored contents to be lost.
+
+<a id="ak-02-x6"></a>
+
+#### Knowledge Check — Question 6
+
+**Answer:** SSDs are persistent block-storage devices with much higher access latency and different read/program/erase behavior. RAM is designed for direct, frequent working-memory access.
+
+<a id="ak-02-x7"></a>
+
+#### Knowledge Check — Question 7
+
+**Answer:** A cache miss occurs when requested data is not present in the cache level being checked, so it must be obtained from a lower level of the memory hierarchy.
+
+<a id="ak-02-x8"></a>
+
+#### Knowledge Check — Question 8
+
+**Answer:** No. A soft page fault can be resolved without reading from disk. A hard page fault requires data to be retrieved from backing storage.
+
+<a id="ak-02-x9"></a>
+
+#### Knowledge Check — Question 9
+
+**Answer:** Thrashing occurs when active memory demands exceed available physical memory to such an extent that the system repeatedly moves pages between RAM and backing storage, reducing useful application work.
 
 ---
 

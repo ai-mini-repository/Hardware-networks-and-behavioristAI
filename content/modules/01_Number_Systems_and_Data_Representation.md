@@ -1065,38 +1065,38 @@ unsigned integer = 65; ASCII character = `A`.
 
 <a id="ak-01-x4"></a>
 
-#### 14. Conceptual Review — Question 1
+#### §14 Conceptual Review — Question 1
 
 Electronic circuits can distinguish two logic ranges more easily and reliably than many closely spaced levels. This provides tolerance to noise and component variation.
 
 <a id="ak-01-x5"></a>
 
-#### 14. Conceptual Review — Question 2
+#### §14 Conceptual Review — Question 2
 
 - Unsigned 8-bit: 0 to 255.
 - Signed 8-bit two's complement: −128 to +127.
 
 <a id="ak-01-x6"></a>
 
-#### 14. Conceptual Review — Question 3
+#### §14 Conceptual Review — Question 3
 
 Unicode defines code points for characters. UTF-8 is one method of encoding those code points into a sequence of bytes.
 
 <a id="ak-01-x7"></a>
 
-#### 14. Conceptual Review — Question 4
+#### §14 Conceptual Review — Question 4
 
 Raster graphics store pixel values in a grid; vector graphics store geometric instructions. Raster is suitable for photographs, while vector is suitable for logos and illustrations that need to scale.
 
 <a id="ak-01-x8"></a>
 
-#### 14. Conceptual Review — Question 5
+#### §14 Conceptual Review — Question 5
 
 Sampling rate determines how often a signal is measured over time. Bit depth determines how many amplitude levels are available to represent each sample.
 
 <a id="ak-01-x9"></a>
 
-#### 14. Conceptual Review — Question 6
+#### §14 Conceptual Review — Question 6
 
 Uncompressed video contains many pixels in every frame and many frames every second. Compression uses similarities within frames and between frames to reduce file size and bandwidth requirements.
 
@@ -1133,7 +1133,6 @@ Bitrate = **2,304 kbps**.
 \]
 
 Approximately **69.12 MB/second**.
-
 
 ---
 

@@ -1635,7 +1635,6 @@ A–3, B–1, C–2, D–5, E–6, F–4.
 27. Encryption (others cannot read the data), integrity (changes are detected) and server authentication through its certificate.
 28. DNS only returns an address. The page is requested later from the web server by HTTP(S).
 
-
 ---
 
 ## 29. Glossary

@@ -1959,7 +1959,7 @@ Try every question, prediction and activity **before** you look here. If your an
 
 <a id="ak-07-x1"></a>
 
-#### Scenario
+#### §32 Lab 18.1 — Identify the Agent, Environment, State, Action, and Reward
 
 - **Agent:** the robot's decision-making policy or control algorithm.
 - **Environment:** warehouse layout, obstacles, robot dynamics, and task rules under the chosen model boundary.
@@ -1972,7 +1972,7 @@ Try every question, prediction and activity **before** you look here. If your an
 
 <a id="ak-07-x2"></a>
 
-#### 33. Lab 18.2 — Calculate a Q-Learning Update
+#### §33 Lab 18.2 — Calculate a Q-Learning Update
 
 **Step 1 — Target**
 
@@ -2000,7 +2000,7 @@ Therefore:
 
 <a id="ak-07-x3"></a>
 
-#### 34. Lab 18.3 — Compare Exploration and Exploitation
+#### §34 Lab 18.3 — Compare Exploration and Exploitation
 
 1. Down has the highest Q-value, 5.0.
 2. The agent always selects a greedy action.
@@ -2009,7 +2009,7 @@ Therefore:
 
 <a id="ak-07-x4"></a>
 
-#### Scenario
+#### §35 Lab 18.4 — Diagnose a Poor Reward Function
 
 The robot is maximizing the reward it receives. Since every meter traveled earns +1 and delivery provides no additional benefit, continuous movement is rewarded more strongly than completing the task.
 
@@ -2017,9 +2017,35 @@ The encoded reward does not match the intended objective.
 
 A revised design could provide a substantial positive reward for successful delivery, penalize unnecessary movement or delay, and include appropriate penalties or constraints for unsafe collisions. The revised design should be tested to ensure it does not create another unintended shortcut.
 
+<a id="ak-07-x8"></a>
+
+#### §37 Scenario-Based Assessment — Scenario A — The Agent Keeps Hitting a Wall
+
+The state should identify the agent's position and enough environment information to determine which moves are valid. A negative reward for wall collisions can discourage repeated attempts. If the agent uses an exploratory policy, it may still occasionally select a random action that hits a wall.
+
+<a id="ak-07-x9"></a>
+
+#### §37 Scenario-Based Assessment — Scenario B — A Delayed Reward
+
+This illustrates temporal credit assignment. Discounted future value allows the agent to update an earlier action based on the estimated value of the next state. Repeated episodes provide more experience and allow value estimates to propagate across the route.
+
+<a id="ak-07-x10"></a>
+
+#### §37 Scenario-Based Assessment — Scenario C — A Greedy Agent Finds a Long Route
+
+The agent may be exploiting too early. Epsilon-greedy exploration gives it opportunities to test alternative actions and discover shorter routes. If epsilon remains too high during evaluation, the agent may continue choosing random actions even after learning a good policy.
+
+<a id="ak-07-x11"></a>
+
+#### §37 Scenario-Based Assessment — Scenario D — The State Is Missing Important Information
+
+Position alone may not be sufficient because obstacle positions and velocities affect future transitions. The state model may need to include obstacle information. If the robot cannot observe that information directly, the task may be partially observable and require state estimation or a belief-state approach.
+
+### C. Knowledge Check
+
 <a id="ak-07-x5"></a>
 
-#### 36. Knowledge Check (Answer key — Questions 1–10)
+#### Knowledge Check (Answer key — Questions 1–10)
 
 1. Actions followed by satisfying consequences tend to become more likely in similar situations; actions followed by unsatisfying consequences tend to become less likely.
 2. Learning in which voluntary behavior is influenced by its consequences.
@@ -2034,7 +2060,7 @@ A revised design could provide a substantial positive reward for successful deli
 
 <a id="ak-07-x6"></a>
 
-#### 36. Knowledge Check (Answer key — Questions 11–20)
+#### Knowledge Check (Answer key — Questions 11–20)
 
 11. It assigns numerical feedback to states, actions, or transitions.
 12. The probability of reaching next state \(s'\) from state \(s\) after taking action \(a\).
@@ -2049,7 +2075,7 @@ A revised design could provide a substantial positive reward for successful deli
 
 <a id="ak-07-x7"></a>
 
-#### 36. Knowledge Check (Answer key — Questions 21–30)
+#### Knowledge Check (Answer key — Questions 21–30)
 
 21. \(Q(s,a)\leftarrow Q(s,a)+\alpha[r+\gamma\max_{a'}Q(s',a')-Q(s,a)]\), with appropriate terminal-state handling.
 22. How strongly new information changes the old estimate.
@@ -2061,31 +2087,6 @@ A revised design could provide a substantial positive reward for successful deli
 28. Tabular Q-Learning stores explicit values; DQN uses a neural network to approximate Q-values.
 29. Value-based, policy-based, actor–critic, and model-based.
 30. The agent optimizes the encoded reward, which may not fully represent the designer's real objective.
-
-<a id="ak-07-x8"></a>
-
-#### Scenario A — The Agent Keeps Hitting a Wall
-
-The state should identify the agent's position and enough environment information to determine which moves are valid. A negative reward for wall collisions can discourage repeated attempts. If the agent uses an exploratory policy, it may still occasionally select a random action that hits a wall.
-
-<a id="ak-07-x9"></a>
-
-#### Scenario B — A Delayed Reward
-
-This illustrates temporal credit assignment. Discounted future value allows the agent to update an earlier action based on the estimated value of the next state. Repeated episodes provide more experience and allow value estimates to propagate across the route.
-
-<a id="ak-07-x10"></a>
-
-#### Scenario C — A Greedy Agent Finds a Long Route
-
-The agent may be exploiting too early. Epsilon-greedy exploration gives it opportunities to test alternative actions and discover shorter routes. If epsilon remains too high during evaluation, the agent may continue choosing random actions even after learning a good policy.
-
-<a id="ak-07-x11"></a>
-
-#### Scenario D — The State Is Missing Important Information
-
-Position alone may not be sufficient because obstacle positions and velocities affect future transitions. The state model may need to include obstacle information. If the robot cannot observe that information directly, the task may be partially observable and require state estimation or a belief-state approach.
-
 
 ---
 

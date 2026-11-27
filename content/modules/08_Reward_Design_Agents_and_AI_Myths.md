@@ -1505,7 +1505,7 @@ Try every question, prediction and activity **before** you look here. If your an
 
 <a id="ak-08-x1"></a>
 
-#### Scenario
+#### §20 Lab 19.1 — Diagnose a Reward-Hacking Cleaning Robot
 
 1. Intended objective: remove dirt from the room and dispose of it properly.
 2. Proxy reward: visible dust in the camera image.
@@ -1515,7 +1515,7 @@ Try every question, prediction and activity **before** you look here. If your an
 
 <a id="ak-08-x2"></a>
 
-#### 21. Lab 19.2 — Compare Four Reward Designs
+#### §21 Lab 19.2 — Compare Four Reward Designs
 
 **1. Six-step route**
 
@@ -1541,7 +1541,7 @@ The step penalty makes longer routes less attractive. The wall penalty makes col
 
 <a id="ak-08-x3"></a>
 
-#### 22. Lab 20.1 — Rule-Based or Learning Agent?
+#### §22 Lab 20.1 — Rule-Based or Learning Agent?
 
 | System | Classification |
 |---|---|
@@ -1554,7 +1554,7 @@ The step penalty makes longer routes less attractive. The wall penalty makes col
 
 <a id="ak-08-x4"></a>
 
-#### Scenario
+#### §23 Lab 20.2 — Design a Hybrid Safety Shield
 
 1. The policy proposes moving forward at 0.8 m/s.
 2. The safety rule overrides the proposed action and commands a stop.
@@ -1564,7 +1564,7 @@ The step penalty makes longer routes less attractive. The wall penalty makes col
 
 <a id="ak-08-x5"></a>
 
-#### 24. Lab 21.1 — Analyze the CoastRunners Failure
+#### §24 Lab 21.1 — Analyze the CoastRunners Failure
 
 1. Finish the race quickly.
 2. In-game score from hitting targets.
@@ -1574,16 +1574,18 @@ The step penalty makes longer routes less attractive. The wall penalty makes col
 
 <a id="ak-08-x6"></a>
 
-#### 25. Lab 21.2 — Evaluate a Sim-to-Real Policy
+#### §25 Lab 21.2 — Evaluate a Sim-to-Real Policy
 
 1. The sim-to-real gap is the difference between simulated conditions and real-world conditions.
 2. Friction, actuator response, mass, sensor noise, and latency are possible causes.
 3. Domain randomization trains the policy across varied simulated conditions, making it less dependent on one exact setup.
 4. Simulation cannot perfectly represent every real-world effect, so physical validation is necessary before deployment.
 
+### C. Knowledge Check
+
 <a id="ak-08-x7"></a>
 
-#### 26. Knowledge Check (Answer key — Questions 1–10)
+#### Knowledge Check (Answer key — Questions 1–10)
 
 1. A function that assigns numerical feedback to states, actions, or transitions.
 2. The intended objective is the real outcome desired; the proxy is a measurable signal used to approximate it.
@@ -1598,7 +1600,7 @@ The step penalty makes longer routes less attractive. The wall penalty makes col
 
 <a id="ak-08-x8"></a>
 
-#### 26. Knowledge Check (Answer key — Questions 11–20)
+#### Knowledge Check (Answer key — Questions 11–20)
 
 11. A repeatable behavior that generates reward repeatedly and may become more attractive than task completion.
 12. Adding intermediate reward signals to guide learning.
@@ -1613,7 +1615,7 @@ The step penalty makes longer routes less attractive. The wall penalty makes col
 
 <a id="ak-08-x9"></a>
 
-#### 26. Knowledge Check (Answer key — Questions 21–30)
+#### Knowledge Check (Answer key — Questions 21–30)
 
 21. The shield reasons using a model; missing or inaccurate safety-relevant information can invalidate the guarantee.
 22. The difference between simulated and real-world conditions.
@@ -1625,7 +1627,6 @@ The step penalty makes longer routes less attractive. The wall penalty makes col
 28. The agent may exploit the reward function or optimize a proxy that does not match the real objective.
 29. Task success rate, completion time, collision rate, energy use, coverage, and robustness are examples.
 30. The table stores values for its encoded states and does not automatically infer how a changed layout should be handled.
-
 
 ---
 

@@ -1591,78 +1591,6 @@ Try every question, prediction and activity **before** you look here. If your an
 
 ### B. Activities, labs and exercises
 
-<a id="ak-03-x1"></a>
-
-#### 23. Knowledge Check — Question 1
-
-**Answer:** The processor has a hardware-defined reset starting point and can execute platform firmware stored in non-volatile memory. Firmware performs early initialization and launches the OS boot path.
-
-<a id="ak-03-x2"></a>
-
-#### 23. Knowledge Check — Question 2
-
-**Answer:** Power-On Self-Test. It is a common term for early firmware startup checks and initialization. The exact checks vary by platform.
-
-<a id="ak-03-x3"></a>
-
-#### 23. Knowledge Check — Question 3
-
-**Answer:** The firmware Boot Manager selects and launches a boot option. The OS bootloader performs operating-system-specific loading and preparation.
-
-<a id="ak-03-x4"></a>
-
-#### 23. Knowledge Check — Question 4
-
-**Answer:** On a typical UEFI installation, it is a FAT-formatted partition that contains EFI boot applications and related boot files.
-
-<a id="ak-03-x5"></a>
-
-#### 23. Knowledge Check — Question 5
-
-**Answer:** No. Secure Boot validates early boot software according to firmware trust policy. Full-disk encryption is a separate protection mechanism.
-
-<a id="ak-03-x6"></a>
-
-#### 23. Knowledge Check — Question 6
-
-**Answer:** No. A computer can load an installed operating system from local storage without internet access. Network booting and online sign-in or services are separate cases.
-
-<a id="ak-03-x7"></a>
-
-#### 23. Knowledge Check — Question 7
-
-**Answer:** A program is stored instructions and resources. A process is a running instance with an address space, resources, and at least one thread.
-
-<a id="ak-03-x8"></a>
-
-#### 23. Knowledge Check — Question 8
-
-**Answer:** The scheduler selects runnable threads for execution. A process is a resource container; its threads are the entities that are scheduled.
-
-<a id="ak-03-x9"></a>
-
-#### 23. Knowledge Check — Question 9
-
-**Answer:** A controlled interface through which an application requests a service from the operating-system kernel, such as file I/O or process management.
-
-<a id="ak-03-x10"></a>
-
-#### 23. Knowledge Check — Question 10
-
-**Answer:** Not necessarily. Data may first be accepted into an OS or device cache. Stronger durability may require flush or synchronization operations, depending on the API and storage stack.
-
-<a id="ak-03-x11"></a>
-
-#### 23. Knowledge Check — Question 11
-
-**Answer:** Its executable code and required local resources are available on local storage. The OS can load and run it without contacting a remote server.
-
-<a id="ak-03-x12"></a>
-
-#### 23. Knowledge Check — Question 12
-
-**Answer:** Local saving uses local file-system and storage services. Cloud synchronization also requires the network interface, network connection, DNS/routing, authentication, and a reachable remote service.
-
 <a id="ak-03-x13"></a>
 
 #### Exercise A — Identify the boot stage
@@ -1699,6 +1627,79 @@ Local file saving uses the local OS and storage stack. Cloud synchronization req
 
 Not from the success result alone. Data may have been buffered by the OS or device. Applications that require stronger durability must use appropriate synchronization or flush operations, and the file system and device must honor those requests.
 
+### C. Knowledge Check
+
+<a id="ak-03-x1"></a>
+
+#### Knowledge Check — Question 1
+
+**Answer:** The processor has a hardware-defined reset starting point and can execute platform firmware stored in non-volatile memory. Firmware performs early initialization and launches the OS boot path.
+
+<a id="ak-03-x2"></a>
+
+#### Knowledge Check — Question 2
+
+**Answer:** Power-On Self-Test. It is a common term for early firmware startup checks and initialization. The exact checks vary by platform.
+
+<a id="ak-03-x3"></a>
+
+#### Knowledge Check — Question 3
+
+**Answer:** The firmware Boot Manager selects and launches a boot option. The OS bootloader performs operating-system-specific loading and preparation.
+
+<a id="ak-03-x4"></a>
+
+#### Knowledge Check — Question 4
+
+**Answer:** On a typical UEFI installation, it is a FAT-formatted partition that contains EFI boot applications and related boot files.
+
+<a id="ak-03-x5"></a>
+
+#### Knowledge Check — Question 5
+
+**Answer:** No. Secure Boot validates early boot software according to firmware trust policy. Full-disk encryption is a separate protection mechanism.
+
+<a id="ak-03-x6"></a>
+
+#### Knowledge Check — Question 6
+
+**Answer:** No. A computer can load an installed operating system from local storage without internet access. Network booting and online sign-in or services are separate cases.
+
+<a id="ak-03-x7"></a>
+
+#### Knowledge Check — Question 7
+
+**Answer:** A program is stored instructions and resources. A process is a running instance with an address space, resources, and at least one thread.
+
+<a id="ak-03-x8"></a>
+
+#### Knowledge Check — Question 8
+
+**Answer:** The scheduler selects runnable threads for execution. A process is a resource container; its threads are the entities that are scheduled.
+
+<a id="ak-03-x9"></a>
+
+#### Knowledge Check — Question 9
+
+**Answer:** A controlled interface through which an application requests a service from the operating-system kernel, such as file I/O or process management.
+
+<a id="ak-03-x10"></a>
+
+#### Knowledge Check — Question 10
+
+**Answer:** Not necessarily. Data may first be accepted into an OS or device cache. Stronger durability may require flush or synchronization operations, depending on the API and storage stack.
+
+<a id="ak-03-x11"></a>
+
+#### Knowledge Check — Question 11
+
+**Answer:** Its executable code and required local resources are available on local storage. The OS can load and run it without contacting a remote server.
+
+<a id="ak-03-x12"></a>
+
+#### Knowledge Check — Question 12
+
+**Answer:** Local saving uses local file-system and storage services. Cloud synchronization also requires the network interface, network connection, DNS/routing, authentication, and a reachable remote service.
 
 ---
 

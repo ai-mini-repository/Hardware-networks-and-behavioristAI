@@ -1481,7 +1481,6 @@ Because the second `INP` replaces the value in the accumulator. Storing the firs
 19. An open application is often idle, waiting for user input or for I/O. Waiting threads do not use the CPU, so utilisation falls even though the application is still open.
 20. The CPU may be busy because it is waiting on or compensating for other parts (for example paging when RAM is full), and storage, memory, GPU or network may also limit the task. Evidence from the whole data path is needed before blaming the CPU.
 
-
 ---
 
 ## 23. Glossary
