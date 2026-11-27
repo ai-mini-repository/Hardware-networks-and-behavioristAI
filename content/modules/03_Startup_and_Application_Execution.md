@@ -5,14 +5,72 @@
 
 ---
 
+## 🚦 Start Here — How to Use This Module
+
+This module is part of **The Chronicles of Lab 404** by Team Whoisosy. It is the detailed Markdown source behind our Study Guide, Test Bank, slides and videos. New here? Read [`00_Start_Here_Module_Overview.md`](../00_Start_Here_Module_Overview.md) first.
+
+| | |
+|---|---|
+| **Topics** | 5 · From power-on to sign-in · 6 · From program file to running process |
+| **Time** | about 3.5 hours for the core route (+1.5 hours optional) |
+| **Before you start** | Modules 01–02 (CPU, RAM, storage). |
+| **You need** | Paper and pencil. Do not change any firmware (UEFI) settings on a real computer. |
+| **Same ideas in our other resources** | Study Guide Case Files A5–A6 · Slides 25–29 · Video 02 *The Stutter*, 4:02–6:28 (startup relay); Topic 6 is not covered in the videos · Test Bank questions tagged [A5], [A6], [A4 · A6] |
+
+**How each topic works.** Every topic follows the same five steps:
+
+1. 🧪 **Story:** a short Lab 404 case with Dr. Ada Lin, Byte and Inspector Ping sets the problem.
+2. ✍️ **Predict:** write down your best guess *before* reading on.
+3. 📖 **Learn:** short explanations, figures and worked examples.
+4. ✋ **Do:** a checkpoint, activity or lab.
+5. ✅ **Check:** compare with the [Answer Key](#answer-key-module-03) at the end of the module. Answers are never placed directly under the questions.
+
+**Core route and optional sections.** Sections marked ⭐ *Going further* are optional extensions for curious learners. You can skip them: they are not needed for the checkpoints, the Study Guide or the Test Bank.
+
+### Learning path
+
+| Section | Type |
+|---|---|
+| **[Topic 5 — From Power-On to Sign-In](#topic-5--from-power-on-to-sign-in)** | |
+| [1. The Bootstrapping Paradox](#1-the-bootstrapping-paradox) | 📖 Learn |
+| [2. The Five-Stage Startup Relay](#2-the-five-stage-startup-relay) | 📖 Learn |
+| [3. Stage 1 — Power-On and the CPU Reset Vector](#3-stage-1--power-on-and-the-cpu-reset-vector) | 📖 Learn |
+| [4. Stage 2 — Platform Firmware, UEFI, Legacy BIOS, and POST](#4-stage-2--platform-firmware-uefi-legacy-bios-and-post) | 📖 Learn |
+| [5. UEFI Initialization Phases](#5--uefi-initialization-phases) | ⭐ Optional |
+| [6. Stage 3 — Firmware Boot Manager vs. OS Bootloader](#6-stage-3--firmware-boot-manager-vs-os-bootloader) | 📖 Learn |
+| [7. Stage 4 — Operating-System Loader, Kernel, and Drivers](#7-stage-4--operating-system-loader-kernel-and-drivers) | 📖 Learn |
+| [8. Stage 5 — Services, Sign-In, and the Desktop](#8-stage-5--services-sign-in-and-the-desktop) | 📖 Learn |
+| [9. UEFI Secure Boot and the Chain of Trust](#9-uefi-secure-boot-and-the-chain-of-trust) | 📖 Learn |
+| [10. Network Booting: PXE and UEFI Network Boot](#10--network-booting-pxe-and-uefi-network-boot) | ⭐ Optional |
+| [11. Evidence-Based Startup Troubleshooting](#11--evidence-based-startup-troubleshooting) | ⭐ Optional |
+| **[Topic 6 — From a Program File to an Interactive Process](#topic-6--from-a-program-file-to-an-interactive-process)** | |
+| [12. The Moment You Double-Click an Icon](#12-the-moment-you-double-click-an-icon) | 📖 Learn |
+| [13. Stage 1 — User Input and the Launch Request](#13-stage-1--user-input-and-the-launch-request) | 📖 Learn |
+| [14. Stage 2 — Process Creation and Virtual Address Space](#14-stage-2--process-creation-and-virtual-address-space) | 📖 Learn |
+| [15. Stage 3 — Loading Executable Code and Starting Threads](#15-stage-3--loading-executable-code-and-starting-threads) | 📖 Learn |
+| [16. Stage 4 — CPU Scheduling and the Interactive Loop](#16-stage-4--cpu-scheduling-and-the-interactive-loop) | 📖 Learn |
+| [17. Stage 5 — Saving a File: From Application Buffer to Persistent Storage](#17-stage-5--saving-a-file-from-application-buffer-to-persistent-storage) | 📖 Learn |
+| [18. Stage 6 — Closing and Reopening the Application](#18-stage-6--closing-and-reopening-the-application) | 📖 Learn |
+| [19. Local Execution vs. Network Activity](#19-local-execution-vs-network-activity) | ✋ Do |
+| [20. Activity: Order and Explore the Boot Sequence](#20-activity-order-and-explore-the-boot-sequence) | ✋ Do |
+| [21. Activity: Which Stage Failed? (Paper Case)](#21-activity-which-stage-failed-paper-case) | ✋ Do |
+| [22. Activity: Explain the Application Lifecycle](#22-activity-explain-the-application-lifecycle) | ✋ Do |
+| [23. Knowledge Check](#23-knowledge-check) | ✅ Review |
+| [24. Calculation and Scenario Exercises](#24-calculation-and-scenario-exercises) | ✋ Do |
+| [25. Practical Tools for Observing Processes and Startup](#25--practical-tools-for-observing-processes-and-startup) | ⭐ Optional |
+| [26. Final Summary](#26-final-summary) | ✅ Review |
+| [✅ Answer Key — Module 03](#-answer-key--module-03) | ✅ Check |
+| [27. Glossary](#27-glossary) | ✅ Review |
+| [28. References and Image Credits](#28-references-and-image-credits) | ✅ Review |
+
+---
+
 ## 🧭 Learning Roadmap
 
 | Module information | Details |
 |---|---|
 | Module | 03 — How a Computer Starts Up & Application Execution |
 | Topics | Topic 5: Power-on to sign-in; Topic 6: Opening and using an application |
-| Estimated study time | 2.5–3.5 hours, including the interactive activities |
-| Prerequisites | Basic computer components, CPU operation, RAM, storage, and the memory hierarchy |
 | Main question | How does a powered-off computer become a usable system, and how does an application become an executing process? |
 
 ### 🎯 Learning Objectives
@@ -57,6 +115,18 @@ flowchart TD
 # PART I — HOW A COMPUTER STARTS UP
 
 # Topic 5 — From Power-On to Sign-In
+
+> 🧪 **Lab 404 Case File A5 · 45 min**  
+> *How can a computer load its operating system, when loading software needs software to already be running?*
+>
+> **Byte:** When I wake up, my RAM is empty. To load my operating system I need a program... but programs live in the operating system. How do I ever start?
+>
+> **Dr. Ada Lin:** That puzzle is called **bootstrapping**, from "pulling yourself up by your bootstraps". The answer is a small program that is *never* erased: firmware, stored in a flash chip on the motherboard.
+>
+> ✍️ **Predict first.** The power light on a laptop turns on, the fans spin, but the screen stays black. Has the operating system started yet? What is your evidence?
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-03-t5).
+
 
 ## 1. The Bootstrapping Paradox
 
@@ -201,6 +271,11 @@ POST is not one universal test with an identical checklist on every PC. Some che
 
 A system may communicate a hardware problem using:
 
+![Lab 404's POST screen](../images/post-no-boot-device.png)
+
+*Figure 3.1 — Lab 404's POST screen: the firmware has checked the hardware, but it cannot find a bootable disk, so stage 3 of the startup relay fails.*
+
+
 - beep patterns;
 - diagnostic LEDs;
 - a two-digit or multi-digit motherboard code display;
@@ -211,7 +286,7 @@ The meaning of a beep or LED pattern is manufacturer- and model-specific. Always
 
 ![UEFI boot priority menu](../images/uefi-setup-screen.jpg)
 
-*Figure 3.1 — A UEFI firmware setup screen (recreated by Team Whoisosy): the boot priority list tells the firmware which device to try first; Secure Boot is enabled.*
+*Figure 3.2 — A UEFI firmware setup screen (recreated by Team Whoisosy): the boot priority list tells the firmware which device to try first; Secure Boot is enabled.*
 
 ---
 
@@ -622,11 +697,38 @@ The firmware has progressed far enough to display its interface and attempt boot
 
 The local boot sequence has reached the user interface. The issue may be Wi-Fi, Ethernet, DNS, a proxy, firewall rules, or the remote service. Reinstalling the operating system is not the first logical response.
 
+
+### ✋ Checkpoint — Topic 5 (Case File A5)
+
+Answer from memory first, then check the [Answer Key](#ak-03-t5).
+
+1. Where is the firmware stored, and why can't it be stored in RAM?
+2. What is the difference between the bootloader and the kernel?
+3. Does a successful POST prove that the OS kernel has loaded?
+
+**Remember:**
+
+- Startup is a chain: power → firmware (UEFI, POST) → boot manager/bootloader → kernel and drivers → sign-in.
+- Firmware lives in non-volatile flash on the motherboard, which solves the bootstrapping problem.
+- Secure Boot verifies startup software signatures; it is not antivirus and not your login.
+
 ---
 
 # PART II — WHAT HAPPENS WHEN YOU OPEN AN APPLICATION?
 
 # Topic 6 — From a Program File to an Interactive Process
+
+> 🧪 **Lab 404 Case File A6 · 40 min**  
+> *What really happens between your double-click and the moment the window appears? And where does your typing live until you save?*
+>
+> **Byte:** I double-clicked the text editor and the window popped up. So the whole program jumped into my RAM at once, right?
+>
+> **Dr. Ada Lin:** Not quite. The operating system builds a new process and loads only what is needed to start. The rest is fetched from storage later, page by page, when it is actually used.
+>
+> ✍️ **Predict first.** After the editor window appears, is the CPU finished with the program? What do you think the CPU does while you are typing slowly?
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-03-t6).
+
 
 ## 12. The Moment You Double-Click an Icon
 
@@ -845,7 +947,7 @@ This is not a universal physical arrangement. Address-space direction, region pl
 
 ![Typical user-space process memory layout](../images/process-in-ram.png)
 
-*Figure 3.2 — A process in RAM. Your unsaved text lives in the heap, which is volatile; only an explicit save writes it to the SSD.*
+*Figure 3.3 — A process in RAM. Your unsaved text lives in the heap, which is volatile; only an explicit save writes it to the SSD.*
 
 ---
 
@@ -1075,6 +1177,21 @@ flowchart LR
 ```
 
 A local application can run even if the internet is disconnected. Only functions that depend on a remote service will fail or become unavailable.
+
+
+### ✋ Checkpoint — Topic 6 (Case File A6)
+
+Answer from memory first, then check the [Answer Key](#ak-03-t6).
+
+1. What is the difference between a program and a process?
+2. Your editor shows 0.2 % CPU and 180 MB memory while you think. What is it doing?
+3. Why might a cloud document survive a power cut even if you never pressed Save?
+
+**Remember:**
+
+- A program is a file; a process is a running program with a PID, memory and CPU time.
+- The OS creates the process; pages are loaded from storage when needed (demand paging).
+- Typing changes RAM; saving writes to storage; autosave and cloud sync save copies for you.
 
 ---
 
@@ -1454,6 +1571,24 @@ mindmap
 
 Try every question, prediction and activity **before** you look here. If your answer differs, reread the section the answer points to.
 
+### A. Predictions and checkpoints
+
+<a id="ak-03-t5"></a>
+
+#### Topic 5 · Case File A5 — prediction and checkpoint
+
+**Prediction (A5).** **No.** Power and fans only prove stage 1 (and maybe part of stage 2). Without anything on screen, we cannot say firmware finished POST, let alone that the OS started.
+
+**Checkpoint (A5).** 1. In a flash chip on the motherboard; RAM is volatile and empty at power-on, so it cannot hold the first program. 2. The bootloader is a small program whose job is to load the kernel; the kernel is the core of the OS that keeps running and manages hardware, memory and processes. 3. **No.** POST happens in stage 2; the kernel loads in stage 4.
+
+<a id="ak-03-t6"></a>
+
+#### Topic 6 · Case File A6 — prediction and checkpoint
+
+**Prediction (A6).** No. The CPU's main job for the editor is short bursts of work. During startup CPU % spikes; while you type slowly it is idle most of the time and wakes up for each key-press interrupt.
+
+**Checkpoint (A6).** 1. A program is a file on storage; a process is an instance of it running, with its own memory, PID and CPU time. 2. Waiting for input. It holds your document in RAM but has no work for the CPU right now. 3. The app sent your changes over the network to a server, which saved them on its own storage.
+
 ### B. Activities, labs and exercises
 
 <a id="ak-03-x1"></a>
@@ -1632,7 +1767,8 @@ All images in this module are stored in [`content/images/`](../images/) and were
 
 | Figure | Shows | File |
 |---|---|---|
-| 3.1 | A UEFI firmware setup screen (recreated by Team Whoisosy): the boot priority list tells th… | `uefi-setup-screen.jpg` |
-| 3.2 | A process in RAM. Your unsaved text lives in the heap, which is volatile; only an explicit… | `process-in-ram.png` |
+| 3.1 | Lab 404's POST screen: the firmware has checked the hardware, but it cannot find a bootabl… | `post-no-boot-device.png` |
+| 3.2 | A UEFI firmware setup screen (recreated by Team Whoisosy): the boot priority list tells th… | `uefi-setup-screen.jpg` |
+| 3.3 | A process in RAM. Your unsaved text lives in the heap, which is volatile; only an explicit… | `process-in-ram.png` |
 
 > **Final thought:** A computer's startup process is a carefully ordered handoff from hardware to firmware, from firmware to a bootloader, and from the bootloader to the operating-system kernel. Application execution follows the same systems principle: the OS prepares resources, schedules threads, and coordinates devices. Once you understand these handoffs, startup errors and application problems become much easier to diagnose logically.

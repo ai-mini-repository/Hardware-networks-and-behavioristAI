@@ -5,14 +5,68 @@
 
 ---
 
+## 🚦 Start Here — How to Use This Module
+
+This module is part of **The Chronicles of Lab 404** by Team Whoisosy. It is the detailed Markdown source behind our Study Guide, Test Bank, slides and videos. New here? Read [`00_Start_Here_Module_Overview.md`](../00_Start_Here_Module_Overview.md) first.
+
+| | |
+|---|---|
+| **Topics** | 7 · System buses, interrupts and DMA · 8 · Hardware labs |
+| **Time** | about 3 hours for the core route (+1 hour optional) |
+| **Before you start** | Modules 01–03. |
+| **You need** | A web browser (for the offline LMC simulator in `activities/`), a calculator; four classmates for the Human Motherboard. |
+| **Same ideas in our other resources** | Study Guide Case Files A7–A8 · Slides 30–34 · Video 02 *The Stutter*, 1:24–2:36 (Little Man Computer demo); buses, interrupts and DMA are not covered in the videos · Test Bank questions tagged [A7], [A8], [A3 · A8] |
+
+**How each topic works.** Every topic follows the same five steps:
+
+1. 🧪 **Story:** a short Lab 404 case with Dr. Ada Lin, Byte and Inspector Ping sets the problem.
+2. ✍️ **Predict:** write down your best guess *before* reading on.
+3. 📖 **Learn:** short explanations, figures and worked examples.
+4. ✋ **Do:** a checkpoint, activity or lab.
+5. ✅ **Check:** compare with the [Answer Key](#answer-key-module-04) at the end of the module. Answers are never placed directly under the questions.
+
+**Core route and optional sections.** Sections marked ⭐ *Going further* are optional extensions for curious learners. You can skip them: they are not needed for the checkpoints, the Study Guide or the Test Bank.
+
+### Learning path
+
+| Section | Type |
+|---|---|
+| **[Topic 7 — System Buses, Interrupts, and DMA](#topic-7--system-buses-interrupts-and-dma)** | |
+| [1. The Speed Mismatch: Why Coordination Matters](#1-the-speed-mismatch-why-coordination-matters) | 📖 Learn |
+| [2. What Is a Bus?](#2-what-is-a-bus) | 📖 Learn |
+| [3. Traditional Buses vs. Modern Interconnects](#3-traditional-buses-vs-modern-interconnects) | 📖 Learn |
+| [4. Polling: The CPU Keeps Asking](#4-polling-the-cpu-keeps-asking) | 📖 Learn |
+| [5. Hardware Interrupts: The Device Signals an Event](#5-hardware-interrupts-the-device-signals-an-event) | 📖 Learn |
+| [6. IRQ Lines, Interrupt Controllers, MSI, and MSI-X](#6--irq-lines-interrupt-controllers-msi-and-msi-x) | ⭐ Optional |
+| [7. Direct Memory Access (DMA): Moving Data Without CPU Byte-by-Byte Copying](#7-direct-memory-access-dma-moving-data-without-cpu-byte-by-byte-copying) | 📖 Learn |
+| [8. Worked Example: Estimating a DMA Transfer Time](#8-worked-example-estimating-a-dma-transfer-time) | 🧮 Worked example |
+| [9. What Is a Performance Bottleneck?](#9-what-is-a-performance-bottleneck) | 📖 Learn |
+| **[🧪 Topic 8: Hardware Labs — Be the CPU](#-topic-8-hardware-labs--be-the-cpu)** | |
+| [10. Lab 8.1 — Inside the CPU with the Little Man Computer (LMC)](#10-lab-81--inside-the-cpu-with-the-little-man-computer-lmc) | ✋ Do |
+| [11. Lab 8.2 — The Human Motherboard Role-Play](#11-lab-82--the-human-motherboard-role-play) | ✋ Do |
+| [12. Lab 8.3 — Live Task Manager / Activity Monitor Experiment](#12-lab-83--live-task-manager--activity-monitor-experiment) | ✋ Do |
+| [13. Lab 8.4 — Identify Expansion and Storage Pathways](#13-lab-84--identify-expansion-and-storage-pathways) | ✋ Do |
+| [14. Lab 8.5 — Trace a Keyboard Input Event](#14-lab-85--trace-a-keyboard-input-event) | ✋ Do |
+| [15. Activity A — Match the Three Bus Categories](#15-activity-a--match-the-three-bus-categories) | ✋ Do |
+| [16. Activity B — Count the Wasted Checks: Polling vs. Interrupts](#16-activity-b--count-the-wasted-checks-polling-vs-interrupts) | ✋ Do |
+| [17. Activity C — Estimate a DMA Transfer](#17-activity-c--estimate-a-dma-transfer) | ✋ Do |
+| [18. Activity D — Run the Little Man Computer Simulator](#18-activity-d--run-the-little-man-computer-simulator) | ✋ Do |
+| [19. Knowledge Check](#19-knowledge-check) | ✅ Review |
+| [20. Scenario-Based Exercises](#20-scenario-based-exercises) | ✋ Do |
+| [21. Practical Troubleshooting Checklist](#21--practical-troubleshooting-checklist) | ⭐ Optional |
+| [22. Final Summary](#22-final-summary) | ✅ Review |
+| [✅ Answer Key — Module 04](#-answer-key--module-04) | ✅ Check |
+| [23. Glossary](#23-glossary) | ✅ Review |
+| [24. References and Further Reading](#24-references-and-further-reading) | ✅ Review |
+
+---
+
 ## 🧭 Module Roadmap
 
 | Module information | Details |
 |---|---|
 | Module | 04 — How Computer Components Work Together |
 | Topics | Topic 7: Buses, interrupts, and DMA; Topic 8: Hardware activities and platform labs |
-| Estimated study time | 3–4 hours, including the practical labs |
-| Prerequisites | CPU fetch–decode–execute cycle, RAM, storage, operating systems, and basic computer architecture |
 | Central question | How can components with very different speeds exchange data efficiently without forcing the CPU to manage every tiny operation? |
 
 ### 🎯 Learning Objectives
@@ -60,6 +114,18 @@ flowchart TD
 # PART I — HOW COMPONENTS COMMUNICATE
 
 # Topic 7 — System Buses, Interrupts, and DMA
+
+> 🧪 **Lab 404 Case File A7 · 35 min**  
+> *Why doesn't a 4 GHz CPU spend all its time checking whether you have pressed a key?*
+>
+> **Byte:** I keep asking my keyboard: "Key yet? Key yet? Key yet?" Millions of times a second. I'm exhausted.
+>
+> **Dr. Ada Lin:** That's **polling**. Let the keyboard ring a doorbell instead. That's an **interrupt**. And for big deliveries from the SSD, a helper can carry the boxes for you: that's **DMA**.
+>
+> ✍️ **Predict first.** You are waiting for a parcel. Is it better to open your front door every 10 seconds to check, or to install a doorbell? What is the computer version of each option?
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-04-t7).
+
 
 ## 1. The Speed Mismatch: Why Coordination Matters
 
@@ -250,6 +316,22 @@ For example:
 
 The underlying principles of addressing, data movement, control, arbitration, and synchronization still apply.
 
+
+### ✋ Checkpoint — Topic 7 (Case File A7)
+
+Answer from memory first, then check the [Answer Key](#ak-04-t7).
+
+1. What does the address signal tell the system, and what does the data signal carry?
+2. Why do interrupts usually waste less CPU time than polling?
+3. What does the CPU still do during a DMA transfer?
+
+**Remember:**
+
+- Address = where, data = what, control = how/when. Modern PCs use point-to-point links such as PCIe.
+- Interrupts let devices ask for attention; polling makes the CPU keep checking.
+- DMA moves large blocks into RAM without CPU copying, then signals with an interrupt.
+- The slowest component a task needs is the bottleneck.
+
 ---
 
 # PART II — INTERRUPTS AND EVENT-DRIVEN HARDWARE
@@ -299,6 +381,11 @@ A **hardware interrupt** is a notification that causes the processor to transfer
 Instead of repeatedly asking a device whether something happened, the processor can perform other work or allow a thread to wait until an event occurs.
 
 ### 5.1 The doorbell analogy
+
+
+![The doorbell analogy](../images/doorbell-interrupt-analogy.jpg)
+
+*Figure 4.3 — The doorbell analogy: you keep reading until the bell rings (interrupt), instead of checking the door again and again (polling).*
 
 | Polling | Interrupt-driven notification |
 |---|---|
@@ -425,7 +512,7 @@ DMA is especially useful for large or frequent I/O transfers.
 
 ![DMA controller architecture](../images/dma-conveyor-analogy.jpg)
 
-*Figure 4.3 — Boxes travelling on a conveyor: like DMA, data moves into RAM without the CPU carrying each item itself.*
+*Figure 4.4 — Boxes travelling on a conveyor: like DMA, data moves into RAM without the CPU carrying each item itself.*
 
 ### 7.1 Programmed I/O vs. DMA
 
@@ -692,6 +779,16 @@ Use this sequence rather than guessing:
 
 # PART V — HANDS-ON HARDWARE PLATFORM LABS
 
+# 🧪 Topic 8: Hardware Labs — Be the CPU
+
+> 🧪 **Lab 404 Case File A8 · 60 min**  
+> *Can you become the CPU yourself, and watch every fetch, decode and execute happen?*
+>
+> **Byte:** You keep saying "fetch, decode, execute". I want to *see* it.
+>
+> **Dr. Ada Lin:** Then let's slow a computer down to one instruction at a time. The Little Man Computer is a tiny pretend CPU with 100 mailboxes for memory. You'll be able to watch every step.
+
+
 ## 10. Lab 8.1 — Inside the CPU with the Little Man Computer (LMC)
 
 The **Little Man Computer (LMC)** is a simplified educational model of a computer based on the Von Neumann architecture. It is useful for understanding how instructions, registers, memory, and input/output work together.
@@ -701,6 +798,11 @@ The **Little Man Computer (LMC)** is a simplified educational model of a compute
 ### 10.1 Main LMC components
 
 The LMC model uses:
+
+![Little Man Computer layout](../images/lmc-layout.png)
+
+*Figure 4.5 — Little Man Computer layout: 100 mailboxes (RAM, addresses 00–99), a Program Counter, an Instruction Register, one Accumulator, and an in-tray and out-tray.*
+
 
 - **100 memory mailboxes:** addresses `00` through `99`;
 - **Program Counter (PC):** stores the address of the next instruction;
@@ -764,6 +866,11 @@ Expected result:
 \]
 
 ### 10.4 Step-by-step execution trace
+
+
+![Trace of the addition program with inputs 14 and 28](../images/little-man-computer-trace.png)
+
+*Figure 4.6 — Trace of the addition program with inputs 14 and 28: after `ADD 99` the accumulator holds 42.*
 
 | Step | PC before fetch | Instruction | Operation | ACC after | Mailbox 99 | Output |
 |---:|---:|---|---|---:|---:|---:|
@@ -931,7 +1038,7 @@ Use a desktop motherboard photograph or a physical computer (with power disconne
 
 ![Storage pathways (realistic 3D render): a SATA hard disk drive (left) and an M](../images/hdd-ssd-render.jpg)
 
-*Figure 4.4 — Storage pathways (realistic 3D render): a SATA hard disk drive (left) and an M.2 NVMe solid-state drive (right), which connects directly to PCIe lanes.*
+*Figure 4.7 — Storage pathways (realistic 3D render): a SATA hard disk drive (left) and an M.2 NVMe solid-state drive (right), which connects directly to PCIe lanes.*
 
 ### Questions
 
@@ -963,6 +1070,21 @@ flowchart LR
 2. What role does the operating system play?
 3. Why can the CPU perform other work while the user is not typing?
 4. What might happen if the input device or its driver stops responding?
+
+
+### ✋ Checkpoint — Topic 8 (Case File A8)
+
+Answer from memory first, then check the [Answer Key](#ak-04-t8).
+
+1. In the LMC, which part plays the role of RAM? Which plays the ALU's register?
+2. Why does `STA 99` appear before the second `INP` in the addition program?
+3. In the role-play, what does the DMA controller save the CPU from doing?
+
+**Remember:**
+
+- The LMC makes fetch–decode–execute visible: the PC points, the IR holds, the accumulator calculates.
+- Programs are numbers in memory (901, 399 …): the stored-program idea in action.
+- Components cooperate through requests, interrupts and DMA; the slowest part limits the team.
 
 ---
 
@@ -1035,13 +1157,13 @@ t = \frac{D}{R}
 
 ![Our offline LMC simulator](../images/lmc-simulator-screenshot.png)
 
-*Figure 4.5 — Our offline Little Man Computer simulator (`activities/lmc.html`) running the addition program.*
+*Figure 4.8 — Our offline Little Man Computer simulator (`activities/lmc.html`) running the addition program.*
 
 *No browser available?* Run `python3 activities/lmc.py 14 28` in a terminal, or use the printed trace below. The online simulator by Peter Higginson (<https://peterhigginson.co.uk/LMC/>) is an optional extra.
 
 ![Terminal trace of the LMC programs](../images/terminal-lmc-run.png)
 
-*Figure 4.6 — The same two programs traced by `activities/lmc.py`: with `STA 99` the output is 42; without it the output is 28.*
+*Figure 4.9 — The same two programs traced by `activities/lmc.py`: with `STA 99` the output is 42; without it the output is 28.*
 
 ---
 
@@ -1239,6 +1361,22 @@ mindmap
 
 Try every question, prediction and activity **before** you look here. If your answer differs, reread the section the answer points to.
 
+### A. Predictions and checkpoints
+
+<a id="ak-04-t7"></a>
+
+#### Topic 7 · Case File A7 — prediction and checkpoint
+
+**Prediction (A7).** The doorbell. Opening the door every 10 seconds is **polling** (wasted effort); the doorbell is an **interrupt** (attention only when needed).
+
+**Checkpoint (A7).** 1. Address: which memory location or device; data: the bits being transferred. 2. The CPU only spends time on a device when the device actually has something to report. 3. It sets up the transfer, runs other tasks, and handles the completion interrupt; the OS also controls which memory the device may access.
+
+<a id="ak-04-t8"></a>
+
+#### Topic 8 · Case File A8 — prediction and checkpoint
+
+**Checkpoint (A8).** 1. The mailboxes are RAM; the accumulator is the ALU's working register. 2. The accumulator can only hold one number, so the first input must be saved to memory before the second input overwrites it. 3. Carrying each piece of data from the SSD to RAM itself.
+
 ### B. Activities, labs and exercises
 
 <a id="ak-04-h1"></a>
@@ -1402,9 +1540,12 @@ All images in this module are stored in [`content/images/`](../images/) and were
 |---|---|---|
 | 4.1 | A desktop motherboard (realistic 3D render). The copper traces between the CPU socket, RAM… | `motherboard-render.jpg` |
 | 4.2 | Expansion slots (realistic 3D render): the long dark slots below the CPU socket are PCIe s… | `pcie-slots-render.jpg` |
-| 4.3 | Boxes travelling on a conveyor: like DMA, data moves into RAM without the CPU carrying eac… | `dma-conveyor-analogy.jpg` |
-| 4.4 | Storage pathways (realistic 3D render): a SATA hard disk drive (left) and an M.2 NVMe soli… | `hdd-ssd-render.jpg` |
-| 4.5 | Our offline Little Man Computer simulator (`activities/lmc.html`) running the addition pro… | `lmc-simulator-screenshot.png` |
-| 4.6 | The same two programs traced by `activities/lmc.py`: with `STA 99` the output is 42; witho… | `terminal-lmc-run.png` |
+| 4.3 | The doorbell analogy: you keep reading until the bell rings (interrupt), instead of checki… | `doorbell-interrupt-analogy.jpg` |
+| 4.4 | Boxes travelling on a conveyor: like DMA, data moves into RAM without the CPU carrying eac… | `dma-conveyor-analogy.jpg` |
+| 4.5 | Little Man Computer layout: 100 mailboxes (RAM, addresses 00–99), a Program Counter, an In… | `lmc-layout.png` |
+| 4.6 | Trace of the addition program with inputs 14 and 28: after `ADD 99` the accumulator holds… | `little-man-computer-trace.png` |
+| 4.7 | Storage pathways (realistic 3D render): a SATA hard disk drive (left) and an M.2 NVMe soli… | `hdd-ssd-render.jpg` |
+| 4.8 | Our offline Little Man Computer simulator (`activities/lmc.html`) running the addition pro… | `lmc-simulator-screenshot.png` |
+| 4.9 | The same two programs traced by `activities/lmc.py`: with `STA 99` the output is 42; witho… | `terminal-lmc-run.png` |
 
 > **Final thought:** A computer performs well not simply because it has a fast CPU, but because its components communicate efficiently. Buses and interconnects move information, interrupts coordinate events, and DMA reduces the processor's role in bulk data movement. Understanding these mechanisms makes it easier to explain real-world performance, identify bottlenecks, and reason about how hardware and software cooperate.

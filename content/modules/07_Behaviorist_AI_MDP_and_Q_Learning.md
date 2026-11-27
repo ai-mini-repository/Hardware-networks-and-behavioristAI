@@ -7,14 +7,85 @@
 
 ---
 
+## 🚦 Start Here — How to Use This Module
+
+This module is part of **The Chronicles of Lab 404** by Team Whoisosy. It is the detailed Markdown source behind our Study Guide, Test Bank, slides and videos. New here? Read [`00_Start_Here_Module_Overview.md`](../00_Start_Here_Module_Overview.md) first.
+
+| | |
+|---|---|
+| **Topics** | 16 · What is behaviorist AI? · 17 · The agent–environment loop and MDPs · 18 · Learning from rewards (Q-learning) |
+| **Time** | about 4 hours for the core route (+2 hours optional) |
+| **Before you start** | Arithmetic with decimals. No programming is needed for the core route. |
+| **You need** | A calculator; a web browser for the offline Q-learning demo in `activities/`. |
+| **Same ideas in our other resources** | Study Guide Case Files C1–C3 · Slides 63–69 · Video 04 *Maze Day*, 0:41–3:37 · Test Bank questions tagged [C1], [C2], [C3] |
+
+**How each topic works.** Every topic follows the same five steps:
+
+1. 🧪 **Story:** a short Lab 404 case with Dr. Ada Lin, Byte and Inspector Ping sets the problem.
+2. ✍️ **Predict:** write down your best guess *before* reading on.
+3. 📖 **Learn:** short explanations, figures and worked examples.
+4. ✋ **Do:** a checkpoint, activity or lab.
+5. ✅ **Check:** compare with the [Answer Key](#answer-key-module-07) at the end of the module. Answers are never placed directly under the questions.
+
+**Core route and optional sections.** Sections marked ⭐ *Going further* are optional extensions for curious learners. You can skip them: they are not needed for the checkpoints, the Study Guide or the Test Bank.
+
+### Learning path
+
+| Section | Type |
+|---|---|
+| **[🧠 Topic 16: What Is Behaviorist AI?](#-topic-16-what-is-behaviorist-ai)** | |
+| [1. The Bicycle-Learning Problem](#1-the-bicycle-learning-problem) | 📖 Learn |
+| [2. From Thorndike and Skinner to Computational Learning](#2-from-thorndike-and-skinner-to-computational-learning) | 📖 Learn |
+| [3. How a Skinner Box Relates to a Learning Agent](#3-how-a-skinner-box-relates-to-a-learning-agent) | 📖 Learn |
+| [4. What Is Behaviorist AI?](#4-what-is-behaviorist-ai) | 📖 Learn |
+| [5. Three Major AI Paradigms](#5-three-major-ai-paradigms) | 📖 Learn |
+| [6. Where Reinforcement Learning Is Used](#6-where-reinforcement-learning-is-used) | 📖 Learn |
+| **[🔄 Topic 17: The Agent–Environment Loop & Markov Decision Processes (MDPs)](#-topic-17-the-agentenvironment-loop--markov-decision-processes-mdps)** | |
+| [7. The Agent–Environment Boundary](#7-the-agentenvironment-boundary) | 📖 Learn |
+| [8. The Reinforcement-Learning Interaction Loop](#8-the-reinforcement-learning-interaction-loop) | 📖 Learn |
+| [9. Core Building Blocks of an MDP](#9-core-building-blocks-of-an-mdp) | 📖 Learn |
+| [10. The Markov Property](#10-the-markov-property) | 📖 Learn |
+| [11. Policy: The Agent's Decision Strategy](#11-policy-the-agents-decision-strategy) | 📖 Learn |
+| [12. Episodes, Trajectories, and Initial States](#12-episodes-trajectories-and-initial-states) | 📖 Learn |
+| [13. Terminal States and Time Limits](#13-terminal-states-and-time-limits) | 📖 Learn |
+| **[📈 Topic 18: Learning from Rewards & Penalties](#-topic-18-learning-from-rewards--penalties)** | |
+| [14. The Temporal Credit Assignment Problem](#14-the-temporal-credit-assignment-problem) | 📖 Learn |
+| [15. Reward, Return, and Discounting](#15-reward-return-and-discounting) | 📖 Learn |
+| [16. State-Value and Action-Value Functions](#16-state-value-and-action-value-functions) | 📖 Learn |
+| [17. Bellman Equations: Breaking a Long-Term Problem into Smaller Parts](#17--bellman-equations-breaking-a-long-term-problem-into-smaller-parts) | ⭐ Optional |
+| [18. Monte Carlo Learning vs. Temporal-Difference Learning](#18--monte-carlo-learning-vs-temporal-difference-learning) | ⭐ Optional |
+| [19. Tabular Q-Learning](#19-tabular-q-learning) | 📖 Learn |
+| [20. Worked Q-Learning Calculation](#20-worked-q-learning-calculation) | 🧮 Worked example |
+| [21. How Q-Learning Learns Across Repeated Episodes](#21-how-q-learning-learns-across-repeated-episodes) | 📖 Learn |
+| [22. Exploration vs. Exploitation](#22-exploration-vs-exploitation) | 📖 Learn |
+| [23. The ε-Greedy Strategy](#23-the-ε-greedy-strategy) | 📖 Learn |
+| [24. Q-Learning Is Off-Policy](#24--q-learning-is-off-policy) | ⭐ Optional |
+| [25. A 4 × 4 Grid-World Example](#25-a-4--4-grid-world-example) | 📖 Learn |
+| [26. Q-Learning Pseudocode](#26-q-learning-pseudocode) | 📖 Learn |
+| [27. Python Example — A Small Tabular Q-Learning Agent](#27--python-example--a-small-tabular-q-learning-agent) | ⭐ Optional |
+| [28. Optional Extension — Use a Standard RL Environment](#28--optional-extension--use-a-standard-rl-environment) | ⭐ Optional |
+| [29. The Four Broad Families of Reinforcement-Learning Algorithms](#29--the-four-broad-families-of-reinforcement-learning-algorithms) | ⭐ Optional |
+| [30. Tabular Q-Learning vs. Deep Q-Networks](#30--tabular-q-learning-vs-deep-q-networks) | ⭐ Optional |
+| [31. Limitations and Practical Challenges](#31-limitations-and-practical-challenges) | ✋ Do |
+| [32. Lab 18.1 — Identify the Agent, Environment, State, Action, and Reward](#32-lab-181--identify-the-agent-environment-state-action-and-reward) | ✋ Do |
+| [33. Lab 18.2 — Calculate a Q-Learning Update](#33-lab-182--calculate-a-q-learning-update) | ✋ Do |
+| [34. Lab 18.3 — Compare Exploration and Exploitation](#34-lab-183--compare-exploration-and-exploitation) | ✋ Do |
+| [35. Lab 18.4 — Diagnose a Poor Reward Function](#35-lab-184--diagnose-a-poor-reward-function) | ✋ Do |
+| [36. Knowledge Check](#36-knowledge-check) | ✅ Review |
+| [37. Scenario-Based Assessment](#37-scenario-based-assessment) | ✋ Do |
+| [38. Complete Module Summary](#38-complete-module-summary) | ✅ Review |
+| [39. The Entire Learning Process in One Diagram](#39-the-entire-learning-process-in-one-diagram) | 📖 Learn |
+| [40. Final Takeaway](#40-final-takeaway) | ✅ Review |
+| [✅ Answer Key — Module 07](#-answer-key--module-07) | ✅ Check |
+
+---
+
 ## 📘 Module Overview
 
 | Module guide | Details |
 |---|---|
 | Module | 07 — Behaviorist AI, MDPs & Q-Learning |
 | Topics | 16. Behaviorist AI · 17. Agent–Environment Loop and MDPs · 18. Rewards, Credit Assignment and Q-Learning |
-| Estimated study time | 4–5 hours, including the exercises |
-| Prerequisites | No programming needed for the core route: arithmetic with decimals and the ideas of Modules 01–06. Basic Python is needed only for the optional Python sections (27–28). |
 | Main mathematical ideas | Adding and multiplying decimals, probability, cumulative reward, discounting (Bellman equations are optional) |
 | Main algorithm | Tabular Q-Learning |
 | Practical setting | A small grid-world maze |
@@ -65,6 +136,18 @@ flowchart TD
 # PART I — THE BEHAVIORAL FOUNDATIONS OF REINFORCEMENT LEARNING
 
 # 🧠 Topic 16: What Is Behaviorist AI?
+
+> 🧪 **Lab 404 Case File C1 · 35 min**  
+> *How can a machine learn to escape a maze if nobody gives it the map or the rules?*
+>
+> **Byte:** Dr. Lin put me at the entrance of a maze and said "Find the exit." No map. No rules. Just a beep when I hit a wall and a chime when I find the exit.
+>
+> **Dr. Ada Lin:** That's how animals learn many skills, and it's the core idea of **behaviorist AI**: try something, notice the consequence, do more of what worked.
+>
+> ✍️ **Predict first.** Think of learning to ride a bicycle. Did someone give you exact rules for every muscle? What told you whether you were doing well?
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-07-t16).
+
 
 ## 1. The Bicycle-Learning Problem
 
@@ -300,11 +383,38 @@ A successful simulation does not guarantee safe performance in the real world. D
 
 For real-world systems, learning must be combined with testing, monitoring, constraints, and appropriate human oversight.
 
+
+### ✋ Checkpoint — Topic 16 (Case File C1)
+
+Answer from memory first, then check the [Answer Key](#ak-07-t16).
+
+1. What is the Law of Effect, in one sentence?
+2. In RL, what is the "reward"?
+3. Give one strength and one weakness of rule-based AI.
+
+**Remember:**
+
+- Behaviorism: behaviour followed by good consequences becomes more likely.
+- RL agents act, receive numerical rewards, and adjust to maximise reward over time.
+- Rule-based = written rules; supervised = labelled examples; RL = consequences of own actions.
+
 ---
 
 # PART II — THE AGENT–ENVIRONMENT LOOP AND MARKOV DECISION PROCESSES
 
 # 🔄 Topic 17: The Agent–Environment Loop & Markov Decision Processes (MDPs)
+
+> 🧪 **Lab 404 Case File C2 · 40 min**  
+> *Where exactly does Byte end and the world begin?*
+>
+> **Byte:** My wheels, my battery and my camera are part of *me*, right? So they're part of the agent?
+>
+> **Dr. Ada Lin:** Surprisingly, no. In RL, the **agent** is only the decision-maker, the program that chooses actions. Your wheels can slip and your battery can run low: things the program does not directly control belong to the **environment**.
+>
+> ✍️ **Predict first.** For a self-driving car learning to park, list what you think is the agent and what is the environment. Is the car's engine part of the agent?
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-07-t17).
+
 
 ## 7. The Agent–Environment Boundary
 
@@ -587,11 +697,38 @@ Modern reinforcement-learning environment interfaces distinguish these cases:
 
 This distinction matters when an algorithm decides whether to bootstrap from a next-state value. See the [Gymnasium environment API](https://gymnasium.farama.org/api/env/).
 
+
+### ✋ Checkpoint — Topic 17 (Case File C2)
+
+Answer from memory first, then check the [Answer Key](#ak-07-t17).
+
+1. What is a policy?
+2. What does P(s′ | s, a) describe?
+3. What makes a state "terminal"?
+
+**Remember:**
+
+- Agent = decision-making program; environment = everything else, including the robot's body.
+- Loop: state → action → reward + new state, repeated over episodes.
+- MDP = (S, A, P, R, γ). Markov property: the present state is enough to decide.
+
 ---
 
 # PART III — REWARDS, VALUE FUNCTIONS AND Q-LEARNING
 
 # 📈 Topic 18: Learning from Rewards & Penalties
+
+> 🧪 **Lab 404 Case File C3 · 50 min**  
+> *Byte took 12 moves and only the last one earned +10. Which move deserves the credit?*
+>
+> **Byte:** I wandered for 12 moves and finally hit the exit: +10! But moves 1 to 11 only got −0.1 each. Which moves were actually good?
+>
+> **Dr. Ada Lin:** That's the **credit assignment problem**. Q-learning solves it slowly: over many episodes, the value of the exit flows backwards, one step at a time, to the moves that led there.
+>
+> ✍️ **Predict first.** A treat now, or a bigger treat in 10 steps? If an agent values future rewards **less** than immediate ones, will it prefer short routes or long routes to the exit?
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-07-t18).
+
 
 ## 14. The Temporal Credit Assignment Problem
 
@@ -1121,6 +1258,22 @@ SARSA is an on-policy temporal-difference control method. Its update uses the ne
 
 **Why this distinction matters:** In a maze with a dangerous cliff, Q-Learning may learn the shortest route next to the cliff while ε-greedy exploration still occasionally causes a fall. SARSA can learn a safer route because its update accounts for the exploratory action that may actually be taken next.
 
+
+### ✋ Checkpoint — Topic 18 (Case File C3)
+
+Answer from memory first, then check the [Answer Key](#ak-07-t18).
+
+1. What does Q(s, a) estimate?
+2. Why does Q-learning need many episodes before the start cell "knows" the way?
+3. Why is ε usually reduced over time?
+
+**Remember:**
+
+- Return = sum of future rewards, discounted by γ; discounting favours sooner rewards.
+- Q(s,a) estimates the return from taking action a in state s.
+- Update: new = old + α × (r + γ·max Q(s′) − old). Values flow backwards from rewards.
+- ε-greedy balances exploration (random) and exploitation (best known).
+
 ---
 
 # PART IV — PRACTICAL IMPLEMENTATION AND LEARNING ACTIVITIES
@@ -1568,6 +1721,11 @@ Calculate:
 
 An agent has the following Q-values:
 
+![Our `activities/qlearn](../images/terminal-qlearning-run.png)
+
+*Figure 7.8 — Our `activities/qlearn.py` after 1 and 300 training episodes: the best Q-values grow from 0 near the start to about 10 next to the exit.*
+
+
 | Action | Q-value |
 |---|---:|
 | Up | 2.0 |
@@ -1770,6 +1928,32 @@ The most important ideas are:
 ## ✅ Answer Key — Module 07
 
 Try every question, prediction and activity **before** you look here. If your answer differs, reread the section the answer points to.
+
+### A. Predictions and checkpoints
+
+<a id="ak-07-t16"></a>
+
+#### Topic 16 · Case File C1 — prediction and checkpoint
+
+**Prediction (C1).** Nobody gave exact rules. You learned from **consequences**: wobbling and falling (bad) versus staying up and moving (good). That is the behaviorist idea.
+
+**Checkpoint (C1).** 1. Actions followed by satisfying consequences become more likely to be repeated. 2. A number the environment gives after each action; the agent tries to maximise the total over time. 3. Strength: predictable and explainable. Weakness: fails in situations the rule writers did not anticipate.
+
+<a id="ak-07-t17"></a>
+
+#### Topic 17 · Case File C2 — prediction and checkpoint
+
+**Prediction (C2).** Agent: the parking policy (software). Environment: the car park, other cars, pedestrians, and also the engine, brakes and sensors, because they respond to commands but are not the decision-maker.
+
+**Checkpoint (C2).** 1. The agent's rule or strategy for choosing an action in each state. 2. The probability of moving to state s′ when taking action a in state s. 3. The episode ends there, for example reaching the exit or crashing.
+
+<a id="ak-07-t18"></a>
+
+#### Topic 18 · Case File C3 — prediction and checkpoint
+
+**Prediction (C3).** It will prefer **short routes**: rewards that arrive later are discounted more, so reaching the exit sooner gives a higher return.
+
+**Checkpoint (C3).** 1. The expected return from taking action a in state s and then following a good policy. 2. Each update only passes value back one step, so the reward must "flow" back step by step over repeated visits. 3. Early on, the agent knows little and needs to explore. Later its estimates are better, so it should mostly use them.
 
 ### B. Activities, labs and exercises
 
@@ -1994,4 +2178,5 @@ All images in this module are stored in [`content/images/`](../images/) and were
 | 7.5 | Left: episode 1, all values are 0. Right: after 100 episodes, values rise towards the exit… | `q-values-after-training.png` |
 | 7.6 | Our offline Q-learning demo (activities/qlearn.html) after 100 training episodes: each squ… | `qlearning-demo-screenshot.png` |
 | 7.7 | The familiar path or the unexplored one? Exploration sometimes means trying an action that… | `explore-or-exploit.jpg` |
+| 7.8 | Our `activities/qlearn.py` after 1 and 300 training episodes: the best Q-values grow from… | `terminal-qlearning-run.png` |
 

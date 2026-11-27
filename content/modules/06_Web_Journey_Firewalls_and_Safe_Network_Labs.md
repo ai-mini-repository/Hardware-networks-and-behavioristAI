@@ -11,10 +11,70 @@
 |---|---|
 | Module | 06 — The Web Journey, Firewalls & Network Troubleshooting Labs |
 | Topics | Topic 12: The website request journey · Topic 13: Firewalls · Topic 14: Safe troubleshooting · Topic 15: Practical network labs |
-| Estimated study time | 3–4 hours, including practical activities |
-| Prerequisites | Basic IP addressing, LAN devices, DNS, TCP/UDP, and HTTP/HTTPS |
 | Main practical tools | Terminal / Command Prompt, `ipconfig`, `ip addr`, `arp`, `nslookup`, `ping`, browser DevTools |
 | Learning approach | Follow the data, inspect the evidence, test one hypothesis at a time |
+
+## 🚦 Start Here — How to Use This Module
+
+This module is part of **The Chronicles of Lab 404** by Team Whoisosy. It is the detailed Markdown source behind our Study Guide, Test Bank, slides and videos. New here? Read [`00_Start_Here_Module_Overview.md`](../00_Start_Here_Module_Overview.md) first.
+
+| | |
+|---|---|
+| **Topics** | 12 · How data travels to a website · 13 · Firewalls · 14 · Safe, evidence-based troubleshooting · 15 · Network labs |
+| **Time** | about 4 hours for the core route (+1.5 hours optional) |
+| **Before you start** | Module 05. |
+| **You need** | Your own laptop with a web browser. Every lab has an offline version. |
+| **Same ideas in our other resources** | Study Guide Case Files B4–B7 · Slides 51–59 · Video 03 *The Great Packet Race*, 4:31–7:20 · Test Bank questions tagged [B4], [B5], [B6], [B7], [B2 · B3 · B4] |
+
+**How each topic works.** Every topic follows the same five steps:
+
+1. 🧪 **Story:** a short Lab 404 case with Dr. Ada Lin, Byte and Inspector Ping sets the problem.
+2. ✍️ **Predict:** write down your best guess *before* reading on.
+3. 📖 **Learn:** short explanations, figures and worked examples.
+4. ✋ **Do:** a checkpoint, activity or lab.
+5. ✅ **Check:** compare with the [Answer Key](#answer-key-module-06) at the end of the module. Answers are never placed directly under the questions.
+
+**Core route and optional sections.** Sections marked ⭐ *Going further* are optional extensions for curious learners. You can skip them: they are not needed for the checkpoints, the Study Guide or the Test Bank.
+
+### Learning path
+
+| Section | Type |
+|---|---|
+| **[🌍 Topic 12: How Data Travels from Your Computer to a Website](#-topic-12-how-data-travels-from-your-computer-to-a-website)** | |
+| [1. The Journey Behind One Press of Enter](#1-the-journey-behind-one-press-of-enter) | 📖 Learn |
+| [2. The Eight Stages at a Glance](#2-the-eight-stages-at-a-glance) | 📖 Learn |
+| [3. Stage 1 — The Browser Parses the URL](#3-stage-1--the-browser-parses-the-url) | 📖 Learn |
+| [4. Stage 2 — Check the Browser and Operating-System DNS Caches](#4-stage-2--check-the-browser-and-operating-system-dns-caches) | 📖 Learn |
+| [5. Stage 3 — DNS Resolution](#5-stage-3--dns-resolution) | 📖 Learn |
+| [6. Stage 4 — Transport Connection and TLS Security](#6-stage-4--transport-connection-and-tls-security) | 📖 Learn |
+| [7. Stage 5 — The Local LAN Hop](#7-stage-5--the-local-lan-hop) | 📖 Learn |
+| [8. Stage 6 — Global WAN Routing and NAT](#8-stage-6--global-wan-routing-and-nat) | 📖 Learn |
+| [9. Stage 7 — Web Server Processing and the HTTP Response](#9-stage-7--web-server-processing-and-the-http-response) | 📖 Learn |
+| [10. Stage 8 — Browser Rendering](#10-stage-8--browser-rendering) | 📖 Learn |
+| [11. The Internet vs. the World Wide Web](#11-the-internet-vs-the-world-wide-web) | 📖 Learn |
+| **[🛡️ Topic 13: Firewalls — Host vs. Network, 5-Tuple, Stateful Inspection & Security Limits](#-topic-13-firewalls--host-vs-network-5-tuple-stateful-inspection--security-limits)** | |
+| [12. What a Firewall Does](#12-what-a-firewall-does) | 📖 Learn |
+| [13. The 5-Tuple: How a Network Flow Is Identified](#13-the-5-tuple-how-a-network-flow-is-identified) | 📖 Learn |
+| [14. How Firewall Rules Are Evaluated](#14-how-firewall-rules-are-evaluated) | 📖 Learn |
+| [15. Stateful Inspection vs. Stateless Filtering](#15-stateful-inspection-vs-stateless-filtering) | 📖 Learn |
+| [16. Rule Shadowing: When a Broad Rule Makes a Specific Rule Useless](#16-rule-shadowing-when-a-broad-rule-makes-a-specific-rule-useless) | 📖 Learn |
+| [17. The Security Limits of a Firewall](#17-the-security-limits-of-a-firewall) | 📖 Learn |
+| **[🩺 Topic 14: Basic Safety and Evidence-Based Troubleshooting](#-topic-14-basic-safety-and-evidence-based-troubleshooting)** | |
+| [18. Never Unplug the Shared Router First](#18-never-unplug-the-shared-router-first) | 📖 Learn |
+| [19. Read the Symptom Before Choosing a Test](#19--read-the-symptom-before-choosing-a-test) | ⭐ Optional |
+| [20. A Layer-by-Layer Troubleshooting Method](#20--a-layer-by-layer-troubleshooting-method) | ⭐ Optional |
+| **[🧪 Topic 15: Network Lab Day — See Your Own Network](#-topic-15-network-lab-day--see-your-own-network)** | |
+| [21. Lab 15.1 — See Your Own Network (Read-Only Commands)](#21-lab-151--see-your-own-network-read-only-commands) | ✋ Do |
+| [22. Lab 15.2 — Observe the HTTPS Request in Browser DevTools](#22-lab-152--observe-the-https-request-in-browser-devtools) | ✋ Do |
+| [23. Lab 15.3 — The Shadowed Rule Firewall Challenge](#23-lab-153--the-shadowed-rule-firewall-challenge) | ✋ Do |
+| [24. Lab 15.4 — Reconstruct the Eight-Stage Website Journey](#24-lab-154--reconstruct-the-eight-stage-website-journey) | ✋ Do |
+| [25. Lab 15.5 — Paper Case: The Portal That Will Not Load](#25-lab-155--paper-case-the-portal-that-will-not-load) | ✋ Do |
+| [26. Knowledge Check](#26-knowledge-check) | ✅ Review |
+| [27. Scenario-Based Assessment](#27-scenario-based-assessment) | ✋ Do |
+| [28. Final Summary](#28-final-summary) | ✅ Review |
+| [✅ Answer Key — Module 06](#-answer-key--module-06) | ✅ Check |
+
+---
 
 ## 🎯 Learning Objectives
 
@@ -63,14 +123,26 @@ flowchart TD
 - [Part III — Safe, evidence-based troubleshooting](#part-iii--safe-evidence-based-troubleshooting)
 - [Part IV — Practical network labs](#part-iv--practical-network-labs)
 - [Part V — Review and assessment](#part-v--review-and-assessment)
-- [Glossary](#glossary)
-- [References and image credits](#references-and-image-credits)
+- [Glossary](#-glossary)
+- [References and image credits](#-references-and-further-reading)
 
 ---
 
 # PART I — THE EIGHT-STAGE WEBSITE JOURNEY
 
 # 🌍 Topic 12: How Data Travels from Your Computer to a Website
+
+> 🧪 **Lab 404 Case File B4 · 45 min**  
+> *You type example.com and a page appears in half a second. What happened, in order?*
+>
+> **Byte:** I typed `https://example.com`, pressed Enter, and half a second later the page was there. That's too fast for anything complicated to happen!
+>
+> **Inspector Ping:** In that half-second your laptop asked for directions, shook hands with a server across the world, agreed on a secret code, and received the page in dozens of packets. Let's slow it down.
+>
+> ✍️ **Predict first.** Write the following in the order you think they happen: *encrypted connection set up · page drawn on screen · find the website's IP address · send the request for the page*.
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-06-t12).
+
 
 ## 1. The Journey Behind One Press of Enter
 
@@ -532,11 +604,38 @@ These terms are related but do not mean the same thing.
 
 The Web is commonly associated with the work of Tim Berners-Lee at CERN around 1989–1990. It is one service that uses the Internet; it is not the Internet itself.
 
+
+### ✋ Checkpoint — Topic 12 (Case File B4)
+
+Answer from memory first, then check the [Answer Key](#ak-06-t12).
+
+1. Why is DNS needed before the TCP handshake?
+2. Which address changes at every router: MAC or IP?
+3. What three protections does TLS provide?
+
+**Remember:**
+
+- URL → DNS → gateway/ARP → TCP handshake → TLS → HTTP request → response → render.
+- MAC addresses change at every hop; the destination IP stays the same (NAT changes the source IP at the home router).
+- HTTPS encrypts and authenticates the connection; it does not guarantee the content is safe.
+
 ---
 
 # PART II — FIREWALLS AND TRAFFIC CONTROL
 
 # 🛡️ Topic 13: Firewalls — Host vs. Network, 5-Tuple, Stateful Inspection & Security Limits
+
+> 🧪 **Lab 404 Case File B5 · 45 min**  
+> *"The firewall allowed it, so the file must be safe." Is Byte right?*
+>
+> **Byte:** My download passed through the firewall, so it must be safe!
+>
+> **Inspector Ping:** Byte, a firewall is a gatekeeper with a list. It checks *where* traffic comes from and goes to, not whether the parcel contains something harmful.
+>
+> ✍️ **Predict first.** A firewall has two rules: "Rule 1: ALLOW TCP port 443" and "Rule 2: BLOCK TCP port 443 from 203.0.113.9". A packet arrives from 203.0.113.9 to port 443. Is it allowed or blocked?
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-06-t13).
+
 
 ## 12. What a Firewall Does
 
@@ -574,6 +673,11 @@ A host firewall protects one endpoint even when it moves between networks. A net
 ## 13. The 5-Tuple: How a Network Flow Is Identified
 
 A common way to describe a transport-layer network flow is the **5-tuple**.
+
+![The five header fields (the 5-tuple) that a basic firewall inspects](../images/firewall-five-fields.png)
+
+*Figure 6.3 — The five header fields (the 5-tuple) that a basic firewall inspects. Allowing port 443 does not check what the encrypted contents are.*
+
 
 It contains:
 
@@ -621,6 +725,11 @@ Many firewall rule sets use an ordered, first-match model. In that model, rules 
 The exact evaluation model depends on the firewall product and policy system. The examples below deliberately use a simple first-match model for learning.
 
 ### 14.1 Example firewall rule table
+
+
+![An example firewall rule table, read from the top](../images/firewall-rule-table.png)
+
+*Figure 6.4 — An example firewall rule table, read from the top: the first matching rule decides, and anything that matches no rule is blocked by the default rule.*
 
 | Order | Source IP | Destination IP | Protocol | Source port | Destination port | Action |
 |---:|---|---|---|---|---:|---|
@@ -677,6 +786,11 @@ Dest port:   443
 Result: The protocol does not match the TCP rules. The traffic reaches the default policy. **BLOCK.**
 
 ### 14.3 Rule-evaluation diagram
+
+
+![Top-down, first-match processing ending in a default block, plus stateful tracking of retu](../images/firewall-first-match.png)
+
+*Figure 6.5 — Top-down, first-match processing ending in a default block, plus stateful tracking of return traffic.*
 
 ```mermaid
 flowchart TD
@@ -818,6 +932,11 @@ A valid TLS certificate helps authenticate control of a domain according to cert
 
 The original material highlights confidentiality, authentication, integrity, and nonrepudiation. These are important properties, but they should be understood alongside the widely used **CIA triad**: confidentiality, integrity, and availability.
 
+![The four security goals used in this module](../images/four-security-pillars.png)
+
+*Figure 6.6 — The four security goals used in this module: confidentiality, integrity, availability and authentication.*
+
+
 | Property | Meaning | Example mechanism |
 |---|---|---|
 | **Confidentiality** | Only authorized parties should be able to read protected information | Encryption such as TLS |
@@ -828,11 +947,39 @@ The original material highlights confidentiality, authentication, integrity, and
 
 A hash such as SHA-256 can detect changes when compared against a trusted value, but a plain hash alone does not prove who created the data. HMAC uses a shared secret to authenticate and protect integrity. Digital signatures use asymmetric cryptography and can support evidence of origin, although nonrepudiation also depends on key control, identity proofing, policy, and legal context.
 
+
+### ✋ Checkpoint — Topic 13 (Case File B5)
+
+Answer from memory first, then check the [Answer Key](#ak-06-t13).
+
+1. What is the difference between a host firewall and a network firewall?
+2. How does a stateful firewall let reply packets back in, without allowing every inbound connection?
+3. Name two threats a firewall cannot stop.
+
+**Remember:**
+
+- Firewalls compare traffic with rules (5-tuple), top-down, first match wins, default deny.
+- Stateful firewalls allow replies to connections that started inside.
+- Rule order matters: broad rules can shadow specific ones.
+- "Allowed" does not mean "safe": firewalls are one layer of defence.
+
 ---
 
 # PART III — SAFE, EVIDENCE-BASED TROUBLESHOOTING
 
 # 🩺 Topic 14: Basic Safety and Evidence-Based Troubleshooting
+
+> 🧪 **Lab 404 Case File B6 · 35 min**  
+> *"The Wi-Fi is broken!" shouts the whole class. How would a detective find out what is really wrong?*
+>
+> **Byte:** At 10:15 everyone shouted "The Wi-Fi is broken!" I almost restarted the lab router.
+>
+> **Inspector Ping:** Stop! Never change shared equipment on a guess. First collect evidence: What exactly fails? Since when? For whom? What still works?
+>
+> ✍️ **Predict first.** Your laptop can open the lab printer's web page at `192.168.1.20`, but not `www.bit.edu.cn`. Is the Wi-Fi broken? Which part of the network do you suspect?
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-06-t14).
+
 
 > 🧭 **Beginner scope for this topic.** You will **not** repair a real network here, and you should never change shared equipment such as the classroom router. As a beginner your job is to **observe and report**: describe the problem precisely, find out what still works, and give clear evidence to the person who looks after the network. The deeper diagnostic tables later in this topic are marked ⭐ *Going further*.
 
@@ -888,6 +1035,11 @@ This diagram is a guide for narrowing the problem. Real networks can have multip
 
 > ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
+
+![Read-only checks and what common browser errors point to](../images/troubleshooting-commands.png)
+
+*Figure 6.7 — Read-only checks and what common browser errors point to: NAME_NOT_RESOLVED suggests DNS or spelling; CONNECTION_TIMED_OUT suggests the server or a firewall.*
+
 | Observed symptom | Possible area | Safe initial check |
 |---|---|---|
 | `ERR_NAME_NOT_RESOLVED` for one site while other sites work | Typo, domain configuration, or DNS response for that name | Check spelling and use `nslookup <domain>` |
@@ -926,11 +1078,34 @@ Use several independent observations before drawing a conclusion.
 | TLS / security | Does certificate validation succeed? | Browser security details, certificate hostname and validity |
 | Application | Does the service return the expected response? | HTTP status, response headers, server-side error information |
 
+
+### ✋ Checkpoint — Topic 14 (Case File B6)
+
+Answer from memory first, then check the [Answer Key](#ak-06-t14).
+
+1. Why is `169.254.x.x` a useful clue?
+2. Name two read-only commands and what each tests.
+3. What is the difference between confidentiality and integrity?
+
+**Remember:**
+
+- Record exact observations: what, when, who, error text, what still works.
+- Narrow by scope, then test up the layers: link → IP → gateway → Internet IP → DNS → application.
+- Observe before changing; never experiment on shared equipment; report clearly.
+
 ---
 
 # PART IV — PRACTICAL NETWORK LABS
 
 # 🧪 Topic 15: Network Lab Day — See Your Own Network
+
+> 🧪 **Lab 404 Case File B7 · 60 min**  
+> *Can you find your own IP, MAC and gateway, and watch a web page load packet by packet?*
+>
+> **Dr. Ada Lin:** You've read about IP addresses, ARP and DNS. Today you'll find all of them on your own laptop.
+>
+> **Inspector Ping:** Read-only commands only. We observe; we don't change anything.
+
 
 > **Safety first:** Perform these exercises only on a device and network you are authorized to inspect. The commands in this section are intended for observation and basic connectivity testing. Do not change router, firewall, DNS, or IP settings during the labs unless an instructor or administrator has explicitly authorized the change.
 
@@ -938,15 +1113,15 @@ Use several independent observations before drawing a conclusion.
 
 > 🔒 **Safe-use rules for this lab.** Run these commands only on **your own laptop**. Steps 1–3 only *read* information and change nothing. Steps 4–5 send a few small test messages: do them only on your home network or when your teacher allows it. Never scan other people's devices.
 >
-> **No terminal, or not allowed to use one?** Use the offline sample output in Figure 6.3 and the real terminal screenshot in Figure 6.4 to fill in the worksheet.
+> **No terminal, or not allowed to use one?** Use the offline sample output in Figure 6.8 and the real terminal screenshot in Figure 6.9 to fill in the worksheet.
 
 ![Offline sample of network settings](../images/offline-network-sample.png)
 
-*Figure 6.3 — Offline sample output for this lab: IP 192.168.1.10/24, gateway 192.168.1.1, and the printer at 192.168.1.20 with its MAC address in the ARP cache.*
+*Figure 6.8 — Offline sample output for this lab: IP 192.168.1.10/24, gateway 192.168.1.1, and the printer at 192.168.1.20 with its MAC address in the ARP cache.*
 
 ![Terminal screenshot showing a MAC address, IP address and default gateway](../images/terminal-network-config.png)
 
-*Figure 6.4 — A real terminal session (Linux) reading the network card's MAC address, the IP address and the default gateway. Only reading commands were used.*
+*Figure 6.9 — A real terminal session (Linux) reading the network card's MAC address, the IP address and the default gateway. Only reading commands were used.*
 
 
 ### Objective
@@ -1027,6 +1202,11 @@ Internet Address      Physical Address
 - IPv6 uses Neighbor Discovery rather than ARP.
 
 ### Step 3 — Query DNS
+
+
+![A real terminal session in a sandbox without Internet access](../images/terminal-dns-lookup.png)
+
+*Figure 6.10 — A real terminal session in a sandbox without Internet access: the DNS server is configured, but the name lookup fails. This is exactly the kind of evidence to record, not a reason to change settings.*
 
 ```bash
 nslookup example.com
@@ -1206,7 +1386,7 @@ Compare:
 
 ![Chrome DevTools Network panel reference illustration](../images/offline-timing-waterfall.png)
 
-*Figure 6.5 — Offline sample of a browser timing waterfall: DNS lookup, TCP connection, TLS handshake, request sent, waiting for the server (TTFB) and content download.*
+*Figure 6.11 — Offline sample of a browser timing waterfall: DNS lookup, TCP connection, TLS handshake, request sent, waiting for the server (TTFB) and content download.*
 
 ---
 
@@ -1318,6 +1498,21 @@ During a lesson, Leo says: "The internet is broken!" Inspector Ping hands you fo
 | What I already checked | |
 
 > ⭐ **Going further (optional).** IT technicians continue with read-only tests such as `nslookup portal.lab404.example` and compare the result with a classmate's laptop. Do this only on your own device and only if your teacher allows it.
+
+
+### ✋ Checkpoint — Topic 15 (Case File B7)
+
+Answer from memory first, then check the [Answer Key](#ak-06-t15).
+
+1. Which command shows your MAC address on Windows?
+2. In DevTools, what does "waiting (TTFB)" measure?
+3. Why does a second visit to the same page often skip the DNS and TLS steps?
+
+**Remember:**
+
+- `ipconfig`/`ip addr`, `arp -a`, `nslookup` and `ping` let you see B3's ideas on your own laptop, safely.
+- DevTools turns the eight-stage web journey into real, measurable timings.
+- Caching and reused connections make repeat visits faster.
 
 ---
 
@@ -1455,6 +1650,38 @@ Several devices can print to a local printer, but none can access external websi
 ## ✅ Answer Key — Module 06
 
 Try every question, prediction and activity **before** you look here. If your answer differs, reread the section the answer points to.
+
+### A. Predictions and checkpoints
+
+<a id="ak-06-t12"></a>
+
+#### Topic 12 · Case File B4 — prediction and checkpoint
+
+**Prediction (B4).** Find the website's IP address (DNS) → encrypted connection set up (TCP + TLS) → send the request for the page → page drawn on screen.
+
+**Checkpoint (B4).** 1. TCP connects to an IP address and port; the browser only knows the name until DNS provides the IP. 2. The **MAC** address. 3. Confidentiality (encryption), integrity (tamper detection) and authentication (certificate).
+
+<a id="ak-06-t13"></a>
+
+#### Topic 13 · Case File B5 — prediction and checkpoint
+
+**Prediction (B5).** **Allowed.** Rule 1 matches first, so Rule 2 is never checked. Rule 2 is *shadowed*.
+
+**Checkpoint (B5).** 1. A host firewall protects one device and runs on it; a network firewall protects a whole network at its boundary. 2. It records outbound connections it allowed (addresses, ports, state) and only lets in packets that match one of those recorded connections. 3. Any two: malware inside allowed downloads, phishing sites, stolen passwords, an already-infected device inside the network, attacks over allowed ports.
+
+<a id="ak-06-t14"></a>
+
+#### Topic 14 · Case File B6 — prediction and checkpoint
+
+**Prediction (B6).** No. The Wi-Fi and LAN work (you reached the printer). Suspect something **beyond the LAN** (router's Internet link, ISP) or **DNS**.
+
+**Checkpoint (B6).** 1. It is a self-assigned (link-local) address, which shows the device did not get settings from DHCP. 2. Any two: `ipconfig`/`ip addr` (my IP settings), `ping` (reachability), `nslookup` (DNS), `tracert`/`traceroute` (path). 3. Confidentiality means others cannot *read* the data; integrity means the data has not been *changed*.
+
+<a id="ak-06-t15"></a>
+
+#### Topic 15 · Case File B7 — prediction and checkpoint
+
+**Checkpoint (B7).** 1. `ipconfig /all` ("Physical Address"). 2. The time from sending the request until the first byte of the response arrives, which includes the server's processing time and the network round trip. 3. The browser and OS cache the DNS answer, and the browser can reuse an existing secure connection.
 
 ### B. Activities, labs and exercises
 
@@ -1640,9 +1867,15 @@ All images in this module are stored in [`content/images/`](../images/) and were
 |---|---|---|
 | 6.1 | The TCP three-way handshake (SYN, SYN-ACK, ACK) followed by the TLS 1.3 handshake, then th… | `tcp-tls-handshakes.png` |
 | 6.2 | A firewall as a gatekeeper between networks: it checks each parcel against its list, but a… | `firewall-gatekeeper.jpg` |
-| 6.3 | Offline sample output for this lab: IP 192.168.1.10/24, gateway 192.168.1.1, and the print… | `offline-network-sample.png` |
-| 6.4 | A real terminal session (Linux) reading the network card's MAC address, the IP address and… | `terminal-network-config.png` |
-| 6.5 | Offline sample of a browser timing waterfall: DNS lookup, TCP connection, TLS handshake, r… | `offline-timing-waterfall.png` |
+| 6.3 | The five header fields (the 5-tuple) that a basic firewall inspects. Allowing port 443 doe… | `firewall-five-fields.png` |
+| 6.4 | An example firewall rule table, read from the top: the first matching rule decides, and an… | `firewall-rule-table.png` |
+| 6.5 | Top-down, first-match processing ending in a default block, plus stateful tracking of retu… | `firewall-first-match.png` |
+| 6.6 | The four security goals used in this module: confidentiality, integrity, availability and… | `four-security-pillars.png` |
+| 6.7 | Read-only checks and what common browser errors point to: NAME_NOT_RESOLVED suggests DNS o… | `troubleshooting-commands.png` |
+| 6.8 | Offline sample output for this lab: IP 192.168.1.10/24, gateway 192.168.1.1, and the print… | `offline-network-sample.png` |
+| 6.9 | A real terminal session (Linux) reading the network card's MAC address, the IP address and… | `terminal-network-config.png` |
+| 6.10 | A real terminal session in a sandbox without Internet access: the DNS server is configured… | `terminal-dns-lookup.png` |
+| 6.11 | Offline sample of a browser timing waterfall: DNS lookup, TCP connection, TLS handshake, r… | `offline-timing-waterfall.png` |
 
 ---
 

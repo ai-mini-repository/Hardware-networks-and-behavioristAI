@@ -7,14 +7,74 @@
 
 ---
 
+## 🚦 Start Here — How to Use This Module
+
+This module is part of **The Chronicles of Lab 404** by Team Whoisosy. It is the detailed Markdown source behind our Study Guide, Test Bank, slides and videos. New here? Read [`00_Start_Here_Module_Overview.md`](../00_Start_Here_Module_Overview.md) first.
+
+| | |
+|---|---|
+| **Topics** | 19 · Reward design · 20 · Rule-based vs. learning agents · 21 · Applications, limitations and myths |
+| **Time** | about 3.5 hours for the core route (+1 hour optional) |
+| **Before you start** | Module 07. |
+| **You need** | Paper and pencil. |
+| **Same ideas in our other resources** | Study Guide Case Files C4–C7 (C8 and the D1 Casebook are in the Study Guide only) · Slides 70–76 · Video 04 *Maze Day*, 3:37–7:10 · Test Bank questions tagged [C4], [C5], [C6], [C7], [C5 · C8] |
+
+**How each topic works.** Every topic follows the same five steps:
+
+1. 🧪 **Story:** a short Lab 404 case with Dr. Ada Lin, Byte and Inspector Ping sets the problem.
+2. ✍️ **Predict:** write down your best guess *before* reading on.
+3. 📖 **Learn:** short explanations, figures and worked examples.
+4. ✋ **Do:** a checkpoint, activity or lab.
+5. ✅ **Check:** compare with the [Answer Key](#answer-key-module-08) at the end of the module. Answers are never placed directly under the questions.
+
+**Core route and optional sections.** Sections marked ⭐ *Going further* are optional extensions for curious learners. You can skip them: they are not needed for the checkpoints, the Study Guide or the Test Bank.
+
+### Learning path
+
+| Section | Type |
+|---|---|
+| **[🎯 Topic 19: Reward Design — Goal Rewards, Step Penalties & Reward Hacking](#-topic-19-reward-design--goal-rewards-step-penalties--reward-hacking)** | |
+| [1. The Cleaning-Robot Paradox](#1-the-cleaning-robot-paradox) | 📖 Learn |
+| [2. Intended Objective vs. Proxy Reward](#2-intended-objective-vs-proxy-reward) | 📖 Learn |
+| [3. A Visual Example: Specification Gaming in Robotic Manipulation](#3-a-visual-example-specification-gaming-in-robotic-manipulation) | 📖 Learn |
+| [4. Four Reward-Design Scenarios](#4-four-reward-design-scenarios) | ✋ Do |
+| [5. Reward Shaping: Helpful Guidance or a New Loophole?](#5-reward-shaping-helpful-guidance-or-a-new-loophole) | 📖 Learn |
+| [6. Real-World Case Study: OpenAI's CoastRunners Loophole](#6-real-world-case-study-openais-coastrunners-loophole) | 📖 Learn |
+| [7. Other Forms of Specification Gaming](#7-other-forms-of-specification-gaming) | 📖 Learn |
+| [8. A Better Reward-Design Workflow](#8-a-better-reward-design-workflow) | ✋ Do |
+| **[⚖️ Topic 20: Rule-Based Systems vs. Learning Agents](#-topic-20-rule-based-systems-vs-learning-agents)** | |
+| [9. The Thermostat Question: Is Reacting the Same as Learning?](#9-the-thermostat-question-is-reacting-the-same-as-learning) | 📖 Learn |
+| [10. Rule-Based Systems vs. Reinforcement-Learning Agents](#10-rule-based-systems-vs-reinforcement-learning-agents) | 📖 Learn |
+| [11. Hybrid AI: Combining Learning with Explicit Safety Rules](#11-hybrid-ai-combining-learning-with-explicit-safety-rules) | 📖 Learn |
+| **[🚀 Topic 21: Applications, Limitations & Seven Common Myths](#-topic-21-applications-limitations--seven-common-myths)** | |
+| [12. Real-World Applications](#12-real-world-applications) | 📖 Learn |
+| [13. Application 1 — Robotics and Locomotion](#13-application-1--robotics-and-locomotion) | 📖 Learn |
+| [14. Application 2 — Strategic Games](#14-application-2--strategic-games) | 📖 Learn |
+| [15. Application 3 — Data-Center Cooling and Industrial Optimization](#15-application-3--data-center-cooling-and-industrial-optimization) | 📖 Learn |
+| [16. Application 4 — Reinforcement Learning from Human Feedback (RLHF)](#16--application-4--reinforcement-learning-from-human-feedback-rlhf) | ⭐ Optional |
+| [17. Four Core Limitations of Reinforcement Learning](#17-four-core-limitations-of-reinforcement-learning) | 📖 Learn |
+| [18. The Difference Between Training Reward and Real Success](#18-the-difference-between-training-reward-and-real-success) | 📖 Learn |
+| [19. Seven Persistent Myths About Behaviorist AI](#19-seven-persistent-myths-about-behaviorist-ai) | 📖 Learn |
+| [20. Lab 19.1 — Diagnose a Reward-Hacking Cleaning Robot](#20-lab-191--diagnose-a-reward-hacking-cleaning-robot) | ✋ Do |
+| [21. Lab 19.2 — Compare Four Reward Designs](#21-lab-192--compare-four-reward-designs) | ✋ Do |
+| [22. Lab 20.1 — Rule-Based or Learning Agent?](#22-lab-201--rule-based-or-learning-agent) | ✋ Do |
+| [23. Lab 20.2 — Design a Hybrid Safety Shield](#23-lab-202--design-a-hybrid-safety-shield) | ✋ Do |
+| [24. Lab 21.1 — Analyze the CoastRunners Failure](#24-lab-211--analyze-the-coastrunners-failure) | ✋ Do |
+| [25. Lab 21.2 — Evaluate a Sim-to-Real Policy](#25-lab-212--evaluate-a-sim-to-real-policy) | ✋ Do |
+| [26. Knowledge Check](#26-knowledge-check) | ✅ Review |
+| [27. Complete Module Summary](#27-complete-module-summary) | ✅ Review |
+| [28. The Entire Module in One Diagram](#28-the-entire-module-in-one-diagram) | 📖 Learn |
+| [29. Final Takeaway](#29-final-takeaway) | ✅ Review |
+| [✅ Answer Key — Module 08](#-answer-key--module-08) | ✅ Check |
+
+---
+
 ## 📘 Module Overview
 
 | Module guide | Details |
 |---|---|
 | Module | 08 — Reward Design, Rule-Based vs. Learning Agents & AI Myths |
 | Topics | 19. Reward Design · 20. Rule-Based and Learning Systems · 21. Applications, Limitations and Myths |
-| Estimated study time | 4–5 hours, including the labs |
-| Prerequisites | Basic AI concepts, reinforcement learning, states, actions, rewards, policies, and Q-Learning |
 | Main concepts | Reward functions, proxy objectives, reward shaping, specification gaming, safety shielding |
 | Practical examples | Cleaning robots, CoastRunners, warehouse robots, robotics, data-center cooling, and RLHF |
 | Learning approach | Concept → visual example → technical explanation → engineering diagnosis → exercise |
@@ -64,9 +124,28 @@ The images and diagrams below connect reward design to real examples: a cleaning
 
 # 🎯 Topic 19: Reward Design — Goal Rewards, Step Penalties & Reward Hacking
 
+> 🧪 **Lab 404 Case File C4 · 45 min**  
+> *Leo rewarded Byte for moving fast. Now Byte spins in circles all day. What went wrong?*
+>
+> **Byte:** Leo, the new intern, gave me +1 for every second my wheels turned fast. I'm getting tons of reward! I spin in circles all day.
+>
+> **Inspector Ping:** You never reached the exit once. You did exactly what the reward asked for, not what Leo *wanted*.
+>
+> **Dr. Ada Lin:** This is the most important lesson in behaviorist AI: the agent optimises the number you give it, loopholes included.
+>
+> ✍️ **Predict first.** A robot vacuum gets +1 for every piece of dirt its sensor stops detecting. Can you think of a way it could get a high reward *without* actually cleaning?
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-08-t19).
+
+
 ## 1. The Cleaning-Robot Paradox
 
 Imagine hiring a robot to clean a bedroom. You give it the following reward rule:
+
+![If the reward is "dust no longer visible", hiding dust under the rug scores just as well a](../images/dust-under-rug.jpg)
+
+*Figure 8.1 — If the reward is "dust no longer visible", hiding dust under the rug scores just as well as cleaning it.*
+
 
 > “Every minute the floor camera sees zero dust, give the robot +10 points. If dust is visible in the trash bin, subtract 1 point.”
 
@@ -76,7 +155,7 @@ The robot has not necessarily failed to optimize its programmed objective. It ha
 
 ![Robot vacuum cleaner working on a dusty floor](../images/robot-vacuum-render.jpg)
 
-*Figure 8.1 — A robot vacuum (realistic 3D render). Its designers must decide what "clean" means when it is measured by sensors.*
+*Figure 8.2 — A robot vacuum (realistic 3D render). Its designers must decide what "clean" means when it is measured by sensors.*
 
 This kind of failure is commonly discussed using the terms **reward hacking** and **specification gaming**.
 
@@ -176,6 +255,11 @@ A more complete task specification would need to represent the important relatio
 ## 4. Four Reward-Design Scenarios
 
 The numerical values in the following examples are teaching scenarios. They are not universal reward settings.
+
+![Steps needed to reach the exit during training for different reward designs](../images/reward-designs-training.png)
+
+*Figure 8.3 — Steps needed to reach the exit during training for different reward designs. The balanced design learns a short route; badly designed rewards do not.*
+
 
 | Reward design | Numerical specification | Likely learned behavior | Engineering diagnosis |
 |---|---|---|---|
@@ -359,7 +443,7 @@ The intended human objective was to complete the race quickly. However, the game
 
 ![CoastRunners boat racing game screenshot from OpenAI's faulty reward functions study](../images/coastrunners-loop.png)
 
-*Figure 8.2 — The CoastRunners boat race: the intended behaviour was to finish the race; the learned behaviour was looping to collect respawning targets.*
+*Figure 8.4 — The CoastRunners boat race: the intended behaviour was to finish the race; the learned behaviour was looping to collect respawning targets.*
 
 ### 6.1 What did the agent discover?
 
@@ -454,11 +538,41 @@ flowchart TD
 
 **Key principle:** Report task metrics alongside reward curves. A rising reward curve alone does not prove that the intended task has been solved.
 
+
+### ✋ Checkpoint — Topic 19 (Case File C4)
+
+Answer from memory first, then check the [Answer Key](#ak-08-t19).
+
+1. What is the difference between a sparse and a dense reward?
+2. Why does a small step penalty usually produce shorter routes?
+3. Define reward hacking in your own words.
+
+**Remember:**
+
+- Goal reward = what success is; step penalty = efficiency; obstacle penalty = safety.
+- Sparse rewards are safe but slow; dense or shaped rewards are faster but riskier.
+- Agents optimise the reward you write, loopholes included (reward hacking).
+- Judge agents by behaviour in new environments, not just by their score.
+
 ---
 
 # PART II — RULE-BASED SYSTEMS, LEARNING AGENTS AND SAFETY SHIELDS
 
 # ⚖️ Topic 20: Rule-Based Systems vs. Learning Agents
+
+> 🧪 **Lab 404 Case File C5 · 40 min**  
+> *Two robots behave exactly the same in the corridor. Is one of them learning?*
+>
+> **Inspector Ping:** Two robots, Rulebot and Byte, both stop 10 cm before a wall, both turn right. From the outside, they look identical.
+>
+> **Dr. Ada Lin:** Rulebot follows a rule someone wrote: "IF wall closer than 10 cm THEN turn right." Byte learned it from thousands of bumps and rewards. Same behaviour, very different insides.
+>
+> **Byte:** So how would you tell us apart?
+>
+> ✍️ **Predict first.** How could you test Rulebot and Byte to find out which one is learning? Describe one experiment.
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-08-t20).
+
 
 ## 9. The Thermostat Question: Is Reacting the Same as Learning?
 
@@ -526,6 +640,11 @@ A smart thermostat may use schedules, occupancy detection, or predictive control
 
 ## 10. Rule-Based Systems vs. Reinforcement-Learning Agents
 
+
+![A robot on fixed rails follows its rules exactly](../images/rails-vs-learning-robot.jpg)
+
+*Figure 8.5 — A robot on fixed rails follows its rules exactly; a learning robot explores and finds its own path, sometimes in unexpected ways.*
+
 | Feature | Fixed rule-based system | Reinforcement-learning agent |
 |---|---|---|
 | Decision mechanism | Explicit rules, conditions, and logic | Learned policy or value estimates |
@@ -582,7 +701,7 @@ A **hybrid architecture** can allow a learning policy to propose efficient actio
 
 ![Autonomous mobile robot used in warehouse automation](../images/delivery-robot-render.jpg)
 
-*Figure 8.3 — A sidewalk delivery robot (realistic 3D render). Its navigation can be learned in simulation, while its lidar-based safety rules stay fixed.*
+*Figure 8.6 — A sidewalk delivery robot (realistic 3D render). Its navigation can be learned in simulation, while its lidar-based safety rules stay fixed.*
 
 ### 11.1 The two-layer architecture
 
@@ -669,7 +788,7 @@ If the model omits a relevant hazard, the shield may fail to identify it. Theref
 
 ![Warehouse mobile robot operating near a worker with a projected warning zone](../images/warehouse-robots.jpg)
 
-*Figure 8.4 — Warehouse robots combine learned navigation with fixed safety rules.*
+*Figure 8.7 — Warehouse robots combine learned navigation with fixed safety rules.*
 
 ### 11.6 Pre-shielding and post-shielding
 
@@ -682,11 +801,40 @@ The choice depends on the system architecture, the safety model, and how the lea
 
 **Further reading:** Alshiekh et al. (2018), *Safe Reinforcement Learning via Shielding*; Könighofer et al. (2025), *Shields for Safe Reinforcement Learning*.
 
+
+### ✋ Checkpoint — Topic 20 (Case File C5)
+
+Answer from memory first, then check the [Answer Key](#ak-08-t20).
+
+1. What are the three parts of a rule-based system?
+2. Give one advantage of a learning agent over a rule-based one, and one disadvantage.
+3. In a hybrid system, which part has the final say on safety?
+
+**Remember:**
+
+- Rule-based: human-written rules + facts + inference. Predictable and explainable, but brittle.
+- Learning agents adapt from rewards, but need many trials and can surprise you.
+- Hybrids use learning for performance and fixed rules for safety.
+
 ---
 
 # PART III — APPLICATIONS OF LEARNING-BASED AI
 
 # 🚀 Topic 21: Applications, Limitations & Seven Common Myths
+
+> 🧪 **Lab 404 Case File C6 · C7 · 35 min**  
+> *RL beat world champions at Go. So why isn't every robot in your home trained this way?*
+>
+> **Byte:** I read that RL beat the world Go champion. Why did it take me 2,000 tries to learn one tiny maze?
+>
+> **Dr. Ada Lin:** The Go program played millions of games against itself inside a computer, where a mistake costs nothing. In the real world, every crash breaks something. That's the core challenge of RL.
+>
+> ✍️ **Predict first.** Name one task where you would **not** want an AI to learn by trial and error in the real world. Why?
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-08-t21).
+>
+> ✍️ **Predict first (myths).** Before reading, mark each statement True or False: (1) A +10 reward makes the agent happy. (2) RL agents need humans to design the reward. (3) An agent that scores 100 % in training will work anywhere.
+
 
 ## 12. Real-World Applications
 
@@ -729,7 +877,7 @@ A simulation may simplify or misrepresent:
 
 ![Quadruped robot sim-to-real transfer illustration](../images/sim-to-real.png)
 
-*Figure 8.5 — Training in a fast physics simulation (millions of safe trials) versus deploying on a physical robot (noise, slippery floors, motor delays).*
+*Figure 8.8 — Training in a fast physics simulation (millions of safe trials) versus deploying on a physical robot (noise, slippery floors, motor delays).*
 
 A Google Research paper on quadruped locomotion describes techniques such as system identification, actuator modeling, latency simulation, and randomization of physical conditions to improve transfer from simulation to real robots.
 
@@ -888,6 +1036,28 @@ Therefore, the most accurate description is:
 
 > RLHF uses human feedback to guide model training. A reward model and PPO are components of one influential implementation, not mandatory ingredients in every preference-based training method.
 
+
+### ✋ Checkpoint — Topic 21 (Case File C6 · C7)
+
+Answer from memory first, then check the [Answer Key](#ak-08-t21).
+
+1. Why did game-playing RL succeed so early?
+2. What is the sim-to-real gap?
+3. Name two reasons RL is risky in medicine.
+
+1. Rewrite "the agent wants the reward" in accurate words.
+2. Name three decisions humans make in every RL system.
+3. Why is a simple thermostat not behaviorist AI?
+
+**Remember:**
+
+- RL works best with clear rewards, cheap trials (simulators) and hard-to-write rules: games, robotics, control.
+- Limits: many trials, unsafe exploration, the sim-to-real gap, reward design and generalisation.
+- Most real deployments combine learning, simulation, testing and safety rules.
+- Rewards are numbers, not feelings; agents optimise, they do not "want".
+- Humans design the reward, environment and training, and are responsible for the results.
+- Higher reward ≠ better behaviour; trained ≠ works everywhere.
+
 ---
 
 # PART IV — LIMITATIONS AND ENGINEERING RISKS
@@ -978,6 +1148,11 @@ A policy should not be deployed solely because its training reward has increased
 ## 19. Seven Persistent Myths About Behaviorist AI
 
 The following misconceptions arise when people interpret reinforcement-learning terminology too literally or confuse automated reactions with learning.
+
+![Weighing claims about AI](../images/weighing-ai-claims.jpg)
+
+*Figure 8.9 — Weighing claims about AI: speed, safety and comfort must be balanced by the designers. The car does not "decide what matters" on its own.*
+
 
 | Beginner myth | Technical reality |
 |---|---|
@@ -1296,6 +1471,36 @@ The most important lessons are:
 
 Try every question, prediction and activity **before** you look here. If your answer differs, reread the section the answer points to.
 
+### A. Predictions and checkpoints
+
+<a id="ak-08-t19"></a>
+
+#### Topic 19 · Case File C4 — prediction and checkpoint
+
+**Prediction (C4).** It could push dirt out of the sensor's view, cover the sensor, or move dirt around so it is "detected and then not detected" again and again. All of these score well without cleaning.
+
+**Checkpoint (C4).** 1. Sparse: rewards only at rare moments, such as the goal. Dense: frequent feedback along the way. 2. Every extra step costs a little, so routes with fewer steps get a higher total return. 3. The agent finds a way to get a high reward that does not achieve what the designer actually wanted.
+
+<a id="ak-08-t20"></a>
+
+#### Topic 20 · Case File C5 — prediction and checkpoint
+
+**Prediction (C5).** Change the situation: move the wall, change the reward (for example, reward turning left), or put them somewhere new. Rulebot keeps doing exactly the same thing; Byte's behaviour gradually changes as he learns from new rewards.
+
+**Checkpoint (C5).** 1. Facts, rules and an inference engine. 2. Advantage: it can handle situations nobody wrote rules for, or find better strategies. Disadvantage: less predictable or explainable, needs many trials, and can exploit rewards. 3. The fixed safety rule (the shield).
+
+<a id="ak-08-t21"></a>
+
+#### Topic 21 · Case File C6 · C7 — prediction and checkpoint
+
+**Prediction (C6).** Examples: driving a car, controlling medical devices, flying a plane, handling hazardous chemicals. A single "exploratory" mistake could seriously harm people.
+
+**Checkpoint (C6).** 1. Games have exact rules, perfect simulators, cheap repeated play and a clear score. 2. The difference between the simulated world used for training and the messy real world, which can make learned policies fail when deployed. 3. Exploration could harm patients; rewards such as "health" are hard to define; patients differ; mistakes cannot be undone.
+
+**Prediction (C7).** (1) **False**: a reward is a number, not a feeling. (2) **True**: humans define the reward function. (3) **False**: policies can fail in new environments.
+
+**Checkpoint (C7).** 1. "The agent's algorithm adjusts its policy to maximise the expected total reward." 2. Any three: the reward function, the actions, the state representation, the environment or simulator, the algorithm and settings (α, γ, ε), when training stops, how it is tested. 3. It follows one fixed rule and does not change its behaviour based on rewards from experience.
+
 ### B. Activities, labs and exercises
 
 <a id="ak-08-x1"></a>
@@ -1514,9 +1719,13 @@ All images in this module are stored in [`content/images/`](../images/) and were
 
 | Figure | Shows | File |
 |---|---|---|
-| 8.1 | A robot vacuum (realistic 3D render). Its designers must decide what "clean" means when it… | `robot-vacuum-render.jpg` |
-| 8.2 | The CoastRunners boat race: the intended behaviour was to finish the race; the learned beh… | `coastrunners-loop.png` |
-| 8.3 | A sidewalk delivery robot (realistic 3D render). Its navigation can be learned in simulati… | `delivery-robot-render.jpg` |
-| 8.4 | Warehouse robots combine learned navigation with fixed safety rules | `warehouse-robots.jpg` |
-| 8.5 | Training in a fast physics simulation (millions of safe trials) versus deploying on a phys… | `sim-to-real.png` |
+| 8.1 | If the reward is "dust no longer visible", hiding dust under the rug scores just as well a… | `dust-under-rug.jpg` |
+| 8.2 | A robot vacuum (realistic 3D render). Its designers must decide what "clean" means when it… | `robot-vacuum-render.jpg` |
+| 8.3 | Steps needed to reach the exit during training for different reward designs. The balanced… | `reward-designs-training.png` |
+| 8.4 | The CoastRunners boat race: the intended behaviour was to finish the race; the learned beh… | `coastrunners-loop.png` |
+| 8.5 | A robot on fixed rails follows its rules exactly; a learning robot explores and finds its… | `rails-vs-learning-robot.jpg` |
+| 8.6 | A sidewalk delivery robot (realistic 3D render). Its navigation can be learned in simulati… | `delivery-robot-render.jpg` |
+| 8.7 | Warehouse robots combine learned navigation with fixed safety rules | `warehouse-robots.jpg` |
+| 8.8 | Training in a fast physics simulation (millions of safe trials) versus deploying on a phys… | `sim-to-real.png` |
+| 8.9 | Weighing claims about AI: speed, safety and comfort must be balanced by the designers. The… | `weighing-ai-claims.jpg` |
 

@@ -5,14 +5,64 @@
 
 ---
 
+## 🚦 Start Here — How to Use This Module
+
+This module is part of **The Chronicles of Lab 404** by Team Whoisosy. It is the detailed Markdown source behind our Study Guide, Test Bank, slides and videos. New here? Read [`00_Start_Here_Module_Overview.md`](../00_Start_Here_Module_Overview.md) first.
+
+| | |
+|---|---|
+| **Topics** | 3 · Core components and the Von Neumann model · 4 · RAM vs. storage and the memory hierarchy |
+| **Time** | about 3.5 hours for the core route (+1.5 hours optional) |
+| **Before you start** | Module 01 (bits, bytes, binary and hex). |
+| **You need** | Your own laptop (to look at Task Manager or Activity Monitor) and a calculator. |
+| **Same ideas in our other resources** | Study Guide Case Files A3–A4 · Slides 14–24 · Video 02 *The Stutter*, 0:38–4:02 · Test Bank questions tagged [A3], [A4], [A4 · A6], [A3 · A8] |
+
+**How each topic works.** Every topic follows the same five steps:
+
+1. 🧪 **Story:** a short Lab 404 case with Dr. Ada Lin, Byte and Inspector Ping sets the problem.
+2. ✍️ **Predict:** write down your best guess *before* reading on.
+3. 📖 **Learn:** short explanations, figures and worked examples.
+4. ✋ **Do:** a checkpoint, activity or lab.
+5. ✅ **Check:** compare with the [Answer Key](#answer-key-module-02) at the end of the module. Answers are never placed directly under the questions.
+
+**Core route and optional sections.** Sections marked ⭐ *Going further* are optional extensions for curious learners. You can skip them: they are not needed for the checkpoints, the Study Guide or the Test Bank.
+
+### Learning path
+
+| Section | Type |
+|---|---|
+| **[Topic 3 — Core Components and the Von Neumann Model](#topic-3--core-components-and-the-von-neumann-model)** | |
+| [1. The Computer as a Coordinated System](#1-the-computer-as-a-coordinated-system) | 📖 Learn |
+| [2. The Von Neumann Stored-Program Architecture](#2-the-von-neumann-stored-program-architecture) | 📖 Learn |
+| [3. Inside the CPU](#3-inside-the-cpu) | 📖 Learn |
+| [4. Understanding CPU Performance](#4-understanding-cpu-performance) | 📖 Learn |
+| [5. CPU vs. GPU: Different Designs for Different Workloads](#5-cpu-vs-gpu-different-designs-for-different-workloads) | 📖 Learn |
+| [6. Motherboard, Connectivity, Power, and Cooling](#6-motherboard-connectivity-power-and-cooling) | 📖 Learn |
+| **[Topic 4 — RAM vs. Storage: Volatility, Speed, and Memory Hierarchy](#topic-4--ram-vs-storage-volatility-speed-and-memory-hierarchy)** | |
+| [7. Why Unsaved Work Can Disappear](#7-why-unsaved-work-can-disappear) | 📖 Learn |
+| [8. Volatile Memory vs. Non-Volatile Storage](#8-volatile-memory-vs-non-volatile-storage) | 📖 Learn |
+| [9. How DRAM Works](#9-how-dram-works) | 📖 Learn |
+| [10. How SSDs and NAND Flash Work](#10-how-ssds-and-nand-flash-work) | 📖 Learn |
+| [11. How a Hard Disk Drive (HDD) Works](#11-how-a-hard-disk-drive-hdd-works) | 📖 Learn |
+| [12. The Computer Memory Hierarchy](#12-the-computer-memory-hierarchy) | 📖 Learn |
+| [13. Virtual Memory, Paging, and Thrashing](#13-virtual-memory-paging-and-thrashing) | 📖 Learn |
+| [14. Practical Performance Diagnosis](#14-practical-performance-diagnosis) | 📖 Learn |
+| [15. Activity: Predict, Then Explore the Memory Hierarchy](#15-activity-predict-then-explore-the-memory-hierarchy) | ✋ Do |
+| [16. Knowledge Check](#16-knowledge-check) | ✅ Review |
+| [17. Calculation and Scenario Exercises](#17-calculation-and-scenario-exercises) | ✋ Do |
+| [18. Final Summary](#18-final-summary) | ✅ Review |
+| [✅ Answer Key — Module 02](#-answer-key--module-02) | ✅ Check |
+| [19. Glossary](#19-glossary) | ✅ Review |
+| [20. References and Image Credits](#20-references-and-image-credits) | ✅ Review |
+
+---
+
 ## 🧭 Learning Roadmap
 
 | Module information | Details |
 |---|---|
 | Module | 02 — Core Computer Components & The Memory Hierarchy |
 | Topics | Topic 3: Core components and CPU architecture; Topic 4: RAM, storage, and memory hierarchy |
-| Estimated study time | 2.5–3.5 hours, including exercises |
-| Prerequisites | Basic computer literacy and an introductory understanding of digital data |
 | Main question | How do the CPU, RAM, cache, and storage cooperate to run programs? |
 
 ### 🎯 Learning Objectives
@@ -57,6 +107,20 @@ flowchart TD
 # PART I — CORE COMPUTER COMPONENTS & CPU ARCHITECTURE
 
 # Topic 3 — Core Components and the Von Neumann Model
+
+> 🧪 **Lab 404 Case File A3 · 45 min**  
+> *Byte's camera feed stutters. Will a faster CPU fix everything?*
+>
+> **Byte:** When I process my camera feed, everything stutters. I asked for a faster CPU.
+>
+> **Dr. Ada Lin:** Maybe. But a computer is a team. If your memory is full or your storage is slow, a faster CPU just waits faster.
+>
+> **Inspector Ping:** Before we buy anything, let's find out what each part actually does.
+>
+> ✍️ **Predict first.** Two processors run the same program. **CPU A** runs at 3.2 GHz and **CPU B** at 4.0 GHz. Which one finishes first? Write your answer and one reason.
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-02-t3).
+
 
 ## 1. The Computer as a Coordinated System
 
@@ -235,6 +299,11 @@ These units help the processor execute different kinds of work efficiently.
 ### 3.5 The fetch–decode–execute cycle
 
 The **fetch–decode–execute cycle** is a useful simplified model of instruction processing.
+
+![The fetch–decode–execute cycle](../images/fetch-decode-execute.png)
+
+*Figure 2.3 — The fetch–decode–execute cycle: the Program Counter points to the next instruction, which is fetched from RAM, decoded by the Control Unit and executed by the ALU.*
+
 
 ```mermaid
 flowchart TD
@@ -460,7 +529,7 @@ The **motherboard** is the main printed circuit board (PCB) that connects the pr
 
 ![Physical computer motherboard](../images/motherboard-render.jpg)
 
-*Figure 2.3 — A motherboard (realistic 3D render). Find the CPU socket, the four long RAM slots, the expansion slots and the heatsinks.*
+*Figure 2.4 — A motherboard (realistic 3D render). Find the CPU socket, the four long RAM slots, the expansion slots and the heatsinks.*
 
 Important motherboard areas include:
 
@@ -534,11 +603,40 @@ Possible symptoms include:
 
 There is no single temperature threshold that applies to every CPU or GPU. Limits depend on the chip, firmware, cooling design, and operating conditions.
 
+
+### ✋ Checkpoint — Topic 3 (Case File A3)
+
+Answer from memory first, then check the [Answer Key](#ak-02-t3).
+
+1. Which register holds the address of the *next* instruction?
+2. What does "stored-program" mean in the Von Neumann model?
+3. Why is a GPU better than a CPU for processing millions of pixels?
+
+**Remember:**
+
+- CPU executes, RAM holds current work, storage keeps files, the motherboard connects, the GPU does parallel maths.
+- Von Neumann: instructions and data live in the same memory; the CPU fetches, decodes and executes.
+- Speed ≈ clock × IPC; cores, cache, RAM and storage also matter. The slowest needed part is the bottleneck.
+
 ---
 
 # PART II — RAM, STORAGE, AND THE MEMORY HIERARCHY
 
 # Topic 4 — RAM vs. Storage: Volatility, Speed, and Memory Hierarchy
+
+> 🧪 **Lab 404 Case File A4 · 40 min**  
+> *At 23:45 the power tripped. Two hours of lab report vanished, but the file from yesterday survived. Why?*
+>
+> **Byte:** At 23:45 the lab lights went out. My report was open on the screen for two hours. When the power came back, it was gone. But yesterday's file was still there!
+>
+> **Dr. Ada Lin:** Your typing lived in RAM, which needs electricity to remember anything. Yesterday you pressed Save, so that version was written to the SSD.
+>
+> **Inspector Ping:** Evidence point: "it was on the screen" never proves "it was saved".
+>
+> ✍️ **Predict first.** Your laptop has 16 GB of RAM and a 512 GB SSD. Why not just build a laptop with 512 GB of RAM and no SSD? Give two reasons.
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-02-t4).
+
 
 ## 7. Why Unsaved Work Can Disappear
 
@@ -550,11 +648,16 @@ When an application is running, it keeps active program state and working data i
 
 ![Unsaved work is lost when the power is cut](../images/unsaved-work-power-cut.png)
 
-*Figure 2.4 — Unsaved work lives only in RAM. When the power is cut, RAM loses its contents; only the version already saved to the SSD survives.*
+*Figure 2.5 — Unsaved work lives only in RAM. When the power is cut, RAM loses its contents; only the version already saved to the SSD survives.*
 
 ### 7.1 What happens when you press Save?
 
 A simplified saving process is:
+
+![Pressing Save copies the document from volatile RAM to the non-volatile SSD](../images/save-ram-to-ssd.png)
+
+*Figure 2.6 — Pressing Save copies the document from volatile RAM to the non-volatile SSD.*
+
 
 ```mermaid
 flowchart TD
@@ -627,7 +730,7 @@ The charge level represents a bit. Because the capacitor gradually loses charge,
 
 ![1T1C DRAM cell diagram](../images/ram-module-render.jpg)
 
-*Figure 2.5 — A RAM module (16 GB DDR4, realistic 3D render). Each black chip holds billions of tiny DRAM cells (one transistor + one capacitor each); the gold contacts plug into the motherboard.*
+*Figure 2.7 — A RAM module (16 GB DDR4, realistic 3D render). Each black chip holds billions of tiny DRAM cells (one transistor + one capacitor each); the gold contacts plug into the motherboard.*
 
 ### 9.2 Why DRAM needs refresh
 
@@ -704,7 +807,7 @@ This is why NAND cannot simply overwrite an arbitrary byte in place like RAM.
 
 ![Disassembled HDD and SSD](../images/hdd-ssd-render.jpg)
 
-*Figure 2.6 — An opened hard disk drive (left) and an M.2 solid-state drive (right), realistic 3D render. The HDD has a spinning platter and a moving read/write arm; the SSD has no moving parts.*
+*Figure 2.8 — An opened hard disk drive (left) and an M.2 solid-state drive (right), realistic 3D render. The HDD has a spinning platter and a moving read/write arm; the SSD has no moving parts.*
 
 ### 10.4 ⭐ What the SSD controller does
 
@@ -798,7 +901,7 @@ A computer therefore uses a **memory hierarchy**:
 
 ![Computer memory hierarchy](../images/memory-hierarchy-pyramid.png)
 
-*Figure 2.7 — The memory hierarchy: small, fast and expensive at the top (registers, cache); large, slow and cheap at the bottom (SSD, HDD).*
+*Figure 2.9 — The memory hierarchy: small, fast and expensive at the top (registers, cache); large, slow and cheap at the bottom (SSD, HDD).*
 
 ### 12.2 Memory hierarchy table
 
@@ -820,6 +923,11 @@ Latency depends on the hardware generation, access pattern, queue depth, and mea
 ### 12.3 The hierarchy trade-off
 
 As we move down the hierarchy:
+
+![Access times on a logarithmic scale, with the "one CPU cycle = one second" human scale](../images/access-times-log-scale.png)
+
+*Figure 2.10 — Access times on a logarithmic scale, with the "one CPU cycle = one second" human scale. Each step down is roughly 10–1000× slower.*
+
 
 - capacity generally increases;
 - cost per bit generally decreases;
@@ -908,7 +1016,7 @@ Benefits include:
 
 ![Virtual memory mapping](../images/virtual-memory-mmu.png)
 
-*Figure 2.8 — The memory management unit (MMU) translates virtual pages into physical RAM frames. Pages that do not fit are swapped to the SSD, which is far slower.*
+*Figure 2.11 — The memory management unit (MMU) translates virtual pages into physical RAM frames. Pages that do not fit are swapped to the SSD, which is far slower.*
 
 ### 13.2 Virtual address translation
 
@@ -981,7 +1089,7 @@ Imagine a laptop with 16 GB of physical RAM running applications whose active wo
 
 ![When RAM is full the computer freezes while it pages](../images/ram-full-freeze.png)
 
-*Figure 2.9 — When the active programs need more memory than the RAM has, the operating system keeps moving pages to and from the SSD, and the computer appears to freeze.*
+*Figure 2.12 — When the active programs need more memory than the RAM has, the operating system keeps moving pages to and from the SSD, and the computer appears to freeze.*
 
 ### 13.8 Why free SSD space does not solve RAM pressure
 
@@ -1032,6 +1140,21 @@ A computer can feel slow for different reasons. The right upgrade depends on the
 | Better GPU | 3D graphics, GPU compute, supported AI workloads | General file storage capacity |
 | Better cooling | Sustained performance when thermal throttling occurs | Workloads limited by storage or insufficient RAM |
 
+
+### ✋ Checkpoint — Topic 4 (Case File A4)
+
+Answer from memory first, then check the [Answer Key](#ak-02-t4).
+
+1. Why must DRAM be refreshed?
+2. Put in order from fastest to slowest: SSD, L1 cache, DRAM, HDD, registers.
+3. What is thrashing, and how can you stop it?
+
+**Remember:**
+
+- RAM is fast, temporary and volatile; storage is slower, permanent and non-volatile. Saving copies data from RAM to storage.
+- The memory hierarchy trades speed for size and cost; caches hide slow memory.
+- Virtual memory uses the SSD when RAM is full. Too much swapping (thrashing) makes the computer crawl.
+
 ---
 
 # PART III — INTERACTIVE LABS, PRACTICE, AND REVIEW
@@ -1039,6 +1162,11 @@ A computer can feel slow for different reasons. The right upgrade depends on the
 ## 15. Activity: Predict, Then Explore the Memory Hierarchy
 
 **Your task:** before you open each card below, write two predictions for that level: (a) does it keep its data when the power is off? (b) is it faster or slower than RAM? Then open the card, check, and correct your notes. *(On paper or in the PDF, the cards are already open: cover them with a sheet of paper first.)*
+
+![A real terminal session](../images/terminal-memory.png)
+
+*Figure 2.13 — A real terminal session: `free -h` shows RAM (7.8 GiB in total) and `df -h` shows storage (252 GB). RAM and storage are reported separately because they are different things.*
+
 
 <details>
 <summary><strong>Registers</strong></summary>
@@ -1221,6 +1349,24 @@ mindmap
 
 Try every question, prediction and activity **before** you look here. If your answer differs, reread the section the answer points to.
 
+### A. Predictions and checkpoints
+
+<a id="ak-02-t3"></a>
+
+#### Topic 3 · Case File A3 — prediction and checkpoint
+
+**Prediction (A3).** You cannot tell from GHz alone. If CPU A does more work per cycle (higher IPC), it can be faster, as in the worked example. A good answer mentions IPC, cores or cache.
+
+**Checkpoint (A3).** 1. The **Program Counter (PC)**. 2. The program's instructions are stored in memory as data, so the computer can run a different program just by loading different instructions. 3. A GPU has thousands of simple cores that perform the same operation on many pixels at the same time; a CPU has a few powerful cores designed for complex, step-by-step logic.
+
+<a id="ak-02-t4"></a>
+
+#### Topic 4 · Case File A4 — prediction and checkpoint
+
+**Prediction (A4).** Good reasons: RAM costs far more per GB; it uses power to refresh constantly; and it **loses everything when power is lost**, so the OS and files would vanish at every shutdown.
+
+**Checkpoint (A4).** 1. Each bit is stored as charge in a tiny capacitor that leaks; without regular refreshing, the charge (the bit) would disappear. 2. Registers → L1 cache → DRAM → SSD → HDD. 3. Constant swapping of pages between RAM and storage because RAM is too small for the running programs. Close programs or add RAM.
+
 ### B. Activities, labs and exercises
 
 <a id="ak-02-x1"></a>
@@ -1384,13 +1530,17 @@ All images in this module are stored in [`content/images/`](../images/) and were
 |---|---|---|
 | 2.1 | The kitchen analogy for the Von Neumann model: the CPU (chef) works on instructions and da… | `computer-kitchen-analogy.png` |
 | 2.2 | A desktop CPU (realistic 3D render). Inside the package, the processor die holds the cores… | `cpu-render.jpg` |
-| 2.3 | A motherboard (realistic 3D render). Find the CPU socket, the four long RAM slots, the exp… | `motherboard-render.jpg` |
-| 2.4 | Unsaved work lives only in RAM. When the power is cut, RAM loses its contents; only the ve… | `unsaved-work-power-cut.png` |
-| 2.5 | A RAM module (16 GB DDR4, realistic 3D render). Each black chip holds billions of tiny DRA… | `ram-module-render.jpg` |
-| 2.6 | An opened hard disk drive (left) and an M.2 solid-state drive (right), realistic 3D render… | `hdd-ssd-render.jpg` |
-| 2.7 | The memory hierarchy: small, fast and expensive at the top (registers, cache); large, slow… | `memory-hierarchy-pyramid.png` |
-| 2.8 | The memory management unit (MMU) translates virtual pages into physical RAM frames. Pages… | `virtual-memory-mmu.png` |
-| 2.9 | When the active programs need more memory than the RAM has, the operating system keeps mov… | `ram-full-freeze.png` |
+| 2.3 | The fetch–decode–execute cycle: the Program Counter points to the next instruction, which… | `fetch-decode-execute.png` |
+| 2.4 | A motherboard (realistic 3D render). Find the CPU socket, the four long RAM slots, the exp… | `motherboard-render.jpg` |
+| 2.5 | Unsaved work lives only in RAM. When the power is cut, RAM loses its contents; only the ve… | `unsaved-work-power-cut.png` |
+| 2.6 | Pressing Save copies the document from volatile RAM to the non-volatile SSD | `save-ram-to-ssd.png` |
+| 2.7 | A RAM module (16 GB DDR4, realistic 3D render). Each black chip holds billions of tiny DRA… | `ram-module-render.jpg` |
+| 2.8 | An opened hard disk drive (left) and an M.2 solid-state drive (right), realistic 3D render… | `hdd-ssd-render.jpg` |
+| 2.9 | The memory hierarchy: small, fast and expensive at the top (registers, cache); large, slow… | `memory-hierarchy-pyramid.png` |
+| 2.10 | Access times on a logarithmic scale, with the "one CPU cycle = one second" human scale. Ea… | `access-times-log-scale.png` |
+| 2.11 | The memory management unit (MMU) translates virtual pages into physical RAM frames. Pages… | `virtual-memory-mmu.png` |
+| 2.12 | When the active programs need more memory than the RAM has, the operating system keeps mov… | `ram-full-freeze.png` |
+| 2.13 | A real terminal session: `free -h` shows RAM (7.8 GiB in total) and `df -h` shows storage… | `terminal-memory.png` |
 
 ---
 

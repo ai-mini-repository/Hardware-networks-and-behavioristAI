@@ -9,14 +9,75 @@
 
 ---
 
+## 🚦 Start Here — How to Use This Module
+
+This module is part of **The Chronicles of Lab 404** by Team Whoisosy. It is the detailed Markdown source behind our Study Guide, Test Bank, slides and videos. New here? Read [`00_Start_Here_Module_Overview.md`](../00_Start_Here_Module_Overview.md) first.
+
+| | |
+|---|---|
+| **Topics** | 9 · Network fundamentals and types · 10 · Network devices and transmission media · 11 · Addresses and protocols |
+| **Time** | about 4 hours for the core route (+1 hour optional) |
+| **Before you start** | Module 01 (binary, bits vs. bytes) and Module 02 (RAM vs. storage). |
+| **You need** | A calculator. |
+| **Same ideas in our other resources** | Study Guide Case Files B1–B3 · Slides 38–50 · Video 03 *The Great Packet Race*, 0:35–4:31 · Test Bank questions tagged [B1], [B2], [B3], [B2 · B3 · B4] |
+
+**How each topic works.** Every topic follows the same five steps:
+
+1. 🧪 **Story:** a short Lab 404 case with Dr. Ada Lin, Byte and Inspector Ping sets the problem.
+2. ✍️ **Predict:** write down your best guess *before* reading on.
+3. 📖 **Learn:** short explanations, figures and worked examples.
+4. ✋ **Do:** a checkpoint, activity or lab.
+5. ✅ **Check:** compare with the [Answer Key](#answer-key-module-05) at the end of the module. Answers are never placed directly under the questions.
+
+**Core route and optional sections.** Sections marked ⭐ *Going further* are optional extensions for curious learners. You can skip them: they are not needed for the checkpoints, the Study Guide or the Test Bank.
+
+### Learning path
+
+| Section | Type |
+|---|---|
+| **[Topic 9 — Network Fundamentals and Types](#topic-9--network-fundamentals-and-types)** | |
+| [1. The LAN Is Not the Internet](#1-the-lan-is-not-the-internet) | 📖 Learn |
+| [2. Why Networks Use Packets and Frames](#2-why-networks-use-packets-and-frames) | 📖 Learn |
+| [3. Bandwidth vs. Latency vs. Throughput](#3-bandwidth-vs-latency-vs-throughput) | 📖 Learn |
+| [4. Network Scope: PAN, LAN, MAN, and WAN](#4-network-scope-pan-lan-man-and-wan) | 📖 Learn |
+| [5. Network Topologies](#5-network-topologies) | 📖 Learn |
+| **[Topic 10 — Network Devices and Transmission Media](#topic-10--network-devices-and-transmission-media)** | |
+| [6. Why a Home “Wi-Fi Router” Is More Than a Router](#6-why-a-home-wi-fi-router-is-more-than-a-router) | 📖 Learn |
+| [7. The Four Core Network Devices](#7-the-four-core-network-devices) | 📖 Learn |
+| [8. Transmission Media: Copper, Fiber, and Wi-Fi](#8-transmission-media-copper-fiber-and-wi-fi) | 📖 Learn |
+| **[Topic 11 — Network Addresses and Protocols](#topic-11--network-addresses-and-protocols)** | |
+| [9. Why Does a Laptop Use Domain, IP, and MAC Addresses?](#9-why-does-a-laptop-use-domain-ip-and-mac-addresses) | 📖 Learn |
+| [10. IPv4, IPv6, Subnet Masks, Private IPs, and NAT](#10-ipv4-ipv6-subnet-masks-private-ips-and-nat) | 📖 Learn |
+| [11. DHCP — Automatically Configuring a Device](#11-dhcp--automatically-configuring-a-device) | 📖 Learn |
+| [12. ARP — Finding a Local MAC Address](#12-arp--finding-a-local-mac-address) | 📖 Learn |
+| [13. DNS — Translating Domain Names into IP Addresses](#13-dns--translating-domain-names-into-ip-addresses) | 📖 Learn |
+| [14. TCP vs. UDP — Two Transport Protocols](#14-tcp-vs-udp--two-transport-protocols) | 📖 Learn |
+| [15. HTTP, HTTPS, and TLS](#15-http-https-and-tls) | 📖 Learn |
+| [16. Workflow A — Joining a Wi-Fi Network](#16-workflow-a--joining-a-wi-fi-network) | ✋ Do |
+| [17. Workflow B — Printing to a Local Printer](#17-workflow-b--printing-to-a-local-printer) | ✋ Do |
+| [18. Workflow C — Opening a Website](#18-workflow-c--opening-a-website) | ✋ Do |
+| [19. Workflow D — Diagnosing “The Internet Is Down”](#19-workflow-d--diagnosing-the-internet-is-down) | ✋ Do |
+| [20. Activity A — Build the Encapsulation Stack](#20-activity-a--build-the-encapsulation-stack) | ✋ Do |
+| [21. Activity B — Transfer-Time Calculations](#21-activity-b--transfer-time-calculations) | ✋ Do |
+| [22. Activity C — Same Subnet or Default Gateway?](#22-activity-c--same-subnet-or-default-gateway) | ✋ Do |
+| [23. Activity D — Act Out DHCP's DORA](#23-activity-d--act-out-dhcps-dora) | ✋ Do |
+| [24. Activity E — Match the Protocol to the Job](#24-activity-e--match-the-protocol-to-the-job) | ✋ Do |
+| [25. Knowledge Check](#25-knowledge-check) | ✅ Review |
+| [26. Scenario-Based Exercises](#26-scenario-based-exercises) | ✋ Do |
+| [27. Practical Troubleshooting Checklist](#27--practical-troubleshooting-checklist) | ⭐ Optional |
+| [28. Final Summary](#28-final-summary) | ✅ Review |
+| [✅ Answer Key — Module 05](#-answer-key--module-05) | ✅ Check |
+| [29. Glossary](#29-glossary) | ✅ Review |
+| [30. References and Further Reading](#30-references-and-further-reading) | ✅ Review |
+
+---
+
 ## 🧭 Module Roadmap
 
 | Module information | Details |
 |---|---|
 | Module | 05 — Network Fundamentals, Devices & Core Protocols |
 | Topics | Topic 9: Network fundamentals and types; Topic 10: Network devices and transmission media; Topic 11: Network addresses and protocols |
-| Estimated study time | 3–4 hours, including interactive activities |
-| Prerequisites | Basic computer architecture, operating-system concepts, binary numbers, and data representation |
 | Central question | How does information move from one device to another, and how do networks know where to send it? |
 
 ### 🎯 Learning Objectives
@@ -66,6 +127,20 @@ flowchart TD
 # PART I — NETWORK FUNDAMENTALS
 
 # Topic 9 — Network Fundamentals and Types
+
+> 🧪 **Lab 404 Case File B1 · 35 min**  
+> *A ship's anchor cut an undersea cable. Our video call to Europe slowed down, but it didn't drop. How?*
+>
+> **Inspector Ping:** Breaking news: a ship dragged its anchor and damaged an undersea fibre cable. Byte's video call to a lab in Europe got choppy for a moment, then carried on.
+>
+> **Byte:** How can my video still arrive if the road is broken?
+>
+> **Dr. Ada Lin:** Because your video is not one long stream down one road. It's cut into thousands of small packets, and routers can send them along other paths.
+>
+> ✍️ **Predict first.** You download a 100 MB file on a "100 Mbps" connection. Guess: about **1 second, 8 seconds or 100 seconds** in the best case?
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-05-t9).
+
 
 ## 1. The LAN Is Not the Internet
 
@@ -119,6 +194,11 @@ A shared network must support communication from multiple devices. Dividing data
 
 **Packet switching** is a method of communication in which data is divided into smaller units and transmitted across a network.
 
+![Packet switching](../images/packet-switching.png)
+
+*Figure 5.3 — Packet switching: the packets of one file may take different routes and are put back in order by the receiver.*
+
+
 Networks use packet switching for three main reasons:
 
 1. **Line sharing:** Smaller transmissions allow multiple users and applications to share network links instead of one enormous transfer occupying the medium for an extended period.
@@ -145,7 +225,7 @@ A common introductory description is:
 
 ![UDP encapsulation diagram](../images/encapsulation-layers.png)
 
-*Figure 5.3 — Encapsulation as nesting dolls: the Ethernet/Wi-Fi frame wraps the IP packet, which wraps the TCP segment, which wraps the TLS record, which wraps the HTTP request.*
+*Figure 5.4 — Encapsulation as nesting dolls: the Ethernet/Wi-Fi frame wraps the IP packet, which wraps the TCP segment, which wraps the TLS record, which wraps the HTTP request.*
 
 ### 2.3 Encapsulation: Wrapping data as it travels down the network stack
 
@@ -245,6 +325,11 @@ Actual throughput may be lower than a link's advertised bandwidth because of:
 
 ### 3.4 Comparison
 
+
+![Bandwidth (how wide the road is), latency (how long the trip takes) and throughput (how mu](../images/bandwidth-latency-throughput.png)
+
+*Figure 5.5 — Bandwidth (how wide the road is), latency (how long the trip takes) and throughput (how much actually arrives) are three different measures.*
+
 | Measure | Meaning | Common unit | Example question |
 |---|---|---|---|
 | Bandwidth | Link capacity | Mbps / Gbps | How much data could this link carry per second? |
@@ -321,7 +406,7 @@ A **network topology** describes how devices and connections are arranged.
 
 ![Network topologies](../images/network-scales-topologies.png)
 
-*Figure 5.4 — Left: network scales from PAN to WAN. Right: a star topology (every device connects to a central switch, common in LANs) and a mesh topology (many redundant links, common between routers).*
+*Figure 5.6 — Left: network scales from PAN to WAN. Right: a star topology (every device connects to a central switch, common in LANs) and a mesh topology (many redundant links, common between routers).*
 
 ### 5.1 Common topologies
 
@@ -368,11 +453,40 @@ These are network architecture models rather than physical cable layouts.
 
 **Key distinction:** A topology describes the arrangement of network connections; client–server and P2P describe how devices provide and consume services.
 
+
+### ✋ Checkpoint — Topic 9 (Case File B1)
+
+Answer from memory first, then check the [Answer Key](#ak-05-t9).
+
+1. Give two advantages of packet switching.
+2. Which is more important for an online game, high bandwidth or low latency? Why?
+3. Is email part of the World Wide Web?
+
+**Remember:**
+
+- Data travels as packets that share links, can be rerouted and are resent individually if lost.
+- Bandwidth = capacity, latency = delay, throughput = what you actually get.
+- PAN < LAN/WLAN < MAN < WAN. The Internet is the network; the Web is one service on it.
+
 ---
 
 # PART II — NETWORK DEVICES AND TRANSMISSION MEDIA
 
 # Topic 10 — Network Devices and Transmission Media
+
+> 🧪 **Lab 404 Case File B2 · 40 min**  
+> *The Internet is down, yet Byte can still print in the lab. What is really inside the plastic Wi-Fi box?*
+>
+> **Byte:** The Internet just went down. But I sent my report to the lab printer, and it printed! How?
+>
+> **Inspector Ping:** Because the printer is on the *local* network. Your print job never needed to leave the building.
+>
+> **Dr. Ada Lin:** That little box on the wall that everyone calls "the router" is actually three or four different devices squeezed into one case.
+>
+> ✍️ **Predict first.** Which device do you think decides whether a packet should go to the printer in this room or out to the Internet: the **access point**, the **switch** or the **router**?
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-05-t10).
+
 
 ## 6. Why a Home “Wi-Fi Router” Is More Than a Router
 
@@ -384,7 +498,7 @@ A typical home networking device is often called a *Wi-Fi router*. In practice, 
 
 ![Inside one consumer "Wi-Fi router": (1) a wireless access point, (2) a small switch with LAN ports, and (3) a router that forwards traffic to the ISP](../images/inside-wifi-router.png)
 
-*Figure 5.5 — Inside one consumer "Wi-Fi router": (1) a wireless access point, (2) a small switch with LAN ports, and (3) a router that forwards traffic to the ISP.*
+*Figure 5.7 — Inside one consumer "Wi-Fi router": (1) a wireless access point, (2) a small switch with LAN ports, and (3) a router that forwards traffic to the ISP.*
 
 This combination is convenient for homes and small offices. Larger organizations often deploy access points, switches, and routers as separate devices so that each can be positioned and managed according to network requirements.
 
@@ -408,6 +522,11 @@ The NIC provides the device with a way to send and receive network traffic.
 
 A **Wireless Access Point (WAP)** provides Wi-Fi connectivity and bridges wireless devices onto the local network.
 
+![A wireless access point on a ceiling (realistic 3D render)](../images/access-point-render.jpg)
+
+*Figure 5.8 — A wireless access point on a ceiling (realistic 3D render). It turns radio signals from laptops and phones into frames on the wired LAN.*
+
+
 In the introductory model used in this module:
 - wireless clients connect to the access point;
 - the access point connects to the wired LAN;
@@ -425,7 +544,7 @@ When a frame arrives, the switch uses its forwarding information to decide where
 
 ![Gigabit Ethernet switch](../images/network-switch-render.jpg)
 
-*Figure 5.6 — A 24-port network switch (realistic 3D render). Each cable goes to one device or wall socket; green lights show active links.*
+*Figure 5.9 — A 24-port network switch (realistic 3D render). Each cable goes to one device or wall socket; green lights show active links.*
 
 ## 7.4 Router — forwarding between IP networks
 
@@ -450,6 +569,11 @@ Suppose:
 - laptop IP: `192.168.1.10`;
 - printer IP: `192.168.1.20`;
 - subnet mask: `255.255.255.0`.
+
+![The local printing path](../images/lan-printing-path.png)
+
+*Figure 5.10 — The local printing path: laptop → access point → switch → printer. The router and the Internet are not involved.*
+
 
 The two addresses are in the same `/24` subnet in this example. The laptop can communicate with the printer through the local network. It does not need to send the packet to the default gateway for external routing.
 
@@ -493,7 +617,7 @@ Fiber-optic cable carries light pulses through glass or other optical material.
 
 ![Optical fiber cable](../images/optical-fibre-render.jpg)
 
-*Figure 5.7 — Optical fibre (realistic 3D render). Glass fibres as thin as a hair carry data as pulses of light.*
+*Figure 5.11 — Optical fibre (realistic 3D render). Glass fibres as thin as a hair carry data as pulses of light.*
 
 There are two main types of optical fibre:
 - **Single-mode fiber**;
@@ -544,15 +668,47 @@ Common use cases:
 | Electrically noisy environment | Fiber | Optical transmission is not affected by electrical noise in the same way as copper |
 | Flexible device movement | Wi-Fi | No physical cable is required at the client device |
 
+
+### ✋ Checkpoint — Topic 10 (Case File B2)
+
+Answer from memory first, then check the [Answer Key](#ak-05-t10).
+
+1. What is the difference between a switch and a router?
+2. Why does fibre suit long distances better than copper?
+3. Your laptop shows full Wi-Fi bars but no web pages load. Name two devices that could still be the problem.
+
+**Remember:**
+
+- NIC connects a device; switch connects devices in a LAN (MAC); AP adds Wi-Fi; router connects networks (IP); modem talks to the ISP line.
+- A home "router" combines several devices; local traffic does not need the Internet.
+- Copper is cheap but limited to ~100 m; fibre is fast and long-distance; Wi-Fi is convenient but shared and affected by walls.
+
 ---
 
 # PART III — NETWORK ADDRESSES AND PROTOCOLS
 
 # Topic 11 — Network Addresses and Protocols
 
+> 🧪 **Lab 404 Case File B3 · 50 min**  
+> *Why does every laptop need two different addresses, and who hands them out?*
+>
+> **Byte:** My network card already has a MAC address burned into it. Why do I also need an IP address? Isn't one address enough?
+>
+> **Dr. Ada Lin:** Think of your name, your home address and your ID number. Each one is useful for a different job. Networks work the same way.
+>
+> ✍️ **Predict first.** Laptop `192.168.1.10` with subnet mask `255.255.255.0` wants to reach (a) `192.168.1.20` and (b) `93.184.216.34`. Which one can it reach directly on the LAN, and which must go to the router?
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-05-t11).
+
+
 ## 9. Why Does a Laptop Use Domain, IP, and MAC Addresses?
 
 Think of sending a parcel to a person.
+
+![Three identities](../images/name-ip-mac-analogy.png)
+
+*Figure 5.12 — Three identities: the domain name is like a contact name, the IP address like a street address, and the MAC address like an ID badge.*
+
 
 Think of three kinds of identity:
 
@@ -661,6 +817,11 @@ In this example:
 
 Consider these two examples using a `/24` subnet mask.
 
+![Comparing 192](../images/subnet-mask-check.png)
+
+*Figure 5.13 — Comparing 192.168.1.10 and 192.168.1.20 with mask 255.255.255.0: the network parts match, so the frame goes straight through the switch.*
+
+
 **Example A — local destination**
 
 ```text
@@ -722,7 +883,7 @@ DHCP uses a four-step exchange, remembered by the acronym **DORA**:
 
 ![DHCP DORA exchange](../images/dhcp-dora-and-arp.png)
 
-*Figure 5.8 — Left: DHCP's four-step DORA exchange (Discover, Offer, Request, Acknowledge). Right: ARP finding the MAC address that belongs to an IP address on the local network.*
+*Figure 5.14 — Left: DHCP's four-step DORA exchange (Discover, Offer, Request, Acknowledge). Right: ARP finding the MAC address that belongs to an IP address on the local network.*
 
 ### 11.1 DORA explained
 
@@ -828,7 +989,7 @@ When the answer is not cached, a DNS resolver consults several levels of the DNS
 
 ![Iterative DNS resolver](../images/dns-lookup.png)
 
-*Figure 5.9 — The laptop asks its DNS resolver, which asks the root, .com and example.com name servers. DNS returns the IP address, never the web page itself.*
+*Figure 5.15 — The laptop asks its DNS resolver, which asks the root, .com and example.com name servers. DNS returns the IP address, never the web page itself.*
 
 ### 13.2 DNS does not download the website
 
@@ -962,6 +1123,22 @@ flowchart TD
 Without appropriate transport security, data sent over a network may be exposed to observation or modification by parties able to intercept the communication.
 
 HTTPS protects web traffic in transit and helps the browser verify that it is communicating with the intended server identity.
+
+
+### ✋ Checkpoint — Topic 11 (Case File B3)
+
+Answer from memory first, then check the [Answer Key](#ak-05-t11).
+
+1. Why is a MAC address alone not enough to deliver a packet to a website in another country?
+2. What do the four letters of DORA stand for?
+3. Why does a home router need NAT?
+
+**Remember:**
+
+- MAC = local delivery (switches); IP = end-to-end routing (routers). Ports pick the program.
+- The subnet mask decides local vs. remote; remote traffic goes to the default gateway.
+- DHCP gives your settings, ARP finds MACs, DNS finds IPs. TCP is reliable; UDP is fast.
+- Each layer wraps the data in its own header (encapsulation).
 
 ---
 
@@ -1315,6 +1492,32 @@ A developer is comparing TCP and UDP for an application.
 
 Try every question, prediction and activity **before** you look here. If your answer differs, reread the section the answer points to.
 
+### A. Predictions and checkpoints
+
+<a id="ak-05-t9"></a>
+
+#### Topic 9 · Case File B1 — prediction and checkpoint
+
+**Prediction (B1).** **8 seconds** in the best case: 100 MB = 800 megabits, and 800 ÷ 100 = 8.
+
+**Checkpoint (B1).** 1. Any two: links are shared fairly; traffic can be rerouted around failures; only lost packets are resent. 2. **Low latency.** A game sends small updates constantly, so the delay matters more than capacity. 3. **No.** Email is a different Internet service (it uses protocols such as SMTP and IMAP), although you may read it in a web browser.
+
+<a id="ak-05-t10"></a>
+
+#### Topic 10 · Case File B2 — prediction and checkpoint
+
+**Prediction (B2).** The **router** decides whether a packet leaves the LAN. Devices compare the destination with their own network using the subnet mask (B3); traffic for another network is sent to the router (default gateway).
+
+**Checkpoint (B2).** 1. A switch forwards frames between devices on the same LAN using MAC addresses; a router forwards packets between different networks using IP addresses. 2. Light in glass loses very little strength over distance and is not affected by electrical interference. 3. Any two of: the router, the modem/ISP link, or DNS settings. (DNS is a service rather than a device; B3.)
+
+<a id="ak-05-t11"></a>
+
+#### Topic 11 · Case File B3 — prediction and checkpoint
+
+**Prediction (B3).** (a) `192.168.1.20` is **local**: same network part 192.168.1. (b) `93.184.216.34` is **remote**, so it goes to the router.
+
+**Checkpoint (B3).** 1. MAC addresses are only used on the local link; routers between networks forward by IP address, and the MAC address changes at every hop (B4). 2. Discover, Offer, Request, Acknowledge. 3. Because many private devices must share one public IPv4 address, and private addresses cannot be used on the public Internet.
+
 ### B. Activities, labs and exercises
 
 <a id="ak-05-x1"></a>
@@ -1486,12 +1689,18 @@ All images in this module are stored in [`content/images/`](../images/) and were
 |---|---|---|
 | 5.1 | The Lab 404 classroom LAN. A print job (laptop → access point → switch → printer) stays in… | `classroom-lan.png` |
 | 5.2 | A home wireless router (realistic 3D render): a router, a small switch and a Wi-Fi access… | `home-router-render.jpg` |
-| 5.3 | Encapsulation as nesting dolls: the Ethernet/Wi-Fi frame wraps the IP packet, which wraps… | `encapsulation-layers.png` |
-| 5.4 | Left: network scales from PAN to WAN. Right: a star topology (every device connects to a c… | `network-scales-topologies.png` |
-| 5.5 | Inside one consumer "Wi-Fi router": (1) a wireless access point, (2) a small switch with L… | `inside-wifi-router.png` |
-| 5.6 | A 24-port network switch (realistic 3D render). Each cable goes to one device or wall sock… | `network-switch-render.jpg` |
-| 5.7 | Optical fibre (realistic 3D render). Glass fibres as thin as a hair carry data as pulses o… | `optical-fibre-render.jpg` |
-| 5.8 | Left: DHCP's four-step DORA exchange (Discover, Offer, Request, Acknowledge). Right: ARP f… | `dhcp-dora-and-arp.png` |
-| 5.9 | The laptop asks its DNS resolver, which asks the root, .com and example.com name servers… | `dns-lookup.png` |
+| 5.3 | Packet switching: the packets of one file may take different routes and are put back in or… | `packet-switching.png` |
+| 5.4 | Encapsulation as nesting dolls: the Ethernet/Wi-Fi frame wraps the IP packet, which wraps… | `encapsulation-layers.png` |
+| 5.5 | Bandwidth (how wide the road is), latency (how long the trip takes) and throughput (how mu… | `bandwidth-latency-throughput.png` |
+| 5.6 | Left: network scales from PAN to WAN. Right: a star topology (every device connects to a c… | `network-scales-topologies.png` |
+| 5.7 | Inside one consumer "Wi-Fi router": (1) a wireless access point, (2) a small switch with L… | `inside-wifi-router.png` |
+| 5.8 | A wireless access point on a ceiling (realistic 3D render). It turns radio signals from la… | `access-point-render.jpg` |
+| 5.9 | A 24-port network switch (realistic 3D render). Each cable goes to one device or wall sock… | `network-switch-render.jpg` |
+| 5.10 | The local printing path: laptop → access point → switch → printer. The router and the Inte… | `lan-printing-path.png` |
+| 5.11 | Optical fibre (realistic 3D render). Glass fibres as thin as a hair carry data as pulses o… | `optical-fibre-render.jpg` |
+| 5.12 | Three identities: the domain name is like a contact name, the IP address like a street add… | `name-ip-mac-analogy.png` |
+| 5.13 | Comparing 192.168.1.10 and 192.168.1.20 with mask 255.255.255.0: the network parts match,… | `subnet-mask-check.png` |
+| 5.14 | Left: DHCP's four-step DORA exchange (Discover, Offer, Request, Acknowledge). Right: ARP f… | `dhcp-dora-and-arp.png` |
+| 5.15 | The laptop asks its DNS resolver, which asks the root, .com and example.com name servers… | `dns-lookup.png` |
 
 > **Final thought:** Networking is a coordinated process. Applications create data, protocols add the information needed for delivery, devices forward frames and packets, and transmission media carry signals between systems. Domain names, IP addresses, MAC addresses, DHCP, ARP, DNS, TCP, UDP, and HTTPS each solve a different part of the communication problem.

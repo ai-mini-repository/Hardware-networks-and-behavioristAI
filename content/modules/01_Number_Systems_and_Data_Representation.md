@@ -9,14 +9,62 @@
 
 ---
 
+## 🚦 Start Here — How to Use This Module
+
+This module is part of **The Chronicles of Lab 404** by Team Whoisosy. It is the detailed Markdown source behind our Study Guide, Test Bank, slides and videos. New here? Read [`00_Start_Here_Module_Overview.md`](../00_Start_Here_Module_Overview.md) first.
+
+| | |
+|---|---|
+| **Topics** | 1 · Number systems · 2 · Digital data representation |
+| **Time** | about 3 hours for the core route (+1 hour of optional sections) |
+| **Before you start** | None. You only need to be able to use a calculator. |
+| **You need** | A calculator, paper and pencil. |
+| **Same ideas in our other resources** | Study Guide Case Files A1–A2 · Slides 6–13 · Video 01 *Byte's First Word*, 0:56–5:34 · Test Bank questions tagged [A1], [A2], [A1 · A2] |
+
+**How each topic works.** Every topic follows the same five steps:
+
+1. 🧪 **Story:** a short Lab 404 case with Dr. Ada Lin, Byte and Inspector Ping sets the problem.
+2. ✍️ **Predict:** write down your best guess *before* reading on.
+3. 📖 **Learn:** short explanations, figures and worked examples.
+4. ✋ **Do:** a checkpoint, activity or lab.
+5. ✅ **Check:** compare with the [Answer Key](#answer-key-module-01) at the end of the module. Answers are never placed directly under the questions.
+
+**Core route and optional sections.** Sections marked ⭐ *Going further* are optional extensions for curious learners. You can skip them: they are not needed for the checkpoints, the Study Guide or the Test Bank.
+
+### Learning path
+
+| Section | Type |
+|---|---|
+| **[🔢 Topic 1: Number Systems — Binary, Octal, Decimal & Hexadecimal](#-topic-1-number-systems--binary-octal-decimal--hexadecimal)** | |
+| [1. Why Do Computers Use Binary?](#1-why-do-computers-use-binary) | 📖 Learn |
+| [2. Positional Notation](#2-positional-notation) | 📖 Learn |
+| [3. Converting Between Number Systems](#3-converting-between-number-systems) | 📖 Learn |
+| [4. Quick Reference: Values 0–15](#4-quick-reference-values-015) | 📖 Learn |
+| [5. Basic Binary Arithmetic](#5-basic-binary-arithmetic) | 📖 Learn |
+| [6. Bits, Nibbles, Bytes, Words, and Storage Capacity](#6-bits-nibbles-bytes-words-and-storage-capacity) | 📖 Learn |
+| **[🧬 Topic 2: Digital Data — How Numbers, Text, Images & Sound Become Bits](#-topic-2-digital-data--how-numbers-text-images--sound-become-bits)** | |
+| [7. One Bit Pattern, Many Meanings](#7-one-bit-pattern-many-meanings) | 📖 Learn |
+| [8. Number Representation in Computers](#8-number-representation-in-computers) | 📖 Learn |
+| [9. Text Representation: ASCII, Unicode, and UTF-8](#9-text-representation-ascii-unicode-and-utf-8) | 📖 Learn |
+| [10. Digital Image Representation](#10-digital-image-representation) | 📖 Learn |
+| [11. Digital Audio Representation](#11-digital-audio-representation) | 📖 Learn |
+| [12. Digital Video Representation](#12-digital-video-representation) | 📖 Learn |
+| [13. Independent Practice: Number Conversion](#13-independent-practice-number-conversion) | ✋ Do |
+| [14. Conceptual Review](#14-conceptual-review) | ✅ Review |
+| [15. Calculation Challenges](#15-calculation-challenges) | ✋ Do |
+| [16. Key Takeaways](#16-key-takeaways) | ✅ Review |
+| [✅ Answer Key — Module 01](#-answer-key--module-01) | ✅ Check |
+| [17. Glossary](#17-glossary) | ✅ Review |
+| [18. References and Image Credits](#18-references-and-image-credits) | ✅ Review |
+
+---
+
 ## 🧭 Learning Roadmap
 
 | Module information | Details |
 |---|---|
 | Subject | Number systems and digital data representation |
 | Coverage | Numbers, text, images, audio, and video |
-| Estimated study time | 2–3 hours, including exercises |
-| Prerequisites | Basic arithmetic |
 | Learning outcome | Convert numbers between bases and explain how digital data is represented |
 
 ### 🎯 Learning Objectives
@@ -56,6 +104,22 @@ flowchart TD
 ---
 
 # PART I — NUMBER SYSTEMS
+
+# 🔢 Topic 1: Number Systems — Binary, Octal, Decimal & Hexadecimal
+
+> 🧪 **Lab 404 Case File A1 · 40 min**  
+> *Why do engineers write memory addresses and colours in strange codes like 0x7FFE or #FF8800?*
+>
+> **Byte:** Dr. Lin, my error log says *"crash at address 0x7FFE"*. And the lab's paint chart says our orange is *#FF8800*. Are these secret codes?
+>
+> **Dr. Ada Lin:** Not secret, just compact. Inside you, everything is stored as 0s and 1s. Hexadecimal is how humans write long binary numbers without getting lost.
+>
+> **Inspector Ping:** Prove it, Byte. By the end of this file you should be able to turn `0x7FFE` back into binary yourself.
+>
+> ✍️ **Predict first.** The decimal number **10** has two digits. How many **binary** digits (bits) do you think you need to write the decimal number 10? Write your guess.
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-01-t1).
+
 
 ## 1. Why Do Computers Use Binary?
 
@@ -141,6 +205,11 @@ The binary number `10101101₂` means:
 \]
 
 ### 2.3 Place values in an 8-bit binary number
+
+
+![A real terminal session](../images/terminal-number-conversions.png)
+
+*Figure 1.3 — A real terminal session: the letter A is stored as the byte 0x41 = 65 = 1000001 in binary, and 10101101₂ = 0xAD = 173. Try the same conversions by hand.*
 
 | Position | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -386,9 +455,38 @@ Example: `chmod 754`
 
 The result is `rwxr-xr--`: the owner can read, write, and execute; the group can read and execute; other users can only read.
 
+
+### ✋ Checkpoint — Topic 1 (Case File A1)
+
+Answer from memory first, then check the [Answer Key](#ak-01-t1).
+
+1. What is `0x1F` in decimal?
+2. Why does each hex digit match exactly four bits, and not three or five?
+3. A student writes 6 in binary as `0110` and another writes `110`. Who is right?
+
+**Remember:**
+
+- All number systems use place values; only the base changes (2, 8, 10 or 16).
+- Computers use binary because two voltage states are fast and reliable to tell apart.
+- One hex digit = four bits. Hex is a short, readable way to write binary.
+
 ---
 
 # PART II — DIGITAL DATA REPRESENTATION
+
+# 🧬 Topic 2: Digital Data — How Numbers, Text, Images & Sound Become Bits
+
+> 🧪 **Lab 404 Case File A2 · 40 min**  
+> *If RAM and SSDs only hold 0s and 1s, how can they hold a selfie, a song and this sentence?*
+>
+> **Byte:** I found the byte `01000001` in my memory. Is it the number 65 or the letter A?
+>
+> **Dr. Ada Lin:** Both, and neither. A byte is just a pattern. It becomes "65" or "A" only when a program applies a rule to it.
+>
+> ✍️ **Predict first.** A photo is 1920 × 1080 pixels and each pixel uses 3 bytes. Without calculating exactly, is the uncompressed photo closer to **6 KB, 6 MB or 6 GB**?
+>
+> Write your answer down before you read on. You will check it in the [Answer Key](#ak-01-t2).
+
 
 ## 7. One Bit Pattern, Many Meanings
 
@@ -569,7 +667,7 @@ A raster image consists of rows and columns of **pixels**. Each pixel stores col
 
 ![Bitmap versus vector illustration](../images/bits-many-meanings.png)
 
-*Figure 1.3 — Numbers, text, images, audio and video are all stored as bits. Each format uses different rules to turn the same kind of bits into meaning.*
+*Figure 1.4 — Numbers, text, images, audio and video are all stored as bits. Each format uses different rules to turn the same kind of bits into meaning.*
 
 Two important raster-image parameters are:
 
@@ -648,7 +746,7 @@ Sound in the air is a continuous pressure wave. A microphone converts it into an
 
 ![PCM sampling and quantization](../images/audio-sampling.png)
 
-*Figure 1.4 — Sampling: the red dots are measurements of the blue sound wave, each rounded to the nearest level the bit depth allows.*
+*Figure 1.5 — Sampling: the red dots are measurements of the blue sound wave, each rounded to the nearest level the bit depth allows.*
 
 ### 11.2 Sampling rate
 
@@ -766,6 +864,22 @@ These terms are often confused:
 - A **container** is a file format that can hold one or more audio, video, subtitle, and metadata streams.
 
 For example, an `.mp4` file may contain H.264 video and AAC audio. MP4 is the container; H.264 and AAC are codecs.
+
+
+### ✋ Checkpoint — Topic 2 (Case File A2)
+
+Answer from memory first, then check the [Answer Key](#ak-01-t2).
+
+1. What does `11111111` mean as an unsigned 8-bit number, and as a two's complement number?
+2. Why can UTF-8 open old ASCII files without problems?
+3. Your internet speed is 100 Mbps. Roughly how many megabytes per second is that, at best?
+
+**Remember:**
+
+- Bits only mean something when a program applies a rule (data type, file format).
+- Two's complement stores negative numbers; fixed sizes can overflow.
+- Image size = width × height × bytes per pixel; audio bit rate = sample rate × bit depth × channels.
+- kB = 1,000 bytes, KiB = 1,024 bytes; Mb (bits) ≠ MB (bytes).
 
 ---
 
@@ -900,6 +1014,24 @@ mindmap
 ## ✅ Answer Key — Module 01
 
 Try every question, prediction and activity **before** you look here. If your answer differs, reread the section the answer points to.
+
+### A. Predictions and checkpoints
+
+<a id="ak-01-t1"></a>
+
+#### Topic 1 · Case File A1 — prediction and checkpoint
+
+**Prediction (A1).** Decimal 10 = 8 + 2 = `1010₂`, so you need **4 bits**. Binary needs more digits than decimal because each place only holds 0 or 1.
+
+**Checkpoint (A1).** 1. 1×16 + 15 = **31**. 2. Because 16 = 2⁴: four bits give exactly 16 combinations, one for each hex digit 0–F. 3. **Both.** Leading zeros do not change the value. `0110` is simply written as a full nibble.
+
+<a id="ak-01-t2"></a>
+
+#### Topic 2 · Case File A2 — prediction and checkpoint
+
+**Prediction (A2).** About **6 MB** (6,220,800 bytes). That is why cameras compress photos to JPEG.
+
+**Checkpoint (A2).** 1. Unsigned: **255**. Two's complement: −128 + 127 = **−1**. 2. Because UTF-8 uses the same single-byte codes as ASCII for the first 128 characters. 3. 100 Mbps ÷ 8 = **12.5 MB/s** in ideal conditions. Real downloads are slower because of overhead and congestion (B1).
 
 ### B. Activities, labs and exercises
 
@@ -1044,8 +1176,9 @@ All images in this module are stored in [`content/images/`](../images/) and were
 |---|---|---|
 | 1.1 | A desktop CPU (realistic 3D render made by Team Whoisosy). The metal lid spreads heat; the… | `cpu-render.jpg` |
 | 1.2 | A binary clock (realistic 3D render). Each column is one decimal digit of the time, read f… | `binary-clock-render.jpg` |
-| 1.3 | Numbers, text, images, audio and video are all stored as bits. Each format uses different… | `bits-many-meanings.png` |
-| 1.4 | Sampling: the red dots are measurements of the blue sound wave, each rounded to the neares… | `audio-sampling.png` |
+| 1.3 | A real terminal session: the letter A is stored as the byte 0x41 = 65 = 1000001 in binary,… | `terminal-number-conversions.png` |
+| 1.4 | Numbers, text, images, audio and video are all stored as bits. Each format uses different… | `bits-many-meanings.png` |
+| 1.5 | Sampling: the red dots are measurements of the blue sound wave, each rounded to the neares… | `audio-sampling.png` |
 
 ---
 
