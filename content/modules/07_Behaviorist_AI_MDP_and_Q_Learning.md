@@ -942,7 +942,7 @@ Q_{\text{new}}(A,\text{Right})
 \end{aligned}
 \]
 
-![Our offline Q-learning demo (activities/qlearn](../images/qlearning-demo-screenshot.png)
+![Offline Q-learning demo after 100 episodes](../images/qlearning-demo-screenshot.png)
 
 *Figure 7.6 — Our offline Q-learning demo (activities/qlearn.html) after 100 training episodes: each square shows its best Q-value and the greedy arrow; values rise towards the exit.*
 

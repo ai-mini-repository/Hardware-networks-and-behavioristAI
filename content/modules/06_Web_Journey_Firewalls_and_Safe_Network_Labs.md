@@ -725,7 +725,7 @@ sequenceDiagram
     Note over F: Match response to established state
     F-->>C: Permit matching response
     S-->>F: Unsolicited new connection attempt
-    Note over F: No matching state; evaluate inbound policy
+    Note over F: No matching state – evaluate inbound policy
 ```
 
 ### 15.3 What stateful inspection does—and does not do

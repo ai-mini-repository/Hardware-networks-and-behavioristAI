@@ -119,13 +119,13 @@ A shared network must support communication from multiple devices. Dividing data
 
 **Packet switching** is a method of communication in which data is divided into smaller units and transmitted across a network.
 
-The source material highlights three reasons for this approach:
+Networks use packet switching for three main reasons:
 
 1. **Line sharing:** Smaller transmissions allow multiple users and applications to share network links instead of one enormous transfer occupying the medium for an extended period.
 2. **Error recovery:** Smaller units make it possible for higher-level protocols to recover from missing or corrupted data without restarting an entire large-file transfer.
 3. **Flexible forwarding:** Packets can be forwarded through network devices, and different packets may experience different paths or delays.
 
-The source uses approximately 1,500 bytes as an illustrative packet size. This is a teaching approximation, not a universal size for every packet or frame.
+In this module we use about 1,500 bytes as an example packet size, because that is the usual maximum payload of an Ethernet frame (the MTU). It is a teaching example, not a fixed size for every packet.
 
 ### 2.2 Packet versus frame
 
@@ -224,12 +224,12 @@ A useful network measurement is **Round-Trip Time (RTT)**, often called ping: th
 
 The highway analogy is travel time from City A to City B and back.
 
-The source gives the following illustrative comparison:
+Compare two connections:
 
 - A geostationary satellite connection may offer high bandwidth, such as 100 Mbps, while having high latency because the signal travels a long distance to and from the satellite.
 - Fiber-optic links can offer high bandwidth and comparatively low latency.
 
-The source's example cites approximately 35,786 km for geostationary orbital altitude and around 600 ms as a satellite-latency illustration. Actual latency depends on the complete route, network equipment, and service design.
+A geostationary satellite orbits about 35,786 km above the equator. A request and its reply must travel up and down twice, so the round trip typically takes around 600 ms, even when the bandwidth is high. Actual latency also depends on the rest of the route and the equipment.
 
 ### 3.3 Throughput — what is actually delivered
 
@@ -286,7 +286,7 @@ This is an ideal estimate. Real transfer time is affected by protocol overhead, 
 
 Networks are often classified according to the geographic area they cover.
 
-| Network scope | Typical distance in the source | Examples |
+| Network scope | Typical distance (approximate) | Examples |
 |---|---:|---|
 | **PAN — Personal Area Network** | 1–10 metres | Bluetooth earbuds, smartwatch, wireless mouse |
 | **LAN / WLAN — Local / Wireless Local Area Network** | 10–300 metres | Home, classroom, or office computers and printers |
@@ -468,18 +468,18 @@ This explains why a local print job can continue even when the Internet connecti
 
 ## 8. Transmission Media: Copper, Fiber, and Wi-Fi
 
-A network needs a medium through which signals travel. The source distinguishes guided media, which use a physical path, from unguided media, which transmit through space.
+A network needs a medium through which signals travel. Media are either **guided**, using a physical path such as a copper or glass cable, or **unguided**, sending signals through space as radio waves.
 
 ### 8.1 Twisted-pair copper Ethernet
 
 Twisted-pair Ethernet cable contains pairs of copper conductors twisted together. The twisting helps reduce electromagnetic interference and crosstalk.
 
-Common cable categories in the source:
+Common cable categories:
 - Cat5e;
 - Cat6;
 - Cat6a.
 
-The source gives a typical maximum channel distance of up to 100 metres and a speed range of 1–10 Gbps, depending on cable category and deployment.
+A twisted-pair Ethernet channel is normally limited to about 100 metres, with speeds from 1 Gbps (Cat5e) up to 10 Gbps (Cat6a), depending on the category and installation.
 
 Common use cases:
 - desktop computers;
@@ -495,7 +495,7 @@ Fiber-optic cable carries light pulses through glass or other optical material.
 
 *Figure 5.7 — Optical fibre (realistic 3D render). Glass fibres as thin as a hair carry data as pulses of light.*
 
-The source distinguishes:
+There are two main types of optical fibre:
 - **Single-mode fiber**;
 - **Multi-mode fiber**.
 
@@ -511,7 +511,7 @@ Common use cases:
 
 Wi-Fi uses electromagnetic radio waves to connect devices without a physical cable.
 
-The source identifies:
+Wi-Fi uses three frequency bands:
 - 2.4 GHz;
 - 5 GHz;
 - 6 GHz.
@@ -532,7 +532,7 @@ Common use cases:
 |---|---|---|---|---|
 | Twisted-pair copper (Cat5e/Cat6/Cat6a) | Guided / wired | Electrical signals over twisted copper pairs | Up to 100 m; 1–10 Gbps | PCs, wall jacks, switches, access points |
 | Fiber-optic (single-mode / multi-mode) | Guided / wired | Light pulses in optical fiber | 300 m to 100+ km; 10–400+ Gbps | Campus, data center, backbone |
-| Wi-Fi (802.11; 2.4/5/6 GHz) | Unguided / wireless | Radio waves | 30–100 m indoors in the source's example | Laptops, phones, tablets, mobile devices |
+| Wi-Fi (802.11; 2.4/5/6 GHz) | Unguided / wireless | Radio waves | about 30–100 m indoors | Laptops, phones, tablets, mobile devices |
 
 ### 8.5 Choosing a medium
 
@@ -554,7 +554,7 @@ Common use cases:
 
 Think of sending a parcel to a person.
 
-The source uses three types of identity as an analogy:
+Think of three kinds of identity:
 
 1. **Human-readable name / domain name:** easy for people to remember, but a network needs an address to deliver traffic.
 2. **IP address:** identifies a device or interface at the network layer and supports routing between networks.
@@ -669,7 +669,7 @@ Destination: 192.168.1.20
 Mask:        255.255.255.0
 ```
 
-Both addresses have the same first three octets. In this example, they are in the same subnet. The source can send a frame directly on the local network after resolving the destination's link-layer address.
+Both addresses have the same first three octets. In this example, they are in the same subnet. The sending laptop can send a frame directly on the local network after resolving the destination's link-layer address.
 
 **Example B — remote destination**
 
@@ -679,7 +679,7 @@ Destination: 93.184.216.34
 Mask:        255.255.255.0
 ```
 
-The destination is outside the local `/24` subnet. The source sends the traffic toward its configured default gateway.
+The destination is outside the local `/24` subnet. The sending laptop therefore sends the traffic to its configured default gateway.
 
 ```mermaid
 flowchart TD
@@ -713,7 +713,7 @@ IPv6 provides a vastly larger address space than IPv4.
 
 **Dynamic Host Configuration Protocol (DHCP)** automatically provides network configuration information to a client.
 
-The source describes the four-step process using the acronym **DORA**:
+DHCP uses a four-step exchange, remembered by the acronym **DORA**:
 
 1. Discover
 2. Offer
@@ -735,7 +735,7 @@ The source describes the four-step process using the acronym **DORA**:
 
 ### 11.2 What can DHCP provide?
 
-The source identifies:
+Wi-Fi uses three frequency bands:
 - client IP address;
 - subnet mask;
 - default gateway;
@@ -820,7 +820,7 @@ DNS is often described as the Internet's phonebook.
 
 ### 13.1 DNS lookup hierarchy
 
-The source describes a resolver consulting several levels of the DNS hierarchy:
+When the answer is not cached, a DNS resolver consults several levels of the DNS hierarchy:
 
 1. Root DNS servers (`.`)
 2. Top-Level Domain (TLD) servers, such as `.org`
@@ -867,7 +867,7 @@ TCP and UDP are transport-layer protocols. They provide different communication 
 
 ## 14.1 TCP — Transmission Control Protocol
 
-The source describes TCP as a tracked and reliable delivery method.
+TCP is a connection-oriented, reliable delivery method: every segment is numbered, acknowledged and resent if it is lost.
 
 Key characteristics:
 - connection establishment using a three-way handshake;
@@ -898,7 +898,7 @@ sequenceDiagram
 
 ### 14.2 UDP — User Datagram Protocol
 
-The source describes UDP as a fast, connectionless transport protocol.
+UDP is a fast, connectionless transport protocol: it sends datagrams without a handshake and without resending lost data.
 
 Introductory characteristics:
 - no TCP-style three-way connection handshake;
@@ -914,7 +914,7 @@ Introductory characteristics:
 | Delivery model | Reliable, ordered byte stream | Datagram delivery without built-in reliability or ordering |
 | Retransmission | TCP provides retransmission mechanisms | No built-in UDP retransmission |
 | Relative overhead | More transport control | Lower transport-level overhead |
-| Example uses in the source | Web, email, file downloads | Live calls, online gaming, DNS queries |
+| Example uses | Web, email, file downloads | Live calls, online gaming, DNS queries |
 
 **Technical precision note:** UDP itself does not retransmit lost datagrams, but an application built on UDP can add its own reliability or recovery mechanisms. Similarly, TCP reliability is implemented by the transport protocol, not by the IP layer.
 
@@ -942,7 +942,7 @@ TLS provides security mechanisms that include:
 - authentication of the server through certificate validation;
 - integrity protection for transmitted data.
 
-The source specifically references TLS 1.3.
+This module uses TLS 1.3, the current version of TLS, in its examples.
 
 ### 15.2 Simplified HTTPS communication flow
 
