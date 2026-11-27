@@ -819,7 +819,9 @@ The published case study does not establish that every data center can achieve t
 
 **Lesson:** When discussing real-world applications, identify the actual learning method and preserve the scope of the reported evidence.
 
-## 16. Application 4 — Reinforcement Learning from Human Feedback (RLHF)
+## 16. ⭐ Application 4 — Reinforcement Learning from Human Feedback (RLHF)
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 Large language models can be trained using human feedback to make their outputs more useful and more consistent with human preferences.
 

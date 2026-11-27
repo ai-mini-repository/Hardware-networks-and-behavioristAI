@@ -1,5 +1,5 @@
 # 🛡️ MODULE 06
-# The Web Journey, Firewalls & Network Troubleshooting Labs
+# The Web Journey, Firewalls & Safe Network Labs
 
 ### From a browser request to a secure connection: packet journeys, DNS, TCP, TLS, stateful firewall rules, evidence-based diagnostics, and browser developer tools
 
@@ -252,7 +252,9 @@ sequenceDiagram
 | NS | Identifies authoritative name servers | Delegation of DNS responsibility |
 | TXT | Stores text information associated with a name | Domain verification and email-security policies |
 
-### 5.3 DNS transport: a useful qualification
+### 5.3 ⭐ DNS transport: a useful qualification
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 Traditional DNS queries commonly use UDP port 53. TCP port 53 is also used in circumstances such as large responses and zone transfers. Other DNS transport methods exist, including DNS over TLS (DoT) and DNS over HTTPS (DoH).
 
@@ -306,7 +308,9 @@ A simplified TLS 1.3 sequence:
 
 TLS 1.3's full handshake is designed to reduce handshake latency compared with older TLS versions. A typical full TLS 1.3 handshake uses one round trip after the underlying TCP connection is established. Session resumption can have different timing characteristics.
 
-### 6.3 HTTP/3: the modern alternative to the TCP path
+### 6.3 ⭐ HTTP/3: the modern alternative to the TCP path
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 HTTP/3 changes the transport arrangement:
 
@@ -830,6 +834,9 @@ A hash such as SHA-256 can detect changes when compared against a trusted value,
 
 # 🩺 Topic 14: Basic Safety and Evidence-Based Troubleshooting
 
+> 🧭 **Beginner scope for this topic.** You will **not** repair a real network here, and you should never change shared equipment such as the classroom router. As a beginner your job is to **observe and report**: describe the problem precisely, find out what still works, and give clear evidence to the person who looks after the network. The deeper diagnostic tables later in this topic are marked ⭐ *Going further*.
+
+
 ## 18. Never Unplug the Shared Router First
 
 Imagine one student cannot open a website during an online examination. Restarting the classroom router immediately may disconnect every student, teacher, and shared device.
@@ -853,7 +860,9 @@ A better approach is **evidence-based troubleshooting**:
 | Many devices on one LAN | Several users lose external access | Shared gateway, DNS, ISP, or network policy may be involved |
 | Local devices work, external sites fail | Printing works but web browsing fails | Local LAN may be operating while WAN or DNS access is impaired |
 
-### 18.2 A safe troubleshooting decision tree
+### 18.2 ⭐ A safe troubleshooting decision tree
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 ```mermaid
 flowchart TD
@@ -875,7 +884,9 @@ This diagram is a guide for narrowing the problem. Real networks can have multip
 
 ---
 
-## 19. Read the Symptom Before Choosing a Test
+## 19. ⭐ Read the Symptom Before Choosing a Test
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 | Observed symptom | Possible area | Safe initial check |
 |---|---|---|
@@ -900,7 +911,9 @@ Use several independent observations before drawing a conclusion.
 
 ---
 
-## 20. A Layer-by-Layer Troubleshooting Method
+## 20. ⭐ A Layer-by-Layer Troubleshooting Method
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 | Layer / area | Question | Evidence to collect |
 |---|---|---|
@@ -917,11 +930,24 @@ Use several independent observations before drawing a conclusion.
 
 # PART IV — PRACTICAL NETWORK LABS
 
-# 🧪 Topic 15: Network Activities & Interactive Platform Labs
+# 🧪 Topic 15: Network Lab Day — See Your Own Network
 
 > **Safety first:** Perform these exercises only on a device and network you are authorized to inspect. The commands in this section are intended for observation and basic connectivity testing. Do not change router, firewall, DNS, or IP settings during the labs unless an instructor or administrator has explicitly authorized the change.
 
-## 21. Lab 15.1 — Safe Command-Line Diagnostics
+## 21. Lab 15.1 — See Your Own Network (Read-Only Commands)
+
+> 🔒 **Safe-use rules for this lab.** Run these commands only on **your own laptop**. Steps 1–3 only *read* information and change nothing. Steps 4–5 send a few small test messages: do them only on your home network or when your teacher allows it. Never scan other people's devices.
+>
+> **No terminal, or not allowed to use one?** Use the offline sample output in Figure 6.3 and the real terminal screenshot in Figure 6.4 to fill in the worksheet.
+
+![Offline sample of network settings](../images/offline-network-sample.png)
+
+*Figure 6.3 — Offline sample output for this lab: IP 192.168.1.10/24, gateway 192.168.1.1, and the printer at 192.168.1.20 with its MAC address in the ARP cache.*
+
+![Terminal screenshot showing a MAC address, IP address and default gateway](../images/terminal-network-config.png)
+
+*Figure 6.4 — A real terminal session (Linux) reading the network card's MAC address, the IP address and the default gateway. Only reading commands were used.*
+
 
 ### Objective
 
@@ -1022,7 +1048,7 @@ The returned address can vary. Do not expect every resolver or every date to pro
 
 **Observation:** `nslookup` requests DNS information. It does not download the website's HTML page.
 
-### Step 4 — Test the local gateway
+### Step 4 — Test the local gateway (only with permission)
 
 First identify the actual default gateway from Step 1. Then test it.
 
@@ -1034,7 +1060,7 @@ Replace `192.168.1.1` with your actual gateway address.
 
 A reply suggests that the gateway is reachable using ICMP. No reply is not conclusive because some devices or policies block ICMP.
 
-### Step 5 — Test external IP reachability
+### Step 5 — Test external IP reachability (only with permission)
 
 ```bash
 ping 8.8.8.8
@@ -1180,7 +1206,7 @@ Compare:
 
 ![Chrome DevTools Network panel reference illustration](../images/offline-timing-waterfall.png)
 
-*Figure 6.3 — Offline sample of a browser timing waterfall: DNS lookup, TCP connection, TLS handshake, request sent, waiting for the server (TTFB) and content download.*
+*Figure 6.5 — Offline sample of a browser timing waterfall: DNS lookup, TCP connection, TLS handshake, request sent, waiting for the server (TTFB) and content download.*
 
 ---
 
@@ -1266,49 +1292,41 @@ The browser interprets the URL, checks available name information, and obtains a
 
 ---
 
-## 25. Lab 15.5 — Diagnose a Network Incident Without Disrupting Others
+## 25. Lab 15.5 — Paper Case: The Portal That Will Not Load
+
+**Goal:** practise the beginner troubleshooting habit: observe, compare, report. **Time:** 20 minutes. **You need:** this page only. Nothing is run on a real network.
 
 ### Scenario
 
-During a class, one student reports that a learning portal does not load. Other students appear to be working normally. The student can still print to the local network printer.
+During a lesson, Leo says: "The internet is broken!" Inspector Ping hands you four evidence cards collected from Leo's laptop.
 
-### Your investigation
+| Card | Evidence |
+|---|---|
+| 1 | Other students' laptops open the learning portal normally. |
+| 2 | Leo's laptop can print to the lab printer at `192.168.1.20` and can open `www.bit.edu.cn`. |
+| 3 | The browser shows `ERR_NAME_NOT_RESOLVED` for `portal.lab404.example`. Leo typed the address from memory. |
+| 4 | Settings on Leo's laptop: IP `192.168.1.37/24`, gateway `192.168.1.1`, DNS server `192.168.1.1` (the same as everyone else's). |
 
-1. Ask whether other websites load.
-2. Check whether the issue occurs in another browser or on another authorized device.
-3. Inspect the device's IP address, subnet, gateway, and DNS server.
-4. Query the portal's hostname using `nslookup`.
-5. Record the exact browser error and time.
-6. If permitted, compare gateway and external-IP reachability.
-7. Inspect the request in DevTools if the site resolves and the browser reaches it.
-8. Escalate the evidence to the network or service administrator.
+### Your tasks
 
-### Do not
+1. **Scope:** is the problem affecting everyone, one device, or one website on one device? Which cards tell you?
+2. **What still works?** List two things that prove the Wi-Fi and the Internet connection are working.
+3. **Best explanation:** which part of the website journey (Topic 12) failed, and what is the most likely simple cause?
+4. **Safe next step:** what should Leo check first, and what must he **not** do?
+5. **Report:** if the first check does not help, write a two-sentence report for the teacher using the template below.
 
-- unplug the shared router;
-- disable the firewall;
-- change DNS settings without authorization;
-- bypass certificate warnings;
-- install unknown diagnostic tools;
-- scan networks or devices that you do not own or administer.
-
-### Incident report template
+### Report template
 
 | Field | Record |
 |---|---|
-| Date and time | |
-| Affected user / device (use an approved identifier) | |
-| Affected website or application | |
+| What fails, exactly | |
+| Since when | |
+| Who is affected | |
 | Exact error message | |
-| Do other websites work? | |
-| Do local network services work? | |
-| IP configuration valid? | |
-| DNS lookup result | |
-| Gateway test result | |
-| External reachability result | |
-| DevTools status / timing evidence | |
-| Steps already attempted | |
-| Recommended escalation | |
+| What still works | |
+| What I already checked | |
+
+> ⭐ **Going further (optional).** IT technicians continue with read-only tests such as `nslookup portal.lab404.example` and compare the result with a classmate's laptop. Do this only on your own device and only if your teacher allows it.
 
 ---
 
@@ -1584,7 +1602,9 @@ All images in this module are stored in [`content/images/`](../images/) and were
 |---|---|---|
 | 6.1 | The TCP three-way handshake (SYN, SYN-ACK, ACK) followed by the TLS 1.3 handshake, then th… | `tcp-tls-handshakes.png` |
 | 6.2 | A firewall as a gatekeeper between networks: it checks each parcel against its list, but a… | `firewall-gatekeeper.jpg` |
-| 6.3 | Offline sample of a browser timing waterfall: DNS lookup, TCP connection, TLS handshake, r… | `offline-timing-waterfall.png` |
+| 6.3 | Offline sample output for this lab: IP 192.168.1.10/24, gateway 192.168.1.1, and the print… | `offline-network-sample.png` |
+| 6.4 | A real terminal session (Linux) reading the network card's MAC address, the IP address and… | `terminal-network-config.png` |
+| 6.5 | Offline sample of a browser timing waterfall: DNS lookup, TCP connection, TLS handshake, r… | `offline-timing-waterfall.png` |
 
 ---
 

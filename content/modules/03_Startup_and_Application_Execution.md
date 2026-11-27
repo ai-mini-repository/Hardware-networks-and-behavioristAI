@@ -215,7 +215,9 @@ The meaning of a beep or LED pattern is manufacturer- and model-specific. Always
 
 ---
 
-## 5. UEFI Initialization Phases
+## 5. ⭐ UEFI Initialization Phases
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 The five-stage relay is easy to remember, but UEFI implementations can be described in more detailed phases.
 
@@ -272,7 +274,9 @@ Examples include:
 
 The bootloader is not the same thing as the firmware Boot Manager. The firmware chooses and launches a boot application; the boot application then carries out operating-system-specific loading steps.
 
-### 6.3 The EFI System Partition (ESP)
+### 6.3 ⭐ The EFI System Partition (ESP)
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 On a typical UEFI/GPT installation, the **EFI System Partition** is a small FAT-formatted partition containing EFI boot applications and related files.
 
@@ -433,7 +437,9 @@ After authentication, the OS creates or activates a user session and starts sess
 
 It uses cryptographic signatures, certificates, and firmware-maintained databases to verify boot applications.
 
-### 9.2 The Secure Boot key databases
+### 9.2 ⭐ The Secure Boot key databases
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 Four terms are especially important:
 
@@ -485,7 +491,9 @@ It does not, by itself:
 
 **Secure Boot and full-disk encryption solve different problems.** Secure Boot helps validate early boot software; disk encryption protects data at rest. They can be used together.
 
-### 9.6 Secure Boot vs. Measured Boot
+### 9.6 ⭐ Secure Boot vs. Measured Boot
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 | Feature | Secure Boot | Measured Boot |
 |---|---|---|
@@ -496,7 +504,9 @@ It does not, by itself:
 
 ---
 
-## 10. Network Booting: PXE and UEFI Network Boot
+## 10. ⭐ Network Booting: PXE and UEFI Network Boot
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 ### 10.1 Does normal startup require the internet?
 
@@ -550,7 +560,9 @@ PXE is useful in:
 
 ---
 
-## 11. Evidence-Based Startup Troubleshooting
+## 11. ⭐ Evidence-Based Startup Troubleshooting
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 A useful technician does not guess that a component is broken from one symptom. Instead, the technician asks: **What stage has the computer demonstrably reached?**
 
@@ -776,7 +788,9 @@ With **demand paging**, pages are brought into physical memory when they are fir
 
 This can reduce startup work and avoid loading unused portions of a large program.
 
-### 15.3 Shared libraries and dynamic linking
+### 15.3 ⭐ Shared libraries and dynamic linking
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 Applications commonly depend on shared libraries.
 
@@ -941,7 +955,9 @@ flowchart TD
     G --> H["Data becomes persistent according to device and flush guarantees"]
 ```
 
-### 17.3 What is a system call?
+### 17.3 ⭐ What is a system call?
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 A **system call** is a controlled interface through which an application requests a service from the operating-system kernel.
 
@@ -1064,9 +1080,9 @@ A local application can run even if the internet is disconnected. Only functions
 
 # PART III — PRACTICAL LABS, DIAGNOSTICS, AND REVIEW
 
-## 20. Interactive Lab: Explore the Boot Sequence
+## 20. Activity: Order and Explore the Boot Sequence
 
-Select a stage to see what it does and what evidence you might observe.
+**Your task:** without looking back, write the five startup stages in order and one thing you could *see* on the screen at each stage. Then open the cards one at a time and check your list.
 
 <details>
 <summary><strong>Stage 1 — Power-on and reset</strong></summary>
@@ -1113,9 +1129,9 @@ System services and user-session components start. The operating system presents
 
 </details>
 
-## 21. Interactive Lab: Diagnose the Startup Symptom
+## 21. Activity: Which Stage Failed? (Paper Case)
 
-Choose the symptom that most closely matches a computer you are troubleshooting.
+**Your task:** for each symptom, decide which startup stage (1–5) most likely failed and why, *before* you open its card. This is a paper exercise: do not open or change a real computer's firmware settings.
 
 <details>
 <summary><strong>A. Power indicators are on, but the screen is black</strong></summary>
@@ -1167,7 +1183,9 @@ Check Wi-Fi/Ethernet status, gateway reachability, DNS resolution, and whether o
 
 </details>
 
-## 22. Interactive Lab: Explore the Application Lifecycle
+## 22. Activity: Explain the Application Lifecycle
+
+**Your task:** for each step below, write one sentence saying what the operating system does, then open the card and compare.
 
 <details>
 <summary><strong>1 — Select</strong></summary>
@@ -1363,7 +1381,9 @@ A program calls a file-writing API and receives a success result. The computer l
 
 ---
 
-## 25. Practical Tools for Observing Processes and Startup
+## 25. ⭐ Practical Tools for Observing Processes and Startup
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 You can connect the theory to a real computer using built-in tools.
 

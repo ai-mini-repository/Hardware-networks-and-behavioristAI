@@ -232,7 +232,9 @@ Thus:
 10101101_2 = 255_8 = 173_{10}
 \]
 
-### 3.5 Converting binary fractions
+### 3.5 ⭐ Converting binary fractions
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 Fractional positions use negative powers.
 
@@ -364,7 +366,9 @@ In everyday use, KB and MB are often used loosely. The standards distinguish bet
 
 This difference helps explain why the capacity displayed by an operating system may appear smaller than the number printed on a storage device's packaging.
 
-### 6.2 Octal in Linux file permissions
+### 6.2 ⭐ Octal in Linux file permissions
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 Each octal digit represents three permission bits:
 
@@ -476,7 +480,9 @@ Mathematically, the result is +128, but that value is outside the signed 8-bit r
 
 > **Important:** Carry-out and signed overflow are different concepts. Carry-out is primarily relevant to unsigned arithmetic; signed overflow is determined by the signs of the operands and the sign of the result.
 
-### 8.4 Fractional numbers: IEEE 754 floating-point
+### 8.4 ⭐ Fractional numbers: IEEE 754 floating-point
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 Numbers such as `3.14`, `−0.1`, and \(\pi\) require a representation for fractions. A widely used standard is **IEEE 754**.
 
@@ -502,7 +508,9 @@ The binary32 exponent bias is 127, while the binary64 bias is 1023.
 
 Special exponent patterns are also used to represent zero, subnormal numbers, infinity, and NaN (*Not a Number*).
 
-### 8.5 Byte order: big-endian and little-endian
+### 8.5 ⭐ Byte order: big-endian and little-endian
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 A multi-byte number can be stored in different byte orders.
 
@@ -721,7 +729,9 @@ At 30 FPS:
 
 That is approximately **186.6 MB per second**, or about **11.2 GB per minute** for uncompressed video. Audio and metadata are not included.
 
-### 12.3 How do video codecs compress video?
+### 12.3 ⭐ How do video codecs compress video?
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 Video codecs reduce data redundancy. Two common approaches are:
 
@@ -746,7 +756,9 @@ flowchart LR
 
 Compression ratios are not fixed. They depend on the codec, resolution, frame rate, bitrate, motion complexity, and quality settings.
 
-### 12.4 Codec is not the same as container
+### 12.4 ⭐ Codec is not the same as container
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 These terms are often confused:
 

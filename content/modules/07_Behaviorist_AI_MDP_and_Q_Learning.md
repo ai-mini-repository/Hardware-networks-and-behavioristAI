@@ -14,8 +14,8 @@
 | Module | 07 — Behaviorist AI, MDPs & Q-Learning |
 | Topics | 16. Behaviorist AI · 17. Agent–Environment Loop and MDPs · 18. Rewards, Credit Assignment and Q-Learning |
 | Estimated study time | 4–5 hours, including the exercises |
-| Prerequisites | Basic Python, variables, functions, arrays or tables, and introductory AI concepts |
-| Main mathematical ideas | Probability, expected value, cumulative reward, discounting, Bellman equations |
+| Prerequisites | No programming needed for the core route: arithmetic with decimals and the ideas of Modules 01–06. Basic Python is needed only for the optional Python sections (27–28). |
+| Main mathematical ideas | Adding and multiplying decimals, probability, cumulative reward, discounting (Bellman equations are optional) |
 | Main algorithm | Tabular Q-Learning |
 | Practical setting | A small grid-world maze |
 | Learning approach | Understand the concept → inspect the diagram → work through the mathematics → test the algorithm |
@@ -736,7 +736,9 @@ A heatmap makes the idea of a value landscape easier to understand:
 
 **Note:** A state-value heatmap is not the same thing as a Q-table. A Q-table contains a value for each state–action pair, while a state-value table contains one value per state under a specified policy or optimality criterion.
 
-## 17. Bellman Equations: Breaking a Long-Term Problem into Smaller Parts
+## 17. ⭐ Bellman Equations: Breaking a Long-Term Problem into Smaller Parts
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 The Bellman principle expresses the value of a state or action in terms of immediate reward plus the value of what happens next.
 
@@ -766,7 +768,9 @@ The value of moving Right depends on:
 
 The action is valuable when it leads to a favorable combination of immediate and future outcomes.
 
-## 18. Monte Carlo Learning vs. Temporal-Difference Learning
+## 18. ⭐ Monte Carlo Learning vs. Temporal-Difference Learning
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 Both approaches learn from experience, but they update estimates in different ways.
 
@@ -1086,7 +1090,9 @@ If the agent continues choosing random actions at a high rate, it may keep makin
 
 The goal is not necessarily to eliminate all exploration during training. The goal is to use an exploration strategy appropriate to the learning objective and environment.
 
-## 24. Q-Learning Is Off-Policy
+## 24. ⭐ Q-Learning Is Off-Policy
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 Q-Learning is described as **off-policy** because it learns the value of a greedy target policy while it may behave according to a different exploratory policy.
 
@@ -1181,7 +1187,9 @@ For each episode:
 Return the learned Q-table and policy
 ```
 
-## 27. Python Example — A Small Tabular Q-Learning Agent
+## 27. ⭐ Python Example — A Small Tabular Q-Learning Agent
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 The following code demonstrates a simple deterministic grid world. It is designed for learning the mechanics of tabular Q-Learning rather than for production use.
 
@@ -1351,7 +1359,9 @@ print("\nQ-table shape:", Q.shape)
 
 **Implementation note:** This is a compact demonstration. It uses a fixed starting state and a small discrete state space. More advanced tasks require careful handling of terminal and truncated episodes, stochastic transitions, ties between actions, and reproducible evaluation.
 
-## 28. Optional Extension — Use a Standard RL Environment
+## 28. ⭐ Optional Extension — Use a Standard RL Environment
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 The [Gymnasium environment API](https://gymnasium.farama.org/api/env/) provides a common interface for interacting with many reinforcement-learning environments.
 
@@ -1379,7 +1389,9 @@ The distinction between `terminated` and `truncated` is important for learning a
 
 # PART V — BEYOND TABULAR Q-LEARNING
 
-## 29. The Four Broad Families of Reinforcement-Learning Algorithms
+## 29. ⭐ The Four Broad Families of Reinforcement-Learning Algorithms
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 Reinforcement learning contains several families of methods. The categories below are useful for introductory comparison, although some modern algorithms combine ideas from more than one family.
 
@@ -1451,7 +1463,9 @@ Examples include model-based planning systems and methods such as MuZero, which 
 | Actor–Critic | Policy and value estimates | Combines policy learning with value-based evaluation | More components and tuning |
 | Model-based | Environment dynamics or predictive model | Can support planning and sample-efficient decisions | Model errors can mislead planning |
 
-## 30. Tabular Q-Learning vs. Deep Q-Networks
+## 30. ⭐ Tabular Q-Learning vs. Deep Q-Networks
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 Tabular Q-Learning is practical when the state and action spaces are small enough to store in a table.
 

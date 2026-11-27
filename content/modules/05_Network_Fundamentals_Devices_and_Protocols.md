@@ -1047,57 +1047,70 @@ A failed test does not automatically identify one faulty component. Use the sequ
 
 ---
 
-# PART V — INTERACTIVE LEARNING ACTIVITIES
+# PART V — LEARNING ACTIVITIES
 
-## 20. Interactive Activity A — Encapsulation Explorer
+These activities need only paper and a calculator. Answers are in the [Answer Key](#answer-key-module-05).
 
-Select each layer to see what information is added as application data moves toward the physical network.
+## 20. Activity A — Build the Encapsulation Stack
 
-- Application data: the content being sent.
-- TCP or UDP: transport information.
-- IP: source and destination network addresses.
-- Ethernet or Wi-Fi: local link-layer framing.
+**Goal:** see which header carries which address. **Time:** 10 minutes.
 
-## 21. Interactive Activity B — Bandwidth and Transfer-Time Calculator
+Byte requests `http://example.com/index.html` over Wi-Fi. Four pieces are involved: a **TCP segment**, a **Wi-Fi frame**, an **HTTP request** and an **IP packet**.
 
-Enter a file size and connection bandwidth to estimate ideal transfer time.
+1. Put them in order from the innermost (created first) to the outermost (sent on the radio).
+2. Next to each one, write the address or number its header adds: MAC addresses, IP addresses, port numbers, or none.
+3. Which of the four is replaced at every router hop, and which stays the same from end to end?
+
+## 21. Activity B — Transfer-Time Calculations
+
+**Goal:** convert bytes to bits and estimate download times. **Time:** 10 minutes.
 
 \[
-t = \frac{\text{File size in megabits}}{\text{Bandwidth in megabits per second}}
+t = \frac{\text{file size in megabits}}{\text{bandwidth in megabits per second}}
+\qquad 1 \text{ byte} = 8 \text{ bits}
 \]
 
-The calculator also allows you to adjust an efficiency percentage to model the difference between theoretical capacity and practical throughput.
+1. A **200 MB** file is downloaded over a **50 Mbps** connection. What is the ideal download time?
+2. In practice, only **80 %** of the bandwidth is achieved (the throughput). How long does it take now?
+3. A **2 GB** (2,000 MB) game update is downloaded at **85 Mbps**. About how many minutes does it take?
 
-## 22. Interactive Activity C — Same Subnet or Default Gateway?
+## 22. Activity C — Same Subnet or Default Gateway?
 
-Enter two IPv4 addresses and a CIDR prefix.
+**Goal:** make the local-or-remote decision your laptop makes for every packet. **Time:** 10 minutes.
 
-The tool calculates whether both addresses belong to the same IPv4 subnet under the supplied prefix.
+Your laptop is `192.168.1.10` with mask `255.255.255.0` (`/24`). For each destination, write **local** (send directly through the switch) or **remote** (send to the default gateway):
 
-- Same subnet: local link delivery is normally used.
-- Different subnet: the sender uses its default gateway for routing.
+1. `192.168.1.1`
+2. `192.168.1.254`
+3. `192.168.0.10`
+4. `10.0.0.5`
+5. `8.8.8.8`
+6. **Challenge:** the mask is changed to `255.255.0.0` (`/16`). Which of destinations 1–5 are local now?
 
-This is a learning aid and does not inspect a real network interface or route table.
+## 23. Activity D — Act Out DHCP's DORA
 
-## 23. Interactive Activity D — DHCP DORA Sequence
+**Goal:** remember the four DHCP messages and what each one does. **Time:** 10 minutes, groups of three.
 
-Step through:
-- DHCPDISCOVER;
-- DHCPOFFER;
-- DHCPREQUEST;
-- DHCPACK.
+One learner is a **new laptop**, one is the **DHCP server** (inside the router) and one is the **observer**. Write each message on a card: *Discover, Offer, Request, Acknowledge*. The laptop and server act out the exchange; the observer records, for each card: who sends it, to whom (one device or everyone), and what information it carries.
 
-Observe how a client obtains the network configuration information needed to communicate.
+1. Why is the Discover message sent to everyone (broadcast)?
+2. List four settings the laptop has at the end of the exchange.
+3. The laptop shows the address `169.254.20.7`. What does this tell you?
 
-## 24. Interactive Activity E — Protocol Explorer
+## 24. Activity E — Match the Protocol to the Job
 
-Compare the purpose and behavior of:
-- DHCP;
-- ARP;
-- DNS;
-- TCP;
-- UDP;
-- HTTPS/TLS.
+**Goal:** know which helper protocol does what. **Time:** 5 minutes.
+
+Match each protocol to one job.
+
+| Protocol | Job |
+|---|---|
+| A. DHCP | 1. Finds the MAC address that belongs to a local IP address |
+| B. ARP | 2. Turns a domain name into an IP address |
+| C. DNS | 3. Gives a new device its IP address, mask, gateway and DNS server |
+| D. TCP | 4. Encrypts web traffic and proves the server's identity |
+| E. UDP | 5. Delivers data reliably and in order, resending anything lost |
+| F. TLS | 6. Sends data quickly with no handshake and no resending |
 
 ---
 
@@ -1217,7 +1230,9 @@ A developer is comparing TCP and UDP for an application.
 
 ---
 
-## 27. Practical Troubleshooting Checklist
+## 27. ⭐ Practical Troubleshooting Checklist
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 | Symptom | First areas to investigate |
 |---|---|

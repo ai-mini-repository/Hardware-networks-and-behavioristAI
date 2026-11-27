@@ -343,7 +343,9 @@ The ISR should generally be short. It may:
 
 A common misconception is that the ISR must complete every part of the device operation. In many operating systems, lengthy work is deferred.
 
-### 5.4 Deferred processing: DPCs and bottom halves
+### 5.4 ⭐ Deferred processing: DPCs and bottom halves
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 On Windows, an ISR commonly schedules a **Deferred Procedure Call (DPC)** to perform additional interrupt-related work at a lower interrupt request level.
 
@@ -365,7 +367,9 @@ The exact rules vary by OS and interrupt level. Windows driver guidance explicit
 
 ---
 
-## 6. IRQ Lines, Interrupt Controllers, MSI, and MSI-X
+## 6. ⭐ IRQ Lines, Interrupt Controllers, MSI, and MSI-X
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 ### 6.1 What is an IRQ?
 
@@ -485,13 +489,17 @@ The CPU or operating system may need to:
 
 DMA also uses memory and interconnect bandwidth. Other devices and CPU cores may compete for those resources.
 
-### 7.4 Bus mastering
+### 7.4 ⭐ Bus mastering
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 A **bus-mastering device** can initiate transactions on an interconnect and transfer data to or from system memory, subject to platform permissions and configuration.
 
 For example, an NVMe controller can initiate PCIe transactions to write incoming data into a memory buffer prepared by the operating system.
 
-### 7.5 DMA descriptors and transfer queues
+### 7.5 ⭐ DMA descriptors and transfer queues
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 Many high-performance devices use descriptors to describe work.
 
@@ -513,7 +521,9 @@ flowchart LR
     F --> G["OS completes request"]
 ```
 
-### 7.6 IOMMU: Protecting DMA access
+### 7.6 ⭐ IOMMU: Protecting DMA access
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 An **Input-Output Memory Management Unit (IOMMU)** helps control how devices access system memory.
 
@@ -525,7 +535,9 @@ An IOMMU can:
 
 Without appropriate protection, a misbehaving or compromised device with unrestricted DMA access could potentially access memory it should not use.
 
-### 7.7 DMA and cache coherency
+### 7.7 ⭐ DMA and cache coherency
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 Modern CPUs use caches. Devices may access system memory through DMA while CPU cores also have cached copies of data.
 
@@ -634,7 +646,9 @@ Potential bottlenecks:
 
 Not every page fault causes disk access. Many page faults are resolved from memory, and operating systems use sophisticated memory-management policies.
 
-### 9.4 Workload 3 — Training a neural network or rendering a complex 3D scene
+### 9.4 ⭐ Workload 3 — Training a neural network or rendering a complex 3D scene
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 A simplified path:
 
@@ -682,7 +696,7 @@ Use this sequence rather than guessing:
 
 The **Little Man Computer (LMC)** is a simplified educational model of a computer based on the Von Neumann architecture. It is useful for understanding how instructions, registers, memory, and input/output work together.
 
-**Open the interactive simulator:** [Peter Higginson's Little Man Computer](https://peterhigginson.co.uk/LMC/). It provides a browser-based environment for assembling, running, and stepping through LMC programs.
+**Try it yourself:** open our offline simulator [`activities/lmc.html`](../../activities/lmc.html) (no installation or Internet needed; see Activity D). Peter Higginson's online simulator (<https://peterhigginson.co.uk/LMC/>) is an optional alternative.
 
 ### 10.1 Main LMC components
 
@@ -948,58 +962,78 @@ flowchart LR
 
 ---
 
-# PART VI — INTERACTIVE LEARNING ACTIVITIES
+# PART VI — LEARNING ACTIVITIES
 
-## 15. Interactive Activity A — Explore the Three Bus Categories
+These four activities need only paper, a calculator and, for Activity D, a web browser. Answers are in the [Answer Key](#answer-key-module-04).
 
-Select a bus category in the interactive HTML version to see what it carries and how it is used.
+## 15. Activity A — Match the Three Bus Categories
 
-- Address: identifies where data should be read or written.
-- Data: carries the actual values.
-- Control: coordinates the operation and its timing.
+**Goal:** tell the address, data and control roles apart. **Time:** 5 minutes.
 
-## 16. Interactive Activity B — Polling vs. Interrupts
+The CPU wants to store the value `42` in memory location `0x1A3F`. For each signal, write **address**, **data** or **control**:
 
-Adjust the polling interval and compare the number of checks with a keyboard event rate.
+1. the number `0x1A3F`, which says *where* in memory;
+2. the value `42` itself;
+3. the "write, not read" signal;
+4. the clock pulse that says *when* the transfer happens;
+5. later, the value `42` travelling back to the CPU when it is read again.
 
-For example, at a 1 ms polling interval:
+## 16. Activity B — Count the Wasted Checks: Polling vs. Interrupts
+
+**Goal:** see why polling wastes work. **Time:** 10 minutes.
+
+A program polls the keyboard every **1 ms**, which is
 
 \[
-\frac{1000\text{ ms}}{1\text{ ms}} = 1000 \text{ checks per second}
+\frac{1000\text{ ms}}{1\text{ ms}} = 1000 \text{ checks per second.}
 \]
 
-If a person generates 5 key events per second, most of those checks will find no new key event.
+A fast typist presses about **5 keys per second**.
 
-This is an illustrative model, not a measurement of a real operating system's keyboard driver.
+1. On average, how many checks are made for each key press?
+2. What percentage of the checks find nothing new?
+3. To save work, the programmer changes the interval to **10 ms**. How many checks per second are made now, and what is the longest extra delay before a key press is noticed?
+4. Explain in one sentence how an interrupt avoids this trade-off.
 
-## 17. Interactive Activity C — DMA Transfer Estimator
+This is a simplified model, not a measurement of a real keyboard driver.
 
-Change the data size and assumed transfer rate to calculate an ideal transfer time.
+## 17. Activity C — Estimate a DMA Transfer
+
+**Goal:** practise the ideal transfer-time formula. **Time:** 10 minutes.
 
 \[
 t = \frac{D}{R}
+\qquad t = \text{ideal time},\; D = \text{data size},\; R = \text{transfer rate}
 \]
 
-Where:
-- \(t\) = ideal transfer time;
-- \(D\) = data size;
-- \(R\) = transfer rate.
+1. A 4,000 MB video is copied from an NVMe SSD at an ideal **2,000 MB/s**. How long does it take?
+2. The same video is copied to a USB stick that writes at **50 MB/s**. How long now?
+3. Give two reasons why the real copy will take longer than your answers.
+4. While the DMA controller moves the data, what does the CPU still have to do?
 
-Remember that real transfer time includes overhead and resource contention.
+## 18. Activity D — Run the Little Man Computer Simulator
 
-## 18. Interactive Activity D — LMC CPU Simulator
+**Goal:** watch fetch, decode and execute happen one step at a time. **Time:** 15 minutes.
 
-The interactive HTML companion includes a simplified 100-mailbox LMC simulator. It allows you to:
+1. Open [`activities/lmc.html`](../../activities/lmc.html) in any web browser. It works offline and needs no installation.
+2. Load the addition program from Lab 8.1 (`INP`, `STA 99`, `INP`, `ADD 99`, `OUT`, `HLT`) and give the inputs **14** and **28**.
+3. Press **Step** six times. After each step, copy the values of **PC**, **IR** and **ACC** into a table like this:
 
-- assemble a short LMC program;
-- supply input values;
-- execute one instruction at a time;
-- observe PC, IR, and ACC;
-- inspect memory mailboxes;
-- view output;
-- reset the CPU and repeat the experiment.
+| Step | PC | IR | ACC | What happened? |
+|---|---|---|---|---|
+| 1 | | | | |
 
-The companion also links to Peter Higginson's full browser-based LMC simulator.
+4. **Predict, then test:** delete the line `STA 99` and run the program again with 14 and 28. What is the output, and why?
+
+![Our offline LMC simulator](../images/lmc-simulator-screenshot.png)
+
+*Figure 4.5 — Our offline Little Man Computer simulator (`activities/lmc.html`) running the addition program.*
+
+*No browser available?* Run `python3 activities/lmc.py 14 28` in a terminal, or use the printed trace below. The online simulator by Peter Higginson (<https://peterhigginson.co.uk/LMC/>) is an optional extra.
+
+![Terminal trace of the LMC programs](../images/terminal-lmc-run.png)
+
+*Figure 4.6 — The same two programs traced by `activities/lmc.py`: with `STA 99` the output is 42; without it the output is 28.*
 
 ---
 
@@ -1091,7 +1125,9 @@ Why does the program use `STA 99` before reading the second input?
 
 ---
 
-## 21. Practical Troubleshooting Checklist
+## 21. ⭐ Practical Troubleshooting Checklist
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 | Symptom | What to investigate |
 |---|---|
@@ -1243,5 +1279,7 @@ All images in this module are stored in [`content/images/`](../images/) and were
 | 4.2 | Expansion slots (realistic 3D render): the long dark slots below the CPU socket are PCIe s… | `pcie-slots-render.jpg` |
 | 4.3 | Boxes travelling on a conveyor: like DMA, data moves into RAM without the CPU carrying eac… | `dma-conveyor-analogy.jpg` |
 | 4.4 | Storage pathways (realistic 3D render): a SATA hard disk drive (left) and an M.2 NVMe soli… | `hdd-ssd-render.jpg` |
+| 4.5 | Our offline Little Man Computer simulator (`activities/lmc.html`) running the addition pro… | `lmc-simulator-screenshot.png` |
+| 4.6 | The same two programs traced by `activities/lmc.py`: with `STA 99` the output is 42; witho… | `terminal-lmc-run.png` |
 
 > **Final thought:** A computer performs well not simply because it has a fast CPU, but because its components communicate efficiently. Buses and interconnects move information, interrupts coordinate events, and DMA reduces the processor's role in bulk data movement. Understanding these mechanisms makes it easier to explain real-world performance, identify bottlenecks, and reason about how hardware and software cooperate.

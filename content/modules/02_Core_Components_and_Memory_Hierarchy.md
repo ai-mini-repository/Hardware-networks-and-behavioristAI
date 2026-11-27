@@ -144,7 +144,9 @@ Modern designs reduce this pressure through:
 
 > **A useful distinction:** Many modern processors use a *modified Harvard* organization internally—for example, separate L1 instruction and data caches—while still presenting a unified address space to software. The classic Von Neumann model remains useful for understanding the overall stored-program principle.
 
-### 2.5 Von Neumann versus Harvard architecture
+### 2.5 ⭐ Von Neumann versus Harvard architecture
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 | Feature | Von Neumann model | Harvard model |
 |---|---|---|
@@ -217,7 +219,9 @@ Common conceptual register roles include:
 
 The exact register names, widths, and roles depend on the processor's instruction-set architecture (ISA).
 
-### 3.4 The Floating-Point Unit (FPU) and vector units
+### 3.4 ⭐ The Floating-Point Unit (FPU) and vector units
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 Many CPUs contain specialized execution units:
 
@@ -271,7 +275,9 @@ The required operation is performed.
 
 The result is written to its destination, such as a register or memory location. Some instructions do not produce a conventional result, so this stage is a useful conceptual addition rather than a universal separate step.
 
-### 3.6 What modern CPUs do beyond the simple cycle
+### 3.6 ⭐ What modern CPUs do beyond the simple cycle
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 Modern processors use sophisticated techniques to keep execution units busy:
 
@@ -415,7 +421,9 @@ Examples include:
 
 The distinction is not absolute. CPUs can perform SIMD operations, and GPUs can execute branching code. The difference is the balance of hardware resources and the workloads each is designed to handle. See NVIDIA's [CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/introduction.html) for a discussion of GPU throughput and parallel workloads.
 
-### 5.4 SIMD and SIMT in simple terms
+### 5.4 ⭐ SIMD and SIMT in simple terms
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 - **SIMD — Single Instruction, Multiple Data:** one instruction operates on multiple data elements, such as adding several pairs of numbers in a vector register.
 - **SIMT — Single Instruction, Multiple Threads:** a GPU programming model in which groups of threads execute related instructions over different data elements.
@@ -481,7 +489,9 @@ PCIe links use one or more lanes:
 
 More lanes generally provide more potential bandwidth, but actual throughput also depends on the PCIe generation, device, platform configuration, and workload.
 
-### 6.3 Memory channels and DIMM slots
+### 6.3 ⭐ Memory channels and DIMM slots
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 A memory channel is a data path between the memory controller and system memory.
 
@@ -491,7 +501,9 @@ A memory channel is a data path between the memory controller and system memory.
 
 A system's supported memory speed, channel count, module capacity, and slot population rules depend on the CPU and motherboard. Installing two modules does not guarantee dual-channel operation unless they are placed in supported slots and the platform supports that configuration.
 
-### 6.4 Voltage Regulator Module (VRM)
+### 6.4 ⭐ Voltage Regulator Module (VRM)
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 The power supply provides several voltage rails. The CPU requires a much lower and tightly controlled voltage than the PSU's main 12 V rail.
 
@@ -663,7 +675,9 @@ The stored charge changes the transistor's threshold voltage. The controller int
 
 NAND is non-volatile, meaning it can retain data without continuous power. However, retention depends on cell condition, temperature, wear, and device design.
 
-### 10.2 Bits per cell: SLC, MLC, TLC, and QLC
+### 10.2 ⭐ Bits per cell: SLC, MLC, TLC, and QLC
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 A NAND cell can store different numbers of bits:
 
@@ -676,7 +690,9 @@ A NAND cell can store different numbers of bits:
 
 Storing more bits per cell increases density and can lower cost per bit. It also makes voltage-state discrimination more demanding and can affect write performance and endurance.
 
-### 10.3 Pages and blocks
+### 10.3 ⭐ Pages and blocks
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 NAND flash is organized into pages and blocks:
 
@@ -690,7 +706,9 @@ This is why NAND cannot simply overwrite an arbitrary byte in place like RAM.
 
 *Figure 2.6 — An opened hard disk drive (left) and an M.2 solid-state drive (right), realistic 3D render. The HDD has a spinning platter and a moving read/write arm; the SSD has no moving parts.*
 
-### 10.4 What the SSD controller does
+### 10.4 ⭐ What the SSD controller does
+
+> ⭐ **Going further (optional).** This section goes beyond the beginner core. Skip it on a first reading: it is not needed for the checkpoints, the Study Guide or the Test Bank.
 
 An SSD is more than a collection of flash chips. Its controller manages several important functions:
 
@@ -1018,9 +1036,9 @@ A computer can feel slow for different reasons. The right upgrade depends on the
 
 # PART III — INTERACTIVE LABS, PRACTICE, AND REVIEW
 
-## 15. Interactive Lab: Explore the Memory Hierarchy
+## 15. Activity: Predict, Then Explore the Memory Hierarchy
 
-Select a memory level to see its role, relative speed, capacity, and persistence.
+**Your task:** before you open each card below, write two predictions for that level: (a) does it keep its data when the power is off? (b) is it faster or slower than RAM? Then open the card, check, and correct your notes. *(On paper or in the PDF, the cards are already open: cover them with a sheet of paper first.)*
 
 <details>
 <summary><strong>Registers</strong></summary>
