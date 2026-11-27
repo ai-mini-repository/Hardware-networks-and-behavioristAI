@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lab 404 · Little Man Computer (offline demo)</title>
+<style>
+body{margin:0;font-family:Calibri,Arial,sans-serif;background:#fffdf7;color:#2b2220}
+header{background:#1f2a4a;color:#fff;padding:14px 24px;font-size:26px;font-weight:700}
+header span{color:#ffd34d}
+main{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 24px;max-width:1200px}
+.card{background:#fff;border:3px solid #2b2220;border-radius:16px;box-shadow:4px 4px 0 rgba(43,34,32,.35);padding:14px 18px}
+h2{margin:0 0 10px;font-size:22px;color:#6b4fa3}
+textarea{width:100%;height:230px;font:18px Consolas,monospace;border:2px solid #2b2220;border-radius:10px;padding:8px;box-sizing:border-box}
+.regs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.reg{border:3px solid #2b2220;border-radius:12px;text-align:center;padding:6px;background:#fffaf0}
+.reg b{display:block;font-size:14px;letter-spacing:.06em;color:#6b4fa3}
+.reg span{font:700 34px Consolas,monospace}
+.mem{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px}
+.mem div{border:1.5px solid #b9a98f;border-radius:6px;font:14px Consolas,monospace;text-align:center;padding:2px 0;background:#f8efe0}
+.mem div.hl{background:#ffd34d;border-color:#2b2220}
+.mem small{display:block;font-size:10px;color:#8a7a62}
+button{font:700 20px Calibri,Arial;border:3px solid #2b2220;border-radius:12px;padding:8px 18px;margin:6px 6px 0 0;cursor:pointer;background:#ffd34d}
+button.alt{background:#fff}
+#log{font:16px Consolas,monospace;white-space:pre;height:190px;overflow:auto;background:#1f2a4a;color:#bff3c8;border-radius:10px;padding:10px}
+input{font:20px Consolas;width:90px;border:2px solid #2b2220;border-radius:8px;padding:4px}
+</style></head><body>
+<header>Lab 404 · <span>Little Man Computer</span> — offline demo (no internet needed)</header>
+<main>
+<section class="card"><h2>1 · Program (mnemonics)</h2>
+<textarea id="src">INP
+STA 99
+INP
+ADD 99
+OUT
+HLT</textarea>
+<div>Inputs: <input id="inp" value="14,28"> <button onclick="load()">Assemble</button><button onclick="step()">Step ▶</button><button class="alt" onclick="runAll()">Run all</button></div>
+<p style="font-size:16px;margin:8px 0 0">Instructions: INP · OUT · LDA xx · STA xx · ADD xx · SUB xx · BRA xx · BRZ xx · BRP xx · HLT · DAT n</p>
+</section>
+<section class="card"><h2>2 · Registers</h2>
+<div class="regs"><div class="reg"><b>PROGRAM COUNTER</b><span id="pc">00</span></div><div class="reg"><b>INSTRUCTION</b><span id="ir">---</span></div><div class="reg"><b>ACCUMULATOR</b><span id="acc">0</span></div></div>
+<div class="regs" style="margin-top:10px"><div class="reg"><b>PHASE</b><span id="ph" style="font-size:24px">READY</span></div><div class="reg"><b>INPUT</b><span id="in">—</span></div><div class="reg"><b>OUTPUT</b><span id="out">—</span></div></div>
+<div class="mem" id="mem"></div></section>
+<section class="card" style="grid-column:1/3"><h2>3 · Trace (one line per fetch → decode → execute)</h2><div id="log"></div></section>
+</main>
+<script>
+const OPS={ADD:100,SUB:200,STA:300,LDA:500,BRA:600,BRZ:700,BRP:800};
+let mem=[],pc=0,acc=0,ins=[],halted=false,outs=[];
+function assemble(txt){const lines=txt.split('\n').map(l=>l.split('//')[0].trim()).filter(Boolean);const labels={};
+ lines.forEach((l,i)=>{const p=l.split(/\s+/);if(!(p[0].toUpperCase() in OPS)&&!['INP','OUT','HLT','DAT'].includes(p[0].toUpperCase()))labels[p[0]]=i;});
+ return lines.map(l=>{let p=l.split(/\s+/);if(p[0] in labels)p=p.slice(1);const m=p[0].toUpperCase(),a=p[1]!==undefined?(p[1] in labels?labels[p[1]]:parseInt(p[1])):0;
+  if(m==='INP')return 901;if(m==='OUT')return 902;if(m==='HLT')return 0;if(m==='DAT')return a||0;return OPS[m]+a;});}
+function render(hl){document.getElementById('pc').textContent=String(pc).padStart(2,'0');document.getElementById('acc').textContent=acc;
+ const g=document.getElementById('mem');g.innerHTML='';for(let i=0;i<100;i++){if(i>=12&&i<96)continue;const d=document.createElement('div');d.innerHTML=`<small>${String(i).padStart(2,'0')}</small>${String(mem[i]).padStart(3,'0')}`;if(i===hl)d.className='hl';g.appendChild(d);}}
+function log(s){const l=document.getElementById('log');l.textContent+=s+'\n';l.scrollTop=1e9;}
+function load(){mem=Array(100).fill(0);assemble(document.getElementById('src').value).forEach((v,i)=>mem[i]=v);pc=0;acc=0;halted=false;outs=[];
+ ins=document.getElementById('inp').value.split(',').map(s=>parseInt(s.trim())).filter(n=>!isNaN(n));document.getElementById('log').textContent='';document.getElementById('out').textContent='—';document.getElementById('in').textContent='—';document.getElementById('ph').textContent='READY';document.getElementById('ir').textContent='---';render(0);log('Assembled. Press Step to fetch the first instruction.');}
+function step(){if(halted)return;const ir=mem[pc],at=pc;pc++;document.getElementById('ir').textContent=String(ir).padStart(3,'0');document.getElementById('ph').textContent='EXECUTE';
+ const op=Math.floor(ir/100),a=ir%100;let t='';
+ if(ir===0){halted=true;t='HLT  stop';document.getElementById('ph').textContent='HALT';}
+ else if(ir===901){acc=ins.shift()??0;document.getElementById('in').textContent=acc;t=`INP  ACC = ${acc}`;}
+ else if(ir===902){outs.push(acc);document.getElementById('out').textContent=outs.join(', ');t=`OUT  output ${acc}`;}
+ else if(op===1){acc+=mem[a];t=`ADD ${a}  ACC = ${acc}`;}else if(op===2){acc-=mem[a];t=`SUB ${a}  ACC = ${acc}`;}
+ else if(op===3){mem[a]=acc;t=`STA ${a}  mailbox ${a} = ${acc}`;}else if(op===5){acc=mem[a];t=`LDA ${a}  ACC = ${acc}`;}
+ else if(op===6){pc=a;t=`BRA ${a}`;}else if(op===7){if(acc===0)pc=a;t=`BRZ ${a}`;}else if(op===8){if(acc>=0)pc=a;t=`BRP ${a}`;}
+ log(`${String(at).padStart(2,'0')}  ${String(ir).padStart(3,'0')}  ${t}`);render(op===3||op===1?a:pc);}
+function runAll(){let n=0;while(!halted&&n++<500)step();}
+load();
+</script></body></html>
