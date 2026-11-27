@@ -1,0 +1,4 @@
+# Built PDF (made with tools/build_pdf.py; the submitted copy is in the assignment package)
+Lab404_Final_Markdown_Content.pdf
+__pycache__/
+.DS_Store

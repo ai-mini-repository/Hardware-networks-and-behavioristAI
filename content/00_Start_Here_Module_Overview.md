@@ -5,7 +5,7 @@
 > **Team Whoisosy · Final Markdown content, Stage 3 (version 3.0, November 2026)**
 > This folder is the complete, checked Markdown source for our learning module. Our Study Guide and Test Bank, PPT slides and four video tutorials were all built from it.
 
-![Dr. Ada Lin](images/cast-ada.png) ![Byte](images/cast-byte.png) ![Inspector Ping](images/cast-ping.png)
+<p align="center"><img src="images/cast-ada.png" alt="Dr. Ada Lin" width="120"> <img src="images/cast-byte.png" alt="Byte" width="120"> <img src="images/cast-ping.png" alt="Inspector Ping" width="120"></p>
 
 *The Lab 404 team, from left: Dr. Ada Lin, Byte and Inspector Ping. The same characters appear in all our resources.*
 

@@ -300,6 +300,10 @@ A connection with greater bandwidth can potentially carry more data per second.
 
 **Latency** describes delay in communication. It is commonly measured in milliseconds (ms).
 
+![A wide motorway (high bandwidth) can still mean a long journey (high latency)](../images/motorway-bandwidth-latency.jpg)
+
+*Figure 5.5 — A wide motorway (high bandwidth) can still mean a long journey (high latency). A narrow bridge nearby is short (low latency) but carries less traffic.*
+
 A useful network measurement is **Round-Trip Time (RTT)**, often called ping: the time for a test message to travel to a destination and for a response to return.
 
 The highway analogy is travel time from City A to City B and back.
@@ -328,7 +332,7 @@ Actual throughput may be lower than a link's advertised bandwidth because of:
 
 ![Bandwidth (how wide the road is), latency (how long the trip takes) and throughput (how mu](../images/bandwidth-latency-throughput.png)
 
-*Figure 5.5 — Bandwidth (how wide the road is), latency (how long the trip takes) and throughput (how much actually arrives) are three different measures.*
+*Figure 5.6 — Bandwidth (how wide the road is), latency (how long the trip takes) and throughput (how much actually arrives) are three different measures.*
 
 | Measure | Meaning | Common unit | Example question |
 |---|---|---|---|
@@ -406,7 +410,7 @@ A **network topology** describes how devices and connections are arranged.
 
 ![Network topologies](../images/network-scales-topologies.png)
 
-*Figure 5.6 — Left: network scales from PAN to WAN. Right: a star topology (every device connects to a central switch, common in LANs) and a mesh topology (many redundant links, common between routers).*
+*Figure 5.7 — Left: network scales from PAN to WAN. Right: a star topology (every device connects to a central switch, common in LANs) and a mesh topology (many redundant links, common between routers).*
 
 ### 5.1 Common topologies
 
@@ -498,7 +502,7 @@ A typical home networking device is often called a *Wi-Fi router*. In practice, 
 
 ![Inside one consumer "Wi-Fi router": (1) a wireless access point, (2) a small switch with LAN ports, and (3) a router that forwards traffic to the ISP](../images/inside-wifi-router.png)
 
-*Figure 5.7 — Inside one consumer "Wi-Fi router": (1) a wireless access point, (2) a small switch with LAN ports, and (3) a router that forwards traffic to the ISP.*
+*Figure 5.8 — Inside one consumer "Wi-Fi router": (1) a wireless access point, (2) a small switch with LAN ports, and (3) a router that forwards traffic to the ISP.*
 
 This combination is convenient for homes and small offices. Larger organizations often deploy access points, switches, and routers as separate devices so that each can be positioned and managed according to network requirements.
 
@@ -506,6 +510,10 @@ This combination is convenient for homes and small offices. Larger organizations
 
 ## 7. The Four Core Network Devices
 
+
+![The three devices inside a home "Wi-Fi router"](../images/ap-switch-router.png)
+
+*Figure 5.9 — The three devices inside a home "Wi-Fi router": an access point (radio), a switch (local cable ports) and a router (the way out to other networks).*
 ## 7.1 NIC — Network Interface Card
 
 A **Network Interface Card (NIC)** is the hardware interface that connects a device to a network.
@@ -524,7 +532,7 @@ A **Wireless Access Point (WAP)** provides Wi-Fi connectivity and bridges wirele
 
 ![A wireless access point on a ceiling (realistic 3D render)](../images/access-point-render.jpg)
 
-*Figure 5.8 — A wireless access point on a ceiling (realistic 3D render). It turns radio signals from laptops and phones into frames on the wired LAN.*
+*Figure 5.10 — A wireless access point on a ceiling (realistic 3D render). It turns radio signals from laptops and phones into frames on the wired LAN.*
 
 
 In the introductory model used in this module:
@@ -544,7 +552,7 @@ When a frame arrives, the switch uses its forwarding information to decide where
 
 ![Gigabit Ethernet switch](../images/network-switch-render.jpg)
 
-*Figure 5.9 — A 24-port network switch (realistic 3D render). Each cable goes to one device or wall socket; green lights show active links.*
+*Figure 5.11 — A 24-port network switch (realistic 3D render). Each cable goes to one device or wall socket; green lights show active links.*
 
 ## 7.4 Router — forwarding between IP networks
 
@@ -572,7 +580,7 @@ Suppose:
 
 ![The local printing path](../images/lan-printing-path.png)
 
-*Figure 5.10 — The local printing path: laptop → access point → switch → printer. The router and the Internet are not involved.*
+*Figure 5.12 — The local printing path: laptop → access point → switch → printer. The router and the Internet are not involved.*
 
 
 The two addresses are in the same `/24` subnet in this example. The laptop can communicate with the printer through the local network. It does not need to send the packet to the default gateway for external routing.
@@ -617,7 +625,7 @@ Fiber-optic cable carries light pulses through glass or other optical material.
 
 ![Optical fiber cable](../images/optical-fibre-render.jpg)
 
-*Figure 5.11 — Optical fibre (realistic 3D render). Glass fibres as thin as a hair carry data as pulses of light.*
+*Figure 5.13 — Optical fibre (realistic 3D render). Glass fibres as thin as a hair carry data as pulses of light.*
 
 There are two main types of optical fibre:
 - **Single-mode fiber**;
@@ -707,7 +715,7 @@ Think of sending a parcel to a person.
 
 ![Three identities](../images/name-ip-mac-analogy.png)
 
-*Figure 5.12 — Three identities: the domain name is like a contact name, the IP address like a street address, and the MAC address like an ID badge.*
+*Figure 5.14 — Three identities: the domain name is like a contact name, the IP address like a street address, and the MAC address like an ID badge.*
 
 
 Think of three kinds of identity:
@@ -819,7 +827,7 @@ Consider these two examples using a `/24` subnet mask.
 
 ![Comparing 192](../images/subnet-mask-check.png)
 
-*Figure 5.13 — Comparing 192.168.1.10 and 192.168.1.20 with mask 255.255.255.0: the network parts match, so the frame goes straight through the switch.*
+*Figure 5.15 — Comparing 192.168.1.10 and 192.168.1.20 with mask 255.255.255.0: the network parts match, so the frame goes straight through the switch.*
 
 
 **Example A — local destination**
@@ -883,7 +891,7 @@ DHCP uses a four-step exchange, remembered by the acronym **DORA**:
 
 ![DHCP DORA exchange](../images/dhcp-dora-and-arp.png)
 
-*Figure 5.14 — Left: DHCP's four-step DORA exchange (Discover, Offer, Request, Acknowledge). Right: ARP finding the MAC address that belongs to an IP address on the local network.*
+*Figure 5.16 — Left: DHCP's four-step DORA exchange (Discover, Offer, Request, Acknowledge). Right: ARP finding the MAC address that belongs to an IP address on the local network.*
 
 ### 11.1 DORA explained
 
@@ -989,7 +997,7 @@ When the answer is not cached, a DNS resolver consults several levels of the DNS
 
 ![Iterative DNS resolver](../images/dns-lookup.png)
 
-*Figure 5.15 — The laptop asks its DNS resolver, which asks the root, .com and example.com name servers. DNS returns the IP address, never the web page itself.*
+*Figure 5.17 — The laptop asks its DNS resolver, which asks the root, .com and example.com name servers. DNS returns the IP address, never the web page itself.*
 
 ### 13.2 DNS does not download the website
 
@@ -1691,16 +1699,18 @@ All images in this module are stored in [`content/images/`](../images/) and were
 | 5.2 | A home wireless router (realistic 3D render): a router, a small switch and a Wi-Fi access… | `home-router-render.jpg` |
 | 5.3 | Packet switching: the packets of one file may take different routes and are put back in or… | `packet-switching.png` |
 | 5.4 | Encapsulation as nesting dolls: the Ethernet/Wi-Fi frame wraps the IP packet, which wraps… | `encapsulation-layers.png` |
-| 5.5 | Bandwidth (how wide the road is), latency (how long the trip takes) and throughput (how mu… | `bandwidth-latency-throughput.png` |
-| 5.6 | Left: network scales from PAN to WAN. Right: a star topology (every device connects to a c… | `network-scales-topologies.png` |
-| 5.7 | Inside one consumer "Wi-Fi router": (1) a wireless access point, (2) a small switch with L… | `inside-wifi-router.png` |
-| 5.8 | A wireless access point on a ceiling (realistic 3D render). It turns radio signals from la… | `access-point-render.jpg` |
-| 5.9 | A 24-port network switch (realistic 3D render). Each cable goes to one device or wall sock… | `network-switch-render.jpg` |
-| 5.10 | The local printing path: laptop → access point → switch → printer. The router and the Inte… | `lan-printing-path.png` |
-| 5.11 | Optical fibre (realistic 3D render). Glass fibres as thin as a hair carry data as pulses o… | `optical-fibre-render.jpg` |
-| 5.12 | Three identities: the domain name is like a contact name, the IP address like a street add… | `name-ip-mac-analogy.png` |
-| 5.13 | Comparing 192.168.1.10 and 192.168.1.20 with mask 255.255.255.0: the network parts match,… | `subnet-mask-check.png` |
-| 5.14 | Left: DHCP's four-step DORA exchange (Discover, Offer, Request, Acknowledge). Right: ARP f… | `dhcp-dora-and-arp.png` |
-| 5.15 | The laptop asks its DNS resolver, which asks the root, .com and example.com name servers… | `dns-lookup.png` |
+| 5.5 | A wide motorway (high bandwidth) can still mean a long journey (high latency). A narrow br… | `motorway-bandwidth-latency.jpg` |
+| 5.6 | Bandwidth (how wide the road is), latency (how long the trip takes) and throughput (how mu… | `bandwidth-latency-throughput.png` |
+| 5.7 | Left: network scales from PAN to WAN. Right: a star topology (every device connects to a c… | `network-scales-topologies.png` |
+| 5.8 | Inside one consumer "Wi-Fi router": (1) a wireless access point, (2) a small switch with L… | `inside-wifi-router.png` |
+| 5.9 | The three devices inside a home "Wi-Fi router": an access point (radio), a switch (local c… | `ap-switch-router.png` |
+| 5.10 | A wireless access point on a ceiling (realistic 3D render). It turns radio signals from la… | `access-point-render.jpg` |
+| 5.11 | A 24-port network switch (realistic 3D render). Each cable goes to one device or wall sock… | `network-switch-render.jpg` |
+| 5.12 | The local printing path: laptop → access point → switch → printer. The router and the Inte… | `lan-printing-path.png` |
+| 5.13 | Optical fibre (realistic 3D render). Glass fibres as thin as a hair carry data as pulses o… | `optical-fibre-render.jpg` |
+| 5.14 | Three identities: the domain name is like a contact name, the IP address like a street add… | `name-ip-mac-analogy.png` |
+| 5.15 | Comparing 192.168.1.10 and 192.168.1.20 with mask 255.255.255.0: the network parts match,… | `subnet-mask-check.png` |
+| 5.16 | Left: DHCP's four-step DORA exchange (Discover, Offer, Request, Acknowledge). Right: ARP f… | `dhcp-dora-and-arp.png` |
+| 5.17 | The laptop asks its DNS resolver, which asks the root, .com and example.com name servers… | `dns-lookup.png` |
 
 > **Final thought:** Networking is a coordinated process. Applications create data, protocols add the information needed for delivery, devices forward frames and packets, and transmission media carry signals between systems. Domain names, IP addresses, MAC addresses, DHCP, ARP, DNS, TCP, UDP, and HTTPS each solve a different part of the communication problem.
