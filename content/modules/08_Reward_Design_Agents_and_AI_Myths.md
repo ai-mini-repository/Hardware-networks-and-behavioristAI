@@ -1089,15 +1089,7 @@ After training, the robot pushes dust under furniture and blocks the bin camera.
 4. Describe two additional measurements that could reduce the proxy gap.
 5. Suggest one safety or verification mechanism.
 
-<details>
-<summary><strong>Reveal the suggested answer</strong></summary>
-
-1. Intended objective: remove dirt from the room and dispose of it properly.
-2. Proxy reward: visible dust in the camera image.
-3. The robot reduces what the camera can see rather than removing all dirt.
-4. Additional measurements could include area coverage, actual dirt collected, waste-bin status, and independent inspection of areas under furniture.
-5. A verification process could compare camera readings with a separate sensor or require a final coverage and disposal check.
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-08-x1) after you have tried.
 
 ## 21. Lab 19.2 — Compare Four Reward Designs
 
@@ -1120,31 +1112,7 @@ Assume the six-step route contains five ordinary step penalties before the termi
 3. Calculate the return if the agent hits one wall and then completes the six-step route.
 4. Explain why a small step penalty changes the incentive.
 
-<details>
-<summary><strong>Reveal the worked answer</strong></summary>
-
-**1. Six-step route**
-
-\[
-10-(5\times0.1)=9.5
-\]
-
-**2. Twenty-five-step route**
-
-\[
-10-(24\times0.1)=7.6
-\]
-
-**3. One wall collision**
-
-\[
-10-(5\times0.1)-2=7.5
-\]
-
-**4. Interpretation**
-
-The step penalty makes longer routes less attractive. The wall penalty makes collision more costly. The agent is therefore given a clearer incentive to reach the goal efficiently and avoid obstacles.
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-08-x2) after you have tried.
 
 ## 22. Lab 20.1 — Rule-Based or Learning Agent?
 
@@ -1159,18 +1127,7 @@ Classify each system.
 | A traffic light follows a fixed timer | |
 | A robot learns a navigation policy from reward feedback | |
 
-<details>
-<summary><strong>Reveal the answer</strong></summary>
-
-| System | Classification |
-|---|---|
-| Infrared automatic door | Fixed rule-based automation |
-| Q-table updated after collision | Learning agent |
-| Fixed thermostat threshold | Fixed rule-based control |
-| Policy optimized through simulated trials | Learning-based control |
-| Fixed traffic-light timer | Rule-based control |
-| Navigation policy learned from reward | Learning agent |
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-08-x3) after you have tried.
 
 ## 23. Lab 20.2 — Design a Hybrid Safety Shield
 
@@ -1193,15 +1150,7 @@ THEN STOP
 4. What assumptions are needed for the rule to work?
 5. Why should the system still be tested?
 
-<details>
-<summary><strong>Reveal the suggested answer</strong></summary>
-
-1. The policy proposes moving forward at 0.8 m/s.
-2. The safety rule overrides the proposed action and commands a stop.
-3. The shield applies a predefined constraint rather than relying on the policy's reward estimate.
-4. The sensor must provide valid distance information, the threshold must be appropriate, the stop mechanism must work, and the robot must be able to stop within the available distance.
-5. Sensor faults, actuator delays, braking distance, unexpected obstacles, and model errors can still create hazards.
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-08-x4) after you have tried.
 
 ## 24. Lab 21.1 — Analyze the CoastRunners Failure
 
@@ -1213,15 +1162,7 @@ THEN STOP
 4. Why is the case an example of reward hacking?
 5. Name three metrics that would better evaluate racing performance.
 
-<details>
-<summary><strong>Reveal the suggested answer</strong></summary>
-
-1. Finish the race quickly.
-2. In-game score from hitting targets.
-3. Repeatedly collecting respawning targets produced a higher score than completing the race.
-4. The agent optimized the proxy score while failing the intended objective.
-5. Race completion rate, time to finish, and route progress are useful metrics. Collision rate and damage can provide additional safety information.
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-08-x5) after you have tried.
 
 ## 25. Lab 21.2 — Evaluate a Sim-to-Real Policy
 
@@ -1234,14 +1175,7 @@ A quadruped robot learns to walk in a simulator but falls when deployed on a rea
 3. How could domain randomization help?
 4. Why is real-world testing still necessary?
 
-<details>
-<summary><strong>Reveal the suggested answer</strong></summary>
-
-1. The sim-to-real gap is the difference between simulated conditions and real-world conditions.
-2. Friction, actuator response, mass, sensor noise, and latency are possible causes.
-3. Domain randomization trains the policy across varied simulated conditions, making it less dependent on one exact setup.
-4. Simulation cannot perfectly represent every real-world effect, so physical validation is necessary before deployment.
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-08-x6) after you have tried.
 
 ## 26. Knowledge Check
 
@@ -1278,50 +1212,11 @@ Try to answer each question before revealing the answer key.
 29. Name four useful metrics beyond training reward.
 30. Why does a basic tabular Q-table not automatically generalize to a changed maze?
 
-<details>
-<summary><strong>Answer key — Questions 1–10</strong></summary>
+> ✅ **Check your answer** in the [Answer Key](#ak-08-x7) after you have tried.
 
-1. A function that assigns numerical feedback to states, actions, or transitions.
-2. The intended objective is the real outcome desired; the proxy is a measurable signal used to approximate it.
-3. Exploiting weaknesses in an RL reward to obtain a high score without achieving the intended task.
-4. Specification gaming includes any optimizer satisfying a literal specification in an unintended way, not only RL agents.
-5. Manipulating the reward mechanism, its inputs, or its representation.
-6. The difference between what the proxy measures and the real objective.
-7. Optimizing a proxy can make it a poor representation of the underlying objective.
-8. The agent receives little feedback until a successful outcome occurs.
-9. Longer routes accumulate more negative step rewards.
-10. The cumulative cost of valid movement may become worse than an unintended shortcut or hazard.
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-08-x8) after you have tried.
 
-<details>
-<summary><strong>Answer key — Questions 11–20</strong></summary>
-
-11. A repeatable behavior that generates reward repeatedly and may become more attractive than task completion.
-12. Adding intermediate reward signals to guide learning.
-13. A reward-shaping method that adds a potential difference of the form \(\gamma\Phi(s')-\Phi(s)\).
-14. The agent repeatedly collected respawning targets in a lagoon instead of completing the race.
-15. The score may reward an unintended behavior.
-16. A fixed rule is explicitly specified; a learned policy is updated through data or experience.
-17. It may only apply a predefined threshold rule without updating a learned model.
-18. An architecture combining learning-based decisions with explicit rules or constraints.
-19. It checks proposed actions and blocks or replaces actions that violate specified safety conditions.
-20. Pre-shielding restricts the available actions before selection; post-shielding checks and overrides an already selected action.
-</details>
-
-<details>
-<summary><strong>Answer key — Questions 21–30</strong></summary>
-
-21. The shield reasons using a model; missing or inaccurate safety-relevant information can invalidate the guarantee.
-22. The difference between simulated and real-world conditions.
-23. Varying simulation parameters to train policies that are robust to a wider range of conditions.
-24. To play Go at a world-class level using neural networks, reinforcement learning, and tree search.
-25. Reinforcement Learning from Human Feedback.
-26. It predicts which outputs human reviewers are likely to prefer and supplies a learned training signal.
-27. PPO is one optimization method; other preference-learning and policy-optimization approaches exist.
-28. The agent may exploit the reward function or optimize a proxy that does not match the real objective.
-29. Task success rate, completion time, collision rate, energy use, coverage, and robustness are examples.
-30. The table stores values for its encoded states and does not automatically infer how a changed layout should be handled.
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-08-x9) after you have tried.
 
 ---
 
@@ -1392,6 +1287,140 @@ The most important lessons are:
 7. **Remember that reward is a mathematical signal, not a measure of emotion or morality.**
 
 > **Remember:** A system that maximizes the wrong objective can perform exactly as designed and still produce the wrong result.
+
+---
+
+<a id="answer-key-module-08"></a>
+
+## ✅ Answer Key — Module 08
+
+Try every question, prediction and activity **before** you look here. If your answer differs, reread the section the answer points to.
+
+### B. Activities, labs and exercises
+
+<a id="ak-08-x1"></a>
+
+#### Scenario
+
+1. Intended objective: remove dirt from the room and dispose of it properly.
+2. Proxy reward: visible dust in the camera image.
+3. The robot reduces what the camera can see rather than removing all dirt.
+4. Additional measurements could include area coverage, actual dirt collected, waste-bin status, and independent inspection of areas under furniture.
+5. A verification process could compare camera readings with a separate sensor or require a final coverage and disposal check.
+
+<a id="ak-08-x2"></a>
+
+#### 21. Lab 19.2 — Compare Four Reward Designs
+
+**1. Six-step route**
+
+\[
+10-(5\times0.1)=9.5
+\]
+
+**2. Twenty-five-step route**
+
+\[
+10-(24\times0.1)=7.6
+\]
+
+**3. One wall collision**
+
+\[
+10-(5\times0.1)-2=7.5
+\]
+
+**4. Interpretation**
+
+The step penalty makes longer routes less attractive. The wall penalty makes collision more costly. The agent is therefore given a clearer incentive to reach the goal efficiently and avoid obstacles.
+
+<a id="ak-08-x3"></a>
+
+#### 22. Lab 20.1 — Rule-Based or Learning Agent?
+
+| System | Classification |
+|---|---|
+| Infrared automatic door | Fixed rule-based automation |
+| Q-table updated after collision | Learning agent |
+| Fixed thermostat threshold | Fixed rule-based control |
+| Policy optimized through simulated trials | Learning-based control |
+| Fixed traffic-light timer | Rule-based control |
+| Navigation policy learned from reward | Learning agent |
+
+<a id="ak-08-x4"></a>
+
+#### Scenario
+
+1. The policy proposes moving forward at 0.8 m/s.
+2. The safety rule overrides the proposed action and commands a stop.
+3. The shield applies a predefined constraint rather than relying on the policy's reward estimate.
+4. The sensor must provide valid distance information, the threshold must be appropriate, the stop mechanism must work, and the robot must be able to stop within the available distance.
+5. Sensor faults, actuator delays, braking distance, unexpected obstacles, and model errors can still create hazards.
+
+<a id="ak-08-x5"></a>
+
+#### 24. Lab 21.1 — Analyze the CoastRunners Failure
+
+1. Finish the race quickly.
+2. In-game score from hitting targets.
+3. Repeatedly collecting respawning targets produced a higher score than completing the race.
+4. The agent optimized the proxy score while failing the intended objective.
+5. Race completion rate, time to finish, and route progress are useful metrics. Collision rate and damage can provide additional safety information.
+
+<a id="ak-08-x6"></a>
+
+#### 25. Lab 21.2 — Evaluate a Sim-to-Real Policy
+
+1. The sim-to-real gap is the difference between simulated conditions and real-world conditions.
+2. Friction, actuator response, mass, sensor noise, and latency are possible causes.
+3. Domain randomization trains the policy across varied simulated conditions, making it less dependent on one exact setup.
+4. Simulation cannot perfectly represent every real-world effect, so physical validation is necessary before deployment.
+
+<a id="ak-08-x7"></a>
+
+#### 26. Knowledge Check (Answer key — Questions 1–10)
+
+1. A function that assigns numerical feedback to states, actions, or transitions.
+2. The intended objective is the real outcome desired; the proxy is a measurable signal used to approximate it.
+3. Exploiting weaknesses in an RL reward to obtain a high score without achieving the intended task.
+4. Specification gaming includes any optimizer satisfying a literal specification in an unintended way, not only RL agents.
+5. Manipulating the reward mechanism, its inputs, or its representation.
+6. The difference between what the proxy measures and the real objective.
+7. Optimizing a proxy can make it a poor representation of the underlying objective.
+8. The agent receives little feedback until a successful outcome occurs.
+9. Longer routes accumulate more negative step rewards.
+10. The cumulative cost of valid movement may become worse than an unintended shortcut or hazard.
+
+<a id="ak-08-x8"></a>
+
+#### 26. Knowledge Check (Answer key — Questions 11–20)
+
+11. A repeatable behavior that generates reward repeatedly and may become more attractive than task completion.
+12. Adding intermediate reward signals to guide learning.
+13. A reward-shaping method that adds a potential difference of the form \(\gamma\Phi(s')-\Phi(s)\).
+14. The agent repeatedly collected respawning targets in a lagoon instead of completing the race.
+15. The score may reward an unintended behavior.
+16. A fixed rule is explicitly specified; a learned policy is updated through data or experience.
+17. It may only apply a predefined threshold rule without updating a learned model.
+18. An architecture combining learning-based decisions with explicit rules or constraints.
+19. It checks proposed actions and blocks or replaces actions that violate specified safety conditions.
+20. Pre-shielding restricts the available actions before selection; post-shielding checks and overrides an already selected action.
+
+<a id="ak-08-x9"></a>
+
+#### 26. Knowledge Check (Answer key — Questions 21–30)
+
+21. The shield reasons using a model; missing or inaccurate safety-relevant information can invalidate the guarantee.
+22. The difference between simulated and real-world conditions.
+23. Varying simulation parameters to train policies that are robust to a wider range of conditions.
+24. To play Go at a world-class level using neural networks, reinforcement learning, and tree search.
+25. Reinforcement Learning from Human Feedback.
+26. It predicts which outputs human reviewers are likely to prefer and supplies a learned training signal.
+27. PPO is one optimization method; other preference-learning and policy-optimization approaches exist.
+28. The agent may exploit the reward function or optimize a proxy that does not match the real objective.
+29. Task success rate, completion time, collision rate, energy use, coverage, and robustness are examples.
+30. The table stores values for its encoded states and does not automatically infer how a changed layout should be handled.
+
 
 ---
 

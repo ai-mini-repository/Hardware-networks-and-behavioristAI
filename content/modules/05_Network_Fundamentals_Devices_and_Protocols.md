@@ -1053,6 +1053,8 @@ These activities need only paper and a calculator. Answers are in the [Answer Ke
 
 ## 20. Activity A — Build the Encapsulation Stack
 
+<sub>Answers: [Answer Key](#ak-05-h1)</sub>
+
 **Goal:** see which header carries which address. **Time:** 10 minutes.
 
 Byte requests `http://example.com/index.html` over Wi-Fi. Four pieces are involved: a **TCP segment**, a **Wi-Fi frame**, an **HTTP request** and an **IP packet**.
@@ -1062,6 +1064,8 @@ Byte requests `http://example.com/index.html` over Wi-Fi. Four pieces are involv
 3. Which of the four is replaced at every router hop, and which stays the same from end to end?
 
 ## 21. Activity B — Transfer-Time Calculations
+
+<sub>Answers: [Answer Key](#ak-05-h2)</sub>
 
 **Goal:** convert bytes to bits and estimate download times. **Time:** 10 minutes.
 
@@ -1076,6 +1080,8 @@ t = \frac{\text{file size in megabits}}{\text{bandwidth in megabits per second}}
 
 ## 22. Activity C — Same Subnet or Default Gateway?
 
+<sub>Answers: [Answer Key](#ak-05-h3)</sub>
+
 **Goal:** make the local-or-remote decision your laptop makes for every packet. **Time:** 10 minutes.
 
 Your laptop is `192.168.1.10` with mask `255.255.255.0` (`/24`). For each destination, write **local** (send directly through the switch) or **remote** (send to the default gateway):
@@ -1089,6 +1095,8 @@ Your laptop is `192.168.1.10` with mask `255.255.255.0` (`/24`). For each destin
 
 ## 23. Activity D — Act Out DHCP's DORA
 
+<sub>Answers: [Answer Key](#ak-05-h4)</sub>
+
 **Goal:** remember the four DHCP messages and what each one does. **Time:** 10 minutes, groups of three.
 
 One learner is a **new laptop**, one is the **DHCP server** (inside the router) and one is the **observer**. Write each message on a card: *Discover, Offer, Request, Acknowledge*. The laptop and server act out the exchange; the observer records, for each card: who sends it, to whom (one device or everyone), and what information it carries.
@@ -1098,6 +1106,8 @@ One learner is a **new laptop**, one is the **DHCP server** (inside the router) 
 3. The laptop shows the address `169.254.20.7`. What does this tell you?
 
 ## 24. Activity E — Match the Protocol to the Job
+
+<sub>Answers: [Answer Key](#ak-05-h5)</sub>
 
 **Goal:** know which helper protocol does what. **Time:** 5 minutes.
 
@@ -1117,6 +1127,8 @@ Match each protocol to one job.
 # PART VI — REVIEW AND ASSESSMENT
 
 ## 25. Knowledge Check
+
+<sub>Answers: [Answer Key](#ak-05-h6)</sub>
 
 1. Why can a computer still print to a local printer when the ISP fiber connection is cut?
 2. What is packet switching?
@@ -1158,7 +1170,7 @@ An office loses its ISP fiber connection. Employees cannot open external website
 - Which devices are likely involved in the local path?
 - Why is the external ISP link not needed for this print job?
 
-**Expected reasoning:** The LAN may remain operational. The laptop can send traffic through the wireless access point and switching infrastructure to the printer without routing the print job through the Internet.
+> ✅ **Check your answer** in the [Answer Key](#ak-05-x1) after you have tried.
 
 ### Exercise B — A large file downloads slowly
 
@@ -1169,7 +1181,7 @@ A user has a connection advertised at 1 Gbps but observes much lower file-transf
 - What factors could reduce actual throughput?
 - Why should the user check the complete path rather than only the ISP speed?
 
-**Expected reasoning:** Advertised bandwidth is link capacity; throughput is actual delivery rate. Protocol overhead, congestion, retransmissions, server capacity, and other path limitations can reduce throughput.
+> ✅ **Check your answer** in the [Answer Key](#ak-05-x2) after you have tried.
 
 ### Exercise C — Same subnet or remote network?
 
@@ -1182,7 +1194,7 @@ Classify the following destinations:
 3. `192.168.2.20`
 4. `93.184.216.34`
 
-**Expected reasoning:** The first two are in the same `192.168.1.0/24` subnet. The third and fourth are outside that subnet and require routing through the default gateway.
+> ✅ **Check your answer** in the [Answer Key](#ak-05-x3) after you have tried.
 
 ### Exercise D — A device joins Wi-Fi
 
@@ -1193,7 +1205,7 @@ A new laptop connects to a wireless access point but has no manually configured 
 - What are the four DORA messages?
 - Which configuration details can the device receive?
 
-**Expected reasoning:** DHCP can supply an IP address, subnet mask, default gateway, and DNS server information through Discover, Offer, Request, and Acknowledge.
+> ✅ **Check your answer** in the [Answer Key](#ak-05-x4) after you have tried.
 
 ### Exercise E — The browser cannot find a website
 
@@ -1204,7 +1216,7 @@ A user enters `www.example.com`, but the browser reports a name-resolution probl
 - Does DNS download the page?
 - What happens after the name is resolved?
 
-**Expected reasoning:** DNS resolves the domain name. The browser then uses the returned address to communicate with the destination service; DNS does not retrieve the HTML page.
+> ✅ **Check your answer** in the [Answer Key](#ak-05-x5) after you have tried.
 
 ### Exercise F — A video call has high delay
 
@@ -1215,7 +1227,7 @@ A user has a fast connection but experiences delayed responses during a live cal
 - What is RTT?
 - Why can a high-latency connection feel slow even when bandwidth is high?
 
-**Expected reasoning:** Latency and RTT should be examined. High delay can make interactive communication feel unresponsive even when the link has substantial capacity.
+> ✅ **Check your answer** in the [Answer Key](#ak-05-x6) after you have tried.
 
 ### Exercise G — Choose the transport protocol
 
@@ -1226,7 +1238,7 @@ A developer is comparing TCP and UDP for an application.
 - Which protocol avoids the TCP-style three-way handshake?
 - Why might an application choose UDP?
 
-**Expected reasoning:** TCP provides reliable ordered byte-stream service. UDP has lower transport-level overhead and does not use the TCP-style handshake, making it useful for applications that prioritize timeliness or implement their own recovery logic.
+> ✅ **Check your answer** in the [Answer Key](#ak-05-x7) after you have tried.
 
 ---
 
@@ -1294,6 +1306,124 @@ A developer is comparing TCP and UDP for an application.
 | HTTP | Application protocol for web communication |
 | HTTPS | HTTP protected by TLS |
 | TLS | Provides encryption, integrity, and authentication mechanisms |
+
+---
+
+<a id="answer-key-module-05"></a>
+
+## ✅ Answer Key — Module 05
+
+Try every question, prediction and activity **before** you look here. If your answer differs, reread the section the answer points to.
+
+### B. Activities, labs and exercises
+
+<a id="ak-05-x1"></a>
+
+#### Exercise A — The office printer still works
+
+The LAN may remain operational. The laptop can send traffic through the wireless access point and switching infrastructure to the printer without routing the print job through the Internet.
+
+<a id="ak-05-x2"></a>
+
+#### Exercise B — A large file downloads slowly
+
+Advertised bandwidth is link capacity; throughput is actual delivery rate. Protocol overhead, congestion, retransmissions, server capacity, and other path limitations can reduce throughput.
+
+<a id="ak-05-x3"></a>
+
+#### Exercise C — Same subnet or remote network?
+
+The first two are in the same `192.168.1.0/24` subnet. The third and fourth are outside that subnet and require routing through the default gateway.
+
+<a id="ak-05-x4"></a>
+
+#### Exercise D — A device joins Wi-Fi
+
+DHCP can supply an IP address, subnet mask, default gateway, and DNS server information through Discover, Offer, Request, and Acknowledge.
+
+<a id="ak-05-x5"></a>
+
+#### Exercise E — The browser cannot find a website
+
+DNS resolves the domain name. The browser then uses the returned address to communicate with the destination service; DNS does not retrieve the HTML page.
+
+<a id="ak-05-x6"></a>
+
+#### Exercise F — A video call has high delay
+
+Latency and RTT should be examined. High delay can make interactive communication feel unresponsive even when the link has substantial capacity.
+
+<a id="ak-05-x7"></a>
+
+#### Exercise G — Choose the transport protocol
+
+TCP provides reliable ordered byte-stream service. UDP has lower transport-level overhead and does not use the TCP-style handshake, making it useful for applications that prioritize timeliness or implement their own recovery logic.
+
+<a id="ak-05-h1"></a>
+
+#### Activity A — Build the encapsulation stack
+
+1. **HTTP request → TCP segment → IP packet → Wi-Fi frame.** (For HTTPS, a TLS record sits between HTTP and TCP.) 2. HTTP request: none (it holds the request `GET /index.html`); TCP segment: **port numbers** (for example 54122 → 80); IP packet: **IP addresses** (192.168.1.10 → 93.184.216.34); Wi-Fi frame: **MAC addresses** (laptop → router). 3. The **frame** is replaced at every hop, because MAC addresses only work on one local link. The **IP packet** keeps the same source and destination IP addresses from end to end (except where NAT rewrites the source address at the home router).
+
+<a id="ak-05-h2"></a>
+
+#### Activity B — Transfer-time calculations
+
+1. 200 × 8 = 1,600 Mb; 1,600 ÷ 50 = **32 s** (the same example as slides 41–42). 2. 80 % of 50 Mbps = 40 Mbps; 1,600 ÷ 40 = **40 s**. 3. 2,000 × 8 = 16,000 Mb; 16,000 ÷ 85 ≈ 188 s ≈ **3 minutes**.
+
+<a id="ak-05-h3"></a>
+
+#### Activity C — Same subnet or default gateway?
+
+With `/24` the first three numbers must match 192.168.1: 1. **local** 2. **local** 3. **remote** (192.168.**0**) 4. **remote** 5. **remote**. 6. With `/16` only the first two numbers must match 192.168, so destinations **1, 2 and 3** are local; 4 and 5 are still remote.
+
+<a id="ak-05-h4"></a>
+
+#### Activity D — Act out DHCP's DORA
+
+Discover: laptop → everyone (broadcast); Offer: server → laptop, proposes an address; Request: laptop → everyone, "I accept this offer"; Acknowledge: server → laptop, confirms the address and settings. 1. The laptop has no IP address yet and does not know where the DHCP server is. 2. IP address, subnet mask, default gateway, DNS server (and a lease time). 3. It is a **link-local** (self-assigned) address: the laptop did not get an answer from a DHCP server, so it cannot reach other networks.
+
+<a id="ak-05-h5"></a>
+
+#### Activity E — Match the protocol to the job
+
+A–3, B–1, C–2, D–5, E–6, F–4.
+
+### C. Knowledge Check
+
+<a id="ak-05-h6"></a>
+
+#### Knowledge Check (questions 1–28)
+
+1. The print job stays inside the LAN (laptop → access point → switch → printer). It never needs the router's Internet link.
+2. Dividing data into small packets that are sent separately and can share links with other traffic.
+3. A packet is the network-layer unit with IP addresses that travels end to end; a frame is the link-layer unit with MAC addresses that carries the packet across one local link.
+4. Each layer wraps the data from the layer above with its own header (and sometimes a trailer), like envelopes inside envelopes.
+5. Packets can take different routes or wait in different queues; TCP uses sequence numbers to put them back in order.
+6. Bandwidth is how much data a link can carry per second; latency is how long one piece of data takes to arrive.
+7. The data rate actually delivered, which is usually lower than the bandwidth.
+8. A PAN connects one person's devices within a few metres (Bluetooth earbuds); a LAN connects devices in a home, classroom or office.
+9. Star, mesh, bus, ring and tree.
+10. In client–server, clients request services from a central server; in peer-to-peer, devices share resources directly with each other.
+11. It connects the device to the network (wired or wireless) and has the device's MAC address.
+12. It connects wireless devices to the wired LAN by turning radio signals into frames and back.
+13. It learns which MAC address is reached through which port from the source addresses of incoming frames, then forwards each frame only to the port of its destination MAC address.
+14. Forwarding packets between different IP networks, for example from the home LAN to the ISP.
+15. Copper carries electrical signals (cheap, up to about 100 m); fibre carries light (very fast, long distances, immune to electrical interference); Wi-Fi uses radio waves (no cable, but shorter range and shared, interference-prone air).
+16. To identify a device's network location so packets can be routed to it across networks.
+17. To identify a network interface on the local link, so frames are delivered to the right device.
+18. To translate domain names (such as example.com) into IP addresses.
+19. An IP address, subnet mask, default gateway and DNS server address, for a limited lease time.
+20. Discover, Offer, Request, Acknowledge.
+21. To find the MAC address that belongs to an IPv4 address on the local network.
+22. IPv4 addresses are 32 bits; IPv6 addresses are 128 bits.
+23. That the first 24 bits (the first three numbers, for example 192.168.1) are the network part, and the last 8 bits identify the device.
+24. When the destination IP address is not in its own subnet.
+25. SYN, SYN-ACK, ACK: three messages that open a TCP connection and agree on starting sequence numbers.
+26. TCP is connection-oriented and reliable (ordered, acknowledged, resent if lost); UDP is connectionless and faster but does not resend lost data.
+27. Encryption (others cannot read the data), integrity (changes are detected) and server authentication through its certificate.
+28. DNS only returns an address. The page is requested later from the web server by HTTP(S).
+
 
 ---
 

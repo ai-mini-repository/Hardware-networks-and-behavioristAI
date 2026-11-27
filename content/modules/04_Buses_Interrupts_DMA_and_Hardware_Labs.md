@@ -844,6 +844,8 @@ This classroom activity demonstrates volatile memory, persistent storage, and th
 
 ### Activity A — Unsaved work
 
+<sub>Answers: [Answer Key](#ak-04-h1)</sub>
+
 1. The CPU receives a task from the User/OS.
 2. The RAM participant holds sticky notes representing new document content.
 3. The instructor calls **“POWER OUTAGE!”** before the User/OS requests Save.
@@ -851,6 +853,8 @@ This classroom activity demonstrates volatile memory, persistent storage, and th
 5. Discuss why unsaved changes may be lost.
 
 ### Activity B — Saved work
+
+<sub>Answers: [Answer Key](#ak-04-h2)</sub>
 
 1. Repeat the activity.
 2. This time, the User/OS requests Save.
@@ -999,6 +1003,8 @@ This is a simplified model, not a measurement of a real keyboard driver.
 
 ## 17. Activity C — Estimate a DMA Transfer
 
+<sub>Answers: [Answer Key](#ak-04-h3)</sub>
+
 **Goal:** practise the ideal transfer-time formula. **Time:** 10 minutes.
 
 \[
@@ -1012,6 +1018,8 @@ t = \frac{D}{R}
 4. While the DMA controller moves the data, what does the CPU still have to do?
 
 ## 18. Activity D — Run the Little Man Computer Simulator
+
+<sub>Answers: [Answer Key](#ak-04-h4)</sub>
 
 **Goal:** watch fetch, decode and execute happen one step at a time. **Time:** 15 minutes.
 
@@ -1041,6 +1049,8 @@ t = \frac{D}{R}
 
 ## 19. Knowledge Check
 
+<sub>Answers: [Answer Key](#ak-04-h5)</sub>
+
 1. What is the main purpose of an address bus?
 2. What is the difference between address information and data information?
 3. Why is the three-bus model a simplification of modern computer architecture?
@@ -1066,6 +1076,8 @@ t = \frac{D}{R}
 
 ### Exercise A — The keyboard polling problem
 
+<sub>Answers: [Answer Key](#ak-04-h6)</sub>
+
 A program checks a keyboard status register 2,000 times per second. A user presses approximately 5 keys per second.
 
 **Questions:**
@@ -1073,21 +1085,18 @@ A program checks a keyboard status register 2,000 times per second. A user press
 - Why might interrupt-driven input be more efficient?
 - Is polling always wrong?
 
-**Suggested reasoning:** At 2,000 checks per second and 5 key events per second, there are approximately 400 checks per key event on average. Interrupt-driven notification can avoid many empty checks. Polling can still be useful in specialized high-performance or timing-sensitive designs.
 
 ### Exercise B — A large storage transfer
+
+<sub>Answers: [Answer Key](#ak-04-h7)</sub>
 
 A storage controller transfers 1,200 MB of data at an ideal rate of 4,000 MB/s.
 
 Calculate the ideal transfer time.
 
-\[
-\frac{1200}{4000} = 0.3 \text{ seconds}
-\]
-
-**Answer:** Approximately 300 milliseconds, before overhead.
-
 ### Exercise C — CPU is low, but the computer is slow
+
+<sub>Answers: [Answer Key](#ak-04-h8)</sub>
 
 A video editor reports low CPU utilization, but timeline playback stutters.
 
@@ -1103,25 +1112,28 @@ Possible causes include:
 
 ### Exercise D — High memory use, low CPU use
 
+<sub>Answers: [Answer Key](#ak-04-h9)</sub>
+
 A browser is open with many tabs. Memory use is high, but CPU use is low.
 
 **Question:** Does this mean the browser is not using resources?
 
-**Answer:** No. Memory is a resource allocation measure, while CPU utilization reflects processor activity over a measurement interval. An idle application can retain memory while doing little computation.
 
 ### Exercise E — DMA and security
+
+<sub>Answers: [Answer Key](#ak-04-h10)</sub>
 
 A device is configured for DMA but should only access one specific memory buffer.
 
 **Question:** What hardware mechanism can help restrict its memory access?
 
-**Answer:** An IOMMU can translate and constrain device-visible DMA addresses, helping isolate device access to approved memory regions.
 
 ### Exercise F — LMC memory reasoning
 
+<sub>Answers: [Answer Key](#ak-04-h11)</sub>
+
 Why does the program use `STA 99` before reading the second input?
 
-**Answer:** Because the second `INP` replaces the accumulator value. Storing the first input in memory preserves it so that the ALU can use it later.
 
 ---
 
@@ -1218,6 +1230,119 @@ mindmap
       Motherboard inspection
       Keyboard event trace
 ```
+
+---
+
+<a id="answer-key-module-04"></a>
+
+## ✅ Answer Key — Module 04
+
+Try every question, prediction and activity **before** you look here. If your answer differs, reread the section the answer points to.
+
+### B. Activities, labs and exercises
+
+<a id="ak-04-h1"></a>
+
+#### Activity A — Match the three bus categories
+
+1. **Address** (where). 2. **Data** (what). 3. **Control** (which operation). 4. **Control** (when). 5. **Data**: the value moves on the data lines in both directions; only its direction changes.
+
+<a id="ak-04-h2"></a>
+
+#### Activity B — Count the wasted checks
+
+1. 1000 ÷ 5 = **200 checks per key press**. 2. 995 of every 1000 checks find nothing: **99.5 %**. 3. **100 checks per second**, and a key press can wait up to **10 ms** before it is noticed. Polling forces a trade-off: check often and waste work, or check rarely and react slowly. 4. With an interrupt the keyboard controller signals the CPU only when a key is pressed, so there are no empty checks and the reaction is immediate.
+
+<a id="ak-04-h3"></a>
+
+#### Activity C — Estimate a DMA transfer
+
+1. 4000 ÷ 2000 = **2 s**. 2. 4000 ÷ 50 = **80 s**: the slowest device in the path sets the speed. 3. Any two: file-system and protocol overhead, small files, other programs using the same SSD or bus, the drive slowing down when it gets hot (thermal throttling), the drive's cache filling up. 4. The CPU (through the driver) sets up the transfer (buffer address, size, direction), starts it, handles the completion interrupt, and is free to run other work in between.
+
+<a id="ak-04-h4"></a>
+
+#### Activity D — LMC simulator
+
+Trace with inputs 14 and 28:
+
+| Step | PC after | IR | ACC | What happened? |
+|---|---|---|---|---|
+| 1 | 01 | 901 INP | 14 | read first input |
+| 2 | 02 | 399 STA 99 | 14 | mailbox 99 = 14 |
+| 3 | 03 | 901 INP | 28 | second input replaces ACC |
+| 4 | 04 | 199 ADD 99 | 42 | 28 + 14 |
+| 5 | 05 | 902 OUT | 42 | output 42 |
+| 6 | 06 | 000 HLT | 42 | stop |
+
+Without `STA 99` the output is **28**: the second `INP` overwrites the first value, and `ADD 99` adds the empty mailbox 99 (0). This matches slides 31–34 and Video 02.
+
+<a id="ak-04-h6"></a>
+
+#### Exercise A — The keyboard polling problem
+
+2000 ÷ 5 = **about 400 checks per key press**, almost all of them empty. Interrupt-driven input avoids the empty checks because the keyboard controller signals the CPU only when a key is pressed. Polling is **not always wrong**: very fast devices or timing-critical systems sometimes poll on purpose because it gives predictable timing.
+
+<a id="ak-04-h7"></a>
+
+#### Exercise B — A large storage transfer
+
+\[
+\frac{1200\text{ MB}}{4000\text{ MB/s}} = 0.3 \text{ s}
+\]
+
+About **300 milliseconds** in the ideal case, before any overhead.
+
+<a id="ak-04-h8"></a>
+
+#### Exercise C — CPU is low, but the computer is slow
+
+Check, before replacing the CPU: GPU utilisation and video memory (VRAM) use; disk read rate and response time of the drive that holds the media; RAM use and paging activity; per-core CPU use (one core can be at 100 % while the average looks low); whether the codec is decoded in hardware; temperatures and clock speeds (thermal throttling).
+
+<a id="ak-04-h9"></a>
+
+#### Exercise D — High memory use, low CPU use
+
+**No.** Memory use shows how much RAM is *reserved*; CPU use shows how much *processing* happens over a time interval. An idle browser can keep many tabs in RAM while doing very little computation.
+
+<a id="ak-04-h10"></a>
+
+#### Exercise E — DMA and security
+
+An **IOMMU**. It translates and limits the addresses a device can reach by DMA, so the device can only access the buffers it was given.
+
+<a id="ak-04-h11"></a>
+
+#### Exercise F — LMC memory reasoning
+
+Because the second `INP` replaces the value in the accumulator. Storing the first input in mailbox 99 keeps it, so the ALU can add it later with `ADD 99`. Without it the output is 28, not 42.
+
+### C. Knowledge Check
+
+<a id="ak-04-h5"></a>
+
+#### Knowledge Check (questions 1–20)
+
+1. It carries the location (memory address or device address) that the CPU wants to read from or write to.
+2. Address information says **where**; data information is the **value** being moved.
+3. Modern computers use fast point-to-point links (PCIe lanes, memory channels, chipset links) instead of one shared set of three buses. The three-bus model explains the three *roles*, not the physical wiring.
+4. The CPU repeatedly checks a device's status register to see whether something has happened.
+5. A signal from a device telling the CPU that an event needs attention. The CPU pauses its current work, runs the interrupt service routine (ISR), then continues.
+6. While an ISR runs, other work, and sometimes other interrupts, must wait. A long ISR makes the whole system less responsive.
+7. The ISR does only the urgent part and schedules the rest (a DPC on Windows, a "bottom half" on Linux) to run a little later at a lower priority.
+8. A traditional IRQ is a dedicated signal line, often shared by several devices. An MSI is a small message the device writes to a special memory address over PCIe: no extra wire is needed and one device can have many separate interrupt vectors.
+9. Move data directly between the device and RAM without the CPU copying each byte.
+10. The operating system and driver must prepare the transfer (which buffer, how much, which direction, which memory the device may use), start it, and handle the completion interrupt.
+11. A small record in memory that describes one transfer (buffer address, length, direction and flags). The device reads descriptors to know what to do.
+12. It restricts and translates the memory addresses a device may use, so a faulty or malicious device cannot read or overwrite memory it was not given.
+13. Making sure every component sees the latest value of a memory location, for example when the CPU has an old copy in its cache but a device has just written new data to RAM by DMA.
+14. Latency is how long one operation takes (the delay); throughput is how much work or data is completed per second.
+15. More RAM lets the working sets of all open programs stay in memory, so the system pages to the much slower SSD less often.
+16. The slowest part of the data path, which limits the speed of the whole task ("the slowest link wins").
+17. It holds the mailbox address of the next instruction to fetch.
+18. Because the second `INP` overwrites the accumulator. Storing the first input in mailbox 99 keeps it so that `ADD 99` can use it.
+19. An open application is often idle, waiting for user input or for I/O. Waiting threads do not use the CPU, so utilisation falls even though the application is still open.
+20. The CPU may be busy because it is waiting on or compensating for other parts (for example paging when RAM is full), and storage, memory, GPU or network may also limit the task. Evidence from the whole data path is needed before blaming the CPU.
+
 
 ---
 

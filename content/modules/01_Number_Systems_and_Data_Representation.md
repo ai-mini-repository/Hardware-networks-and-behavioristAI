@@ -775,144 +775,65 @@ For example, an `.mp4` file may contain H.264 video and AAC audio. MP4 is the co
 
 Try each exercise before revealing the answer.
 
-<details>
-<summary><strong>Exercise 1 — Convert decimal 202</strong></summary>
+**Exercise 1 — Convert decimal 202**
 
 Convert \(202_{10}\) to binary and hexadecimal.
 
-**Answer:**
+> ✅ **Check your answer** in the [Answer Key](#ak-01-x1) after you have tried.
 
-\[
-202_{10}=11001010_2=CA_{16}
-\]
-
-Check the binary-to-decimal conversion:
-
-\[
-128+64+8+2=202
-\]
-
-</details>
-
-<details>
-<summary><strong>Exercise 2 — Convert decimal 255</strong></summary>
+**Exercise 2 — Convert decimal 255**
 
 Convert \(255_{10}\) to binary, octal, and hexadecimal.
 
-**Answer:**
+> ✅ **Check your answer** in the [Answer Key](#ak-01-x2) after you have tried.
 
-- Binary: `11111111₂`
-- Octal: `377₈`
-- Hexadecimal: `FF₁₆`
-
-</details>
-
-<details>
-<summary><strong>Exercise 3 — Decode a byte</strong></summary>
+**Exercise 3 — Decode a byte**
 
 What does `01000001₂` mean when interpreted as an unsigned integer and as an ASCII character?
 
-**Answer:** unsigned integer = 65; ASCII character = `A`.
-
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-01-x3) after you have tried.
 
 ## 14. Conceptual Review
 
-<details>
-<summary><strong>Question 1 — Why is binary suitable for digital circuits?</strong></summary>
+**Question 1.** Why is binary suitable for digital circuits?  
+<sub>Answer: [Answer Key](#ak-01-x4)</sub>
 
-Electronic circuits can distinguish two logic ranges more easily and reliably than many closely spaced levels. This provides tolerance to noise and component variation.
+**Question 2.** What are the ranges of unsigned 8-bit and signed 8-bit integers?  
+<sub>Answer: [Answer Key](#ak-01-x5)</sub>
 
-</details>
+**Question 3.** What is the difference between Unicode and UTF-8?  
+<sub>Answer: [Answer Key](#ak-01-x6)</sub>
 
-<details>
-<summary><strong>Question 2 — What are the ranges of unsigned 8-bit and signed 8-bit integers?</strong></summary>
+**Question 4.** What distinguishes raster and vector graphics?  
+<sub>Answer: [Answer Key](#ak-01-x7)</sub>
 
-- Unsigned 8-bit: 0 to 255.
-- Signed 8-bit two's complement: −128 to +127.
+**Question 5.** What are the roles of sampling rate and bit depth?  
+<sub>Answer: [Answer Key](#ak-01-x8)</sub>
 
-</details>
-
-<details>
-<summary><strong>Question 3 — What is the difference between Unicode and UTF-8?</strong></summary>
-
-Unicode defines code points for characters. UTF-8 is one method of encoding those code points into a sequence of bytes.
-
-</details>
-
-<details>
-<summary><strong>Question 4 — What distinguishes raster and vector graphics?</strong></summary>
-
-Raster graphics store pixel values in a grid; vector graphics store geometric instructions. Raster is suitable for photographs, while vector is suitable for logos and illustrations that need to scale.
-
-</details>
-
-<details>
-<summary><strong>Question 5 — What are the roles of sampling rate and bit depth?</strong></summary>
-
-Sampling rate determines how often a signal is measured over time. Bit depth determines how many amplitude levels are available to represent each sample.
-
-</details>
-
-<details>
-<summary><strong>Question 6 — Why does video need compression?</strong></summary>
-
-Uncompressed video contains many pixels in every frame and many frames every second. Compression uses similarities within frames and between frames to reduce file size and bandwidth requirements.
-
-</details>
+**Question 6.** Why does video need compression?  
+<sub>Answer: [Answer Key](#ak-01-x9)</sub>
 
 ## 15. Calculation Challenges
 
 Try to calculate each answer yourself, then reveal the explanation.
 
-<details>
-<summary><strong>Challenge A — Image size</strong></summary>
+**Challenge A — Image size**
 
 An image is 1280 × 720 pixels and uses 24-bit RGB color. What is its uncompressed size in bytes and decimal MB?
 
-**Solution:**
+> ✅ **Check your answer** in the [Answer Key](#ak-01-x10) after you have tried.
 
-\[
-1280\times720\times24/8=2,764,800\text{ bytes}
-\]
-
-\[
-2,764,800/1,000,000=2.7648\text{ MB}
-\]
-
-The uncompressed image is approximately **2.76 MB**, before compression and metadata.
-
-</details>
-
-<details>
-<summary><strong>Challenge B — Audio bitrate</strong></summary>
+**Challenge B — Audio bitrate**
 
 PCM audio has a sampling rate of 48 kHz, a bit depth of 24 bits, and 2 channels. Calculate the bitrate.
 
-**Solution:**
+> ✅ **Check your answer** in the [Answer Key](#ak-01-x11) after you have tried.
 
-\[
-48,000\times24\times2=2,304,000\text{ bits/second}
-\]
-
-Bitrate = **2,304 kbps**.
-
-</details>
-
-<details>
-<summary><strong>Challenge C — Uncompressed video size</strong></summary>
+**Challenge C — Uncompressed video size**
 
 A video is 1280 × 720, RGB 24-bit, and 25 FPS. How much raw data does it require per second?
 
-**Solution:**
-
-\[
-1280\times720\times3\times25=69,120,000\text{ bytes/second}
-\]
-
-Approximately **69.12 MB/second**.
-
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-01-x12) after you have tried.
 
 ---
 
@@ -973,6 +894,116 @@ mindmap
       Codec
       I P B frames
 ```
+
+<a id="answer-key-module-01"></a>
+
+## ✅ Answer Key — Module 01
+
+Try every question, prediction and activity **before** you look here. If your answer differs, reread the section the answer points to.
+
+### B. Activities, labs and exercises
+
+<a id="ak-01-x1"></a>
+
+#### Exercise 1 — Convert decimal 202
+
+\[
+202_{10}=11001010_2=CA_{16}
+\]
+
+Check the binary-to-decimal conversion:
+
+\[
+128+64+8+2=202
+\]
+
+<a id="ak-01-x2"></a>
+
+#### Exercise 2 — Convert decimal 255
+
+- Binary: `11111111₂`
+- Octal: `377₈`
+- Hexadecimal: `FF₁₆`
+
+<a id="ak-01-x3"></a>
+
+#### Exercise 3 — Decode a byte
+
+unsigned integer = 65; ASCII character = `A`.
+
+<a id="ak-01-x4"></a>
+
+#### 14. Conceptual Review — Question 1
+
+Electronic circuits can distinguish two logic ranges more easily and reliably than many closely spaced levels. This provides tolerance to noise and component variation.
+
+<a id="ak-01-x5"></a>
+
+#### 14. Conceptual Review — Question 2
+
+- Unsigned 8-bit: 0 to 255.
+- Signed 8-bit two's complement: −128 to +127.
+
+<a id="ak-01-x6"></a>
+
+#### 14. Conceptual Review — Question 3
+
+Unicode defines code points for characters. UTF-8 is one method of encoding those code points into a sequence of bytes.
+
+<a id="ak-01-x7"></a>
+
+#### 14. Conceptual Review — Question 4
+
+Raster graphics store pixel values in a grid; vector graphics store geometric instructions. Raster is suitable for photographs, while vector is suitable for logos and illustrations that need to scale.
+
+<a id="ak-01-x8"></a>
+
+#### 14. Conceptual Review — Question 5
+
+Sampling rate determines how often a signal is measured over time. Bit depth determines how many amplitude levels are available to represent each sample.
+
+<a id="ak-01-x9"></a>
+
+#### 14. Conceptual Review — Question 6
+
+Uncompressed video contains many pixels in every frame and many frames every second. Compression uses similarities within frames and between frames to reduce file size and bandwidth requirements.
+
+<a id="ak-01-x10"></a>
+
+#### Challenge A — Image size
+
+\[
+1280\times720\times24/8=2,764,800\text{ bytes}
+\]
+
+\[
+2,764,800/1,000,000=2.7648\text{ MB}
+\]
+
+The uncompressed image is approximately **2.76 MB**, before compression and metadata.
+
+<a id="ak-01-x11"></a>
+
+#### Challenge B — Audio bitrate
+
+\[
+48,000\times24\times2=2,304,000\text{ bits/second}
+\]
+
+Bitrate = **2,304 kbps**.
+
+<a id="ak-01-x12"></a>
+
+#### Challenge C — Uncompressed video size
+
+\[
+1280\times720\times3\times25=69,120,000\text{ bytes/second}
+\]
+
+Approximately **69.12 MB/second**.
+
+
+---
 
 ## 17. Glossary
 

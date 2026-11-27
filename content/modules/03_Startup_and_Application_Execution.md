@@ -1231,153 +1231,87 @@ A later process reads the persisted file. The data survives even though the orig
 
 ## 23. Knowledge Check
 
-<details>
-<summary><strong>Question 1 — Why can a CPU start without Windows or Linux already running?</strong></summary>
+**Question 1.** Why can a CPU start without Windows or Linux already running?  
+<sub>Answer: [Answer Key](#ak-03-x1)</sub>
 
-**Answer:** The processor has a hardware-defined reset starting point and can execute platform firmware stored in non-volatile memory. Firmware performs early initialization and launches the OS boot path.
+**Question 2.** What does POST mean?  
+<sub>Answer: [Answer Key](#ak-03-x2)</sub>
 
-</details>
+**Question 3.** What is the difference between UEFI Boot Manager and an OS bootloader?  
+<sub>Answer: [Answer Key](#ak-03-x3)</sub>
 
-<details>
-<summary><strong>Question 2 — What does POST mean?</strong></summary>
+**Question 4.** What is the EFI System Partition?  
+<sub>Answer: [Answer Key](#ak-03-x4)</sub>
 
-**Answer:** Power-On Self-Test. It is a common term for early firmware startup checks and initialization. The exact checks vary by platform.
+**Question 5.** Does Secure Boot encrypt the SSD?  
+<sub>Answer: [Answer Key](#ak-03-x5)</sub>
 
-</details>
+**Question 6.** Does normal local startup require internet access?  
+<sub>Answer: [Answer Key](#ak-03-x6)</sub>
 
-<details>
-<summary><strong>Question 3 — What is the difference between UEFI Boot Manager and an OS bootloader?</strong></summary>
+**Question 7.** What is the difference between a program and a process?  
+<sub>Answer: [Answer Key](#ak-03-x7)</sub>
 
-**Answer:** The firmware Boot Manager selects and launches a boot option. The OS bootloader performs operating-system-specific loading and preparation.
+**Question 8.** What does the scheduler assign to CPU cores?  
+<sub>Answer: [Answer Key](#ak-03-x8)</sub>
 
-</details>
+**Question 9.** What is a system call?  
+<sub>Answer: [Answer Key](#ak-03-x9)</sub>
 
-<details>
-<summary><strong>Question 4 — What is the EFI System Partition?</strong></summary>
+**Question 10.** Does a successful write() always mean data is physically committed to the SSD?  
+<sub>Answer: [Answer Key](#ak-03-x10)</sub>
 
-**Answer:** On a typical UEFI installation, it is a FAT-formatted partition that contains EFI boot applications and related boot files.
+**Question 11.** Why can an offline application open without Wi-Fi?  
+<sub>Answer: [Answer Key](#ak-03-x11)</sub>
 
-</details>
-
-<details>
-<summary><strong>Question 5 — Does Secure Boot encrypt the SSD?</strong></summary>
-
-**Answer:** No. Secure Boot validates early boot software according to firmware trust policy. Full-disk encryption is a separate protection mechanism.
-
-</details>
-
-<details>
-<summary><strong>Question 6 — Does normal local startup require internet access?</strong></summary>
-
-**Answer:** No. A computer can load an installed operating system from local storage without internet access. Network booting and online sign-in or services are separate cases.
-
-</details>
-
-<details>
-<summary><strong>Question 7 — What is the difference between a program and a process?</strong></summary>
-
-**Answer:** A program is stored instructions and resources. A process is a running instance with an address space, resources, and at least one thread.
-
-</details>
-
-<details>
-<summary><strong>Question 8 — What does the scheduler assign to CPU cores?</strong></summary>
-
-**Answer:** The scheduler selects runnable threads for execution. A process is a resource container; its threads are the entities that are scheduled.
-
-</details>
-
-<details>
-<summary><strong>Question 9 — What is a system call?</strong></summary>
-
-**Answer:** A controlled interface through which an application requests a service from the operating-system kernel, such as file I/O or process management.
-
-</details>
-
-<details>
-<summary><strong>Question 10 — Does a successful write() always mean data is physically committed to the SSD?</strong></summary>
-
-**Answer:** Not necessarily. Data may first be accepted into an OS or device cache. Stronger durability may require flush or synchronization operations, depending on the API and storage stack.
-
-</details>
-
-<details>
-<summary><strong>Question 11 — Why can an offline application open without Wi-Fi?</strong></summary>
-
-**Answer:** Its executable code and required local resources are available on local storage. The OS can load and run it without contacting a remote server.
-
-</details>
-
-<details>
-<summary><strong>Question 12 — Why might cloud synchronization fail while local saving still works?</strong></summary>
-
-**Answer:** Local saving uses local file-system and storage services. Cloud synchronization also requires the network interface, network connection, DNS/routing, authentication, and a reachable remote service.
-
-</details>
+**Question 12.** Why might cloud synchronization fail while local saving still works?  
+<sub>Answer: [Answer Key](#ak-03-x12)</sub>
 
 ## 24. Calculation and Scenario Exercises
 
-<details>
-<summary><strong>Exercise A — Identify the boot stage</strong></summary>
+**Exercise A — Identify the boot stage**
 
 A computer displays the manufacturer's logo and then reports “No bootable device.”
 
 **Question:** Which part of the startup process should be investigated first?
 
-**Suggested answer:** Investigate boot-device selection and the boot path: firmware boot order, drive detection, boot entries, EFI System Partition, and bootloader. The message does not establish that the SSD is physically damaged.
+> ✅ **Check your answer** in the [Answer Key](#ak-03-x13) after you have tried.
 
-</details>
-
-<details>
-<summary><strong>Exercise B — Secure Boot or password?</strong></summary>
+**Exercise B — Secure Boot or password?**
 
 A laptop has Secure Boot enabled, but anyone can still reach the sign-in screen.
 
 **Question:** Does this mean Secure Boot has failed?
 
-**Suggested answer:** No. Secure Boot validates early boot components. It does not replace user authentication. Account sign-in and data-at-rest encryption are separate security controls.
+> ✅ **Check your answer** in the [Answer Key](#ak-03-x14) after you have tried.
 
-</details>
-
-<details>
-<summary><strong>Exercise C — Program vs. process</strong></summary>
+**Exercise C — Program vs. process**
 
 An editor executable is stored at `C:\Program Files\Editor\editor.exe`. You double-click it and two editor windows appear.
 
 **Question:** Is the executable file itself the process? Must the two windows always share one process?
 
-**Suggested answer:** The executable file is a program file, not a process. The OS creates one or more process instances according to the application's design and launch behavior. Multiple windows may share one process or be hosted by separate processes.
+> ✅ **Check your answer** in the [Answer Key](#ak-03-x15) after you have tried.
 
-</details>
-
-<details>
-<summary><strong>Exercise D — Why is the CPU not always busy?</strong></summary>
+**Exercise D — Why is the CPU not always busy?**
 
 A browser is open, but the CPU usage is low while the page waits for a network response.
 
-**Suggested answer:** The browser's thread may be waiting for I/O or a network event. A waiting thread is not continuously executing on a CPU core. The scheduler can run other ready threads.
+> ✅ **Check your answer** in the [Answer Key](#ak-03-x16) after you have tried.
 
-</details>
-
-<details>
-<summary><strong>Exercise E — Local save or cloud save?</strong></summary>
+**Exercise E — Local save or cloud save?**
 
 You can save a file to the laptop's Documents folder while Wi-Fi is disabled, but cloud synchronization shows an error.
 
-**Suggested answer:** Local file saving uses the local OS and storage stack. Cloud synchronization requires network communication with a remote service, so it can fail while local saving continues to work.
+> ✅ **Check your answer** in the [Answer Key](#ak-03-x17) after you have tried.
 
-</details>
-
-<details>
-<summary><strong>Exercise F — Write completion and durability</strong></summary>
+**Exercise F — Write completion and durability**
 
 A program calls a file-writing API and receives a success result. The computer loses power immediately afterward.
 
 **Question:** Is it guaranteed that the newest data reached persistent media?
 
-**Suggested answer:** Not from the success result alone. Data may have been buffered by the OS or device. Applications that require stronger durability must use appropriate synchronization or flush operations, and the file system and device must honor those requests.
-
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-03-x18) after you have tried.
 
 ---
 
@@ -1511,6 +1445,125 @@ mindmap
       SSD or HDD
       Network interface
 ```
+
+---
+
+<a id="answer-key-module-03"></a>
+
+## ✅ Answer Key — Module 03
+
+Try every question, prediction and activity **before** you look here. If your answer differs, reread the section the answer points to.
+
+### B. Activities, labs and exercises
+
+<a id="ak-03-x1"></a>
+
+#### 23. Knowledge Check — Question 1
+
+**Answer:** The processor has a hardware-defined reset starting point and can execute platform firmware stored in non-volatile memory. Firmware performs early initialization and launches the OS boot path.
+
+<a id="ak-03-x2"></a>
+
+#### 23. Knowledge Check — Question 2
+
+**Answer:** Power-On Self-Test. It is a common term for early firmware startup checks and initialization. The exact checks vary by platform.
+
+<a id="ak-03-x3"></a>
+
+#### 23. Knowledge Check — Question 3
+
+**Answer:** The firmware Boot Manager selects and launches a boot option. The OS bootloader performs operating-system-specific loading and preparation.
+
+<a id="ak-03-x4"></a>
+
+#### 23. Knowledge Check — Question 4
+
+**Answer:** On a typical UEFI installation, it is a FAT-formatted partition that contains EFI boot applications and related boot files.
+
+<a id="ak-03-x5"></a>
+
+#### 23. Knowledge Check — Question 5
+
+**Answer:** No. Secure Boot validates early boot software according to firmware trust policy. Full-disk encryption is a separate protection mechanism.
+
+<a id="ak-03-x6"></a>
+
+#### 23. Knowledge Check — Question 6
+
+**Answer:** No. A computer can load an installed operating system from local storage without internet access. Network booting and online sign-in or services are separate cases.
+
+<a id="ak-03-x7"></a>
+
+#### 23. Knowledge Check — Question 7
+
+**Answer:** A program is stored instructions and resources. A process is a running instance with an address space, resources, and at least one thread.
+
+<a id="ak-03-x8"></a>
+
+#### 23. Knowledge Check — Question 8
+
+**Answer:** The scheduler selects runnable threads for execution. A process is a resource container; its threads are the entities that are scheduled.
+
+<a id="ak-03-x9"></a>
+
+#### 23. Knowledge Check — Question 9
+
+**Answer:** A controlled interface through which an application requests a service from the operating-system kernel, such as file I/O or process management.
+
+<a id="ak-03-x10"></a>
+
+#### 23. Knowledge Check — Question 10
+
+**Answer:** Not necessarily. Data may first be accepted into an OS or device cache. Stronger durability may require flush or synchronization operations, depending on the API and storage stack.
+
+<a id="ak-03-x11"></a>
+
+#### 23. Knowledge Check — Question 11
+
+**Answer:** Its executable code and required local resources are available on local storage. The OS can load and run it without contacting a remote server.
+
+<a id="ak-03-x12"></a>
+
+#### 23. Knowledge Check — Question 12
+
+**Answer:** Local saving uses local file-system and storage services. Cloud synchronization also requires the network interface, network connection, DNS/routing, authentication, and a reachable remote service.
+
+<a id="ak-03-x13"></a>
+
+#### Exercise A — Identify the boot stage
+
+Investigate boot-device selection and the boot path: firmware boot order, drive detection, boot entries, EFI System Partition, and bootloader. The message does not establish that the SSD is physically damaged.
+
+<a id="ak-03-x14"></a>
+
+#### Exercise B — Secure Boot or password?
+
+No. Secure Boot validates early boot components. It does not replace user authentication. Account sign-in and data-at-rest encryption are separate security controls.
+
+<a id="ak-03-x15"></a>
+
+#### Exercise C — Program vs. process
+
+The executable file is a program file, not a process. The OS creates one or more process instances according to the application's design and launch behavior. Multiple windows may share one process or be hosted by separate processes.
+
+<a id="ak-03-x16"></a>
+
+#### Exercise D — Why is the CPU not always busy?
+
+The browser's thread may be waiting for I/O or a network event. A waiting thread is not continuously executing on a CPU core. The scheduler can run other ready threads.
+
+<a id="ak-03-x17"></a>
+
+#### Exercise E — Local save or cloud save?
+
+Local file saving uses the local OS and storage stack. Cloud synchronization requires network communication with a remote service, so it can fail while local saving continues to work.
+
+<a id="ak-03-x18"></a>
+
+#### Exercise F — Write completion and durability
+
+Not from the success result alone. Data may have been buffered by the OS or device. Applications that require stronger durability must use appropriate synchronization or flush operations, and the file system and device must honor those requests.
+
 
 ---
 

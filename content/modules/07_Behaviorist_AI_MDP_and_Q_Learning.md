@@ -1542,18 +1542,7 @@ Fill in the table:
 | Negative reward / penalty | |
 | Terminal condition | |
 
-<details>
-<summary><strong>Suggested answer</strong></summary>
-
-- **Agent:** the robot's decision-making policy or control algorithm.
-- **Environment:** warehouse layout, obstacles, robot dynamics, and task rules under the chosen model boundary.
-- **State:** relevant information such as robot position, orientation, obstacle configuration, and possibly velocity.
-- **Observation:** sensor readings or camera data available to the policy.
-- **Action space:** possible movement or steering commands.
-- **Positive reward:** reaching the loading station.
-- **Negative reward:** collision, unsafe movement, or unnecessary delay, according to the task design.
-- **Terminal condition:** the robot reaches the station, fails the task, or the episode ends under a defined rule.
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-07-x1) after you have tried.
 
 ## 33. Lab 18.2 — Calculate a Q-Learning Update
 
@@ -1573,33 +1562,7 @@ Calculate:
 2. The temporal-difference error.
 3. The new Q-value.
 
-<details>
-<summary><strong>Reveal the worked answer</strong></summary>
-
-**Step 1 — Target**
-
-\[
-2.0+(0.9\times5.0)=6.5
-\]
-
-**Step 2 — TD error**
-
-\[
-6.5-4.0=2.5
-\]
-
-**Step 3 — New Q-value**
-
-\[
-4.0+0.2(2.5)=4.5
-\]
-
-Therefore:
-
-\[
-\boxed{Q_{\text{new}}(s,a)=4.5}
-\]
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-07-x2) after you have tried.
 
 ## 34. Lab 18.3 — Compare Exploration and Exploitation
 
@@ -1619,14 +1582,7 @@ Answer:
 3. If \(\varepsilon=1\), what does the agent do?
 4. If \(\varepsilon=0.2\), what proportion of decisions is exploratory on average?
 
-<details>
-<summary><strong>Reveal the answer</strong></summary>
-
-1. Down has the highest Q-value, 5.0.
-2. The agent always selects a greedy action.
-3. The agent selects random actions.
-4. Approximately 20% of decisions are exploratory and 80% use the greedy choice, subject to the action-selection implementation.
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-07-x3) after you have tried.
 
 ## 35. Lab 18.4 — Diagnose a Poor Reward Function
 
@@ -1645,15 +1601,7 @@ The robot learns to travel around the warehouse continuously rather than deliver
 2. What is the difference between the intended objective and the encoded reward?
 3. Suggest a revised reward design.
 
-<details>
-<summary><strong>Suggested answer</strong></summary>
-
-The robot is maximizing the reward it receives. Since every meter traveled earns +1 and delivery provides no additional benefit, continuous movement is rewarded more strongly than completing the task.
-
-The encoded reward does not match the intended objective.
-
-A revised design could provide a substantial positive reward for successful delivery, penalize unnecessary movement or delay, and include appropriate penalties or constraints for unsafe collisions. The revised design should be tested to ensure it does not create another unintended shortcut.
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-07-x4) after you have tried.
 
 ## 36. Knowledge Check
 
@@ -1690,50 +1638,11 @@ Try to answer the questions before revealing the answer key.
 29. Name the four broad RL algorithm families discussed.
 30. Why is reward design a major challenge?
 
-<details>
-<summary><strong>Answer key — Questions 1–10</strong></summary>
+> ✅ **Check your answer** in the [Answer Key](#ak-07-x5) after you have tried.
 
-1. Actions followed by satisfying consequences tend to become more likely in similar situations; actions followed by unsatisfying consequences tend to become less likely.
-2. Learning in which voluntary behavior is influenced by its consequences.
-3. Reinforcement increases behavior; punishment decreases behavior.
-4. Positive means adding a stimulus; negative means removing a stimulus.
-5. Computational RL optimizes numerical objectives through mathematical updates. It does not require biological feelings or human-like subjective experience.
-6. Symbolic / rule-based AI, supervised machine learning, and reinforcement learning.
-7. The agent observes, selects an action, and receives a reward and a new state or observation from the environment.
-8. A description of the relevant configuration of the environment.
-9. A state is the underlying world description; an observation is the information available to the agent.
-10. The set of actions available to the agent.
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-07-x6) after you have tried.
 
-<details>
-<summary><strong>Answer key — Questions 11–20</strong></summary>
-
-11. It assigns numerical feedback to states, actions, or transitions.
-12. The probability of reaching next state \(s'\) from state \(s\) after taking action \(a\).
-13. The next-state distribution depends on the current state and action when the state is properly defined.
-14. A Partially Observable Markov Decision Process, in which the agent does not directly observe the complete state.
-15. A rule that determines how actions are selected.
-16. A sequence of states, actions, and rewards produced through interaction.
-17. It controls the relative weight of future rewards compared with immediate rewards.
-18. \(V(s)\) evaluates a state under a policy; \(Q(s,a)\) evaluates a particular action in a state.
-19. Determining how earlier actions contributed to a reward received later.
-20. Updating an estimate using another current estimate, such as the next state's estimated value.
-</details>
-
-<details>
-<summary><strong>Answer key — Questions 21–30</strong></summary>
-
-21. \(Q(s,a)\leftarrow Q(s,a)+\alpha[r+\gamma\max_{a'}Q(s',a')-Q(s,a)]\), with appropriate terminal-state handling.
-22. How strongly new information changes the old estimate.
-23. The target is the immediate terminal reward; the algorithm does not bootstrap from a future action value.
-24. It learns a greedy target policy while data may be collected using a different exploratory behavior policy.
-25. The balance between trying uncertain actions and choosing actions currently believed to be best.
-26. The probability of choosing a random exploratory action.
-27. Q-Learning uses the maximum next-state Q-value; SARSA uses the Q-value of the next action actually selected by the behavior policy.
-28. Tabular Q-Learning stores explicit values; DQN uses a neural network to approximate Q-values.
-29. Value-based, policy-based, actor–critic, and model-based.
-30. The agent optimizes the encoded reward, which may not fully represent the designer's real objective.
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-07-x7) after you have tried.
 
 ## 37. Scenario-Based Assessment
 
@@ -1746,11 +1655,7 @@ A maze agent repeatedly tries to move into the same wall.
 - What reward signal could discourage the behavior?
 - Why might exploration still cause occasional wall collisions after learning?
 
-<details>
-<summary><strong>Suggested answer</strong></summary>
-
-The state should identify the agent's position and enough environment information to determine which moves are valid. A negative reward for wall collisions can discourage repeated attempts. If the agent uses an exploratory policy, it may still occasionally select a random action that hits a wall.
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-07-x8) after you have tried.
 
 ### Scenario B — A Delayed Reward
 
@@ -1761,11 +1666,7 @@ A robot receives no reward for several moves, then receives +10 when it reaches 
 - How can discounted future value help?
 - Why may several training episodes be necessary?
 
-<details>
-<summary><strong>Suggested answer</strong></summary>
-
-This illustrates temporal credit assignment. Discounted future value allows the agent to update an earlier action based on the estimated value of the next state. Repeated episodes provide more experience and allow value estimates to propagate across the route.
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-07-x9) after you have tried.
 
 ### Scenario C — A Greedy Agent Finds a Long Route
 
@@ -1776,11 +1677,7 @@ An agent discovers a route that reaches the goal, but a much shorter route remai
 - How could epsilon-greedy exploration help?
 - Why should epsilon not necessarily remain high forever?
 
-<details>
-<summary><strong>Suggested answer</strong></summary>
-
-The agent may be exploiting too early. Epsilon-greedy exploration gives it opportunities to test alternative actions and discover shorter routes. If epsilon remains too high during evaluation, the agent may continue choosing random actions even after learning a good policy.
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-07-x10) after you have tried.
 
 ### Scenario D — The State Is Missing Important Information
 
@@ -1791,11 +1688,7 @@ A robot's state contains only its current position, but moving obstacles affect 
 - What additional information may be needed?
 - What if the robot cannot observe the obstacle positions directly?
 
-<details>
-<summary><strong>Suggested answer</strong></summary>
-
-Position alone may not be sufficient because obstacle positions and velocities affect future transitions. The state model may need to include obstacle information. If the robot cannot observe that information directly, the task may be partially observable and require state estimation or a belief-state approach.
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-07-x11) after you have tried.
 
 ---
 
@@ -1869,6 +1762,146 @@ The most important ideas are:
 6. **Evaluation matters.** A policy should be tested across relevant conditions, not judged from one successful run.
 
 > **Remember:** Q-Learning does not memorize a fixed sequence of moves. It estimates the long-term value of actions in different states and uses those estimates to build a decision policy.
+
+---
+
+<a id="answer-key-module-07"></a>
+
+## ✅ Answer Key — Module 07
+
+Try every question, prediction and activity **before** you look here. If your answer differs, reread the section the answer points to.
+
+### B. Activities, labs and exercises
+
+<a id="ak-07-x1"></a>
+
+#### Scenario
+
+- **Agent:** the robot's decision-making policy or control algorithm.
+- **Environment:** warehouse layout, obstacles, robot dynamics, and task rules under the chosen model boundary.
+- **State:** relevant information such as robot position, orientation, obstacle configuration, and possibly velocity.
+- **Observation:** sensor readings or camera data available to the policy.
+- **Action space:** possible movement or steering commands.
+- **Positive reward:** reaching the loading station.
+- **Negative reward:** collision, unsafe movement, or unnecessary delay, according to the task design.
+- **Terminal condition:** the robot reaches the station, fails the task, or the episode ends under a defined rule.
+
+<a id="ak-07-x2"></a>
+
+#### 33. Lab 18.2 — Calculate a Q-Learning Update
+
+**Step 1 — Target**
+
+\[
+2.0+(0.9\times5.0)=6.5
+\]
+
+**Step 2 — TD error**
+
+\[
+6.5-4.0=2.5
+\]
+
+**Step 3 — New Q-value**
+
+\[
+4.0+0.2(2.5)=4.5
+\]
+
+Therefore:
+
+\[
+\boxed{Q_{\text{new}}(s,a)=4.5}
+\]
+
+<a id="ak-07-x3"></a>
+
+#### 34. Lab 18.3 — Compare Exploration and Exploitation
+
+1. Down has the highest Q-value, 5.0.
+2. The agent always selects a greedy action.
+3. The agent selects random actions.
+4. Approximately 20% of decisions are exploratory and 80% use the greedy choice, subject to the action-selection implementation.
+
+<a id="ak-07-x4"></a>
+
+#### Scenario
+
+The robot is maximizing the reward it receives. Since every meter traveled earns +1 and delivery provides no additional benefit, continuous movement is rewarded more strongly than completing the task.
+
+The encoded reward does not match the intended objective.
+
+A revised design could provide a substantial positive reward for successful delivery, penalize unnecessary movement or delay, and include appropriate penalties or constraints for unsafe collisions. The revised design should be tested to ensure it does not create another unintended shortcut.
+
+<a id="ak-07-x5"></a>
+
+#### 36. Knowledge Check (Answer key — Questions 1–10)
+
+1. Actions followed by satisfying consequences tend to become more likely in similar situations; actions followed by unsatisfying consequences tend to become less likely.
+2. Learning in which voluntary behavior is influenced by its consequences.
+3. Reinforcement increases behavior; punishment decreases behavior.
+4. Positive means adding a stimulus; negative means removing a stimulus.
+5. Computational RL optimizes numerical objectives through mathematical updates. It does not require biological feelings or human-like subjective experience.
+6. Symbolic / rule-based AI, supervised machine learning, and reinforcement learning.
+7. The agent observes, selects an action, and receives a reward and a new state or observation from the environment.
+8. A description of the relevant configuration of the environment.
+9. A state is the underlying world description; an observation is the information available to the agent.
+10. The set of actions available to the agent.
+
+<a id="ak-07-x6"></a>
+
+#### 36. Knowledge Check (Answer key — Questions 11–20)
+
+11. It assigns numerical feedback to states, actions, or transitions.
+12. The probability of reaching next state \(s'\) from state \(s\) after taking action \(a\).
+13. The next-state distribution depends on the current state and action when the state is properly defined.
+14. A Partially Observable Markov Decision Process, in which the agent does not directly observe the complete state.
+15. A rule that determines how actions are selected.
+16. A sequence of states, actions, and rewards produced through interaction.
+17. It controls the relative weight of future rewards compared with immediate rewards.
+18. \(V(s)\) evaluates a state under a policy; \(Q(s,a)\) evaluates a particular action in a state.
+19. Determining how earlier actions contributed to a reward received later.
+20. Updating an estimate using another current estimate, such as the next state's estimated value.
+
+<a id="ak-07-x7"></a>
+
+#### 36. Knowledge Check (Answer key — Questions 21–30)
+
+21. \(Q(s,a)\leftarrow Q(s,a)+\alpha[r+\gamma\max_{a'}Q(s',a')-Q(s,a)]\), with appropriate terminal-state handling.
+22. How strongly new information changes the old estimate.
+23. The target is the immediate terminal reward; the algorithm does not bootstrap from a future action value.
+24. It learns a greedy target policy while data may be collected using a different exploratory behavior policy.
+25. The balance between trying uncertain actions and choosing actions currently believed to be best.
+26. The probability of choosing a random exploratory action.
+27. Q-Learning uses the maximum next-state Q-value; SARSA uses the Q-value of the next action actually selected by the behavior policy.
+28. Tabular Q-Learning stores explicit values; DQN uses a neural network to approximate Q-values.
+29. Value-based, policy-based, actor–critic, and model-based.
+30. The agent optimizes the encoded reward, which may not fully represent the designer's real objective.
+
+<a id="ak-07-x8"></a>
+
+#### Scenario A — The Agent Keeps Hitting a Wall
+
+The state should identify the agent's position and enough environment information to determine which moves are valid. A negative reward for wall collisions can discourage repeated attempts. If the agent uses an exploratory policy, it may still occasionally select a random action that hits a wall.
+
+<a id="ak-07-x9"></a>
+
+#### Scenario B — A Delayed Reward
+
+This illustrates temporal credit assignment. Discounted future value allows the agent to update an earlier action based on the estimated value of the next state. Repeated episodes provide more experience and allow value estimates to propagate across the route.
+
+<a id="ak-07-x10"></a>
+
+#### Scenario C — A Greedy Agent Finds a Long Route
+
+The agent may be exploiting too early. Epsilon-greedy exploration gives it opportunities to test alternative actions and discover shorter routes. If epsilon remains too high during evaluation, the agent may continue choosing random actions even after learning a good policy.
+
+<a id="ak-07-x11"></a>
+
+#### Scenario D — The State Is Missing Important Information
+
+Position alone may not be sufficient because obstacle positions and velocities affect future transitions. The state model may need to include obstacle information. If the robot cannot observe that information directly, the task may be partially observable and require state estimation or a belief-state approach.
+
 
 ---
 

@@ -1077,133 +1077,64 @@ An HDD stores data magnetically on rotating platters. It offers large capacity a
 
 ## 16. Knowledge Check
 
-<details>
-<summary><strong>Question 1 — What is the main idea of stored-program architecture?</strong></summary>
+**Question 1.** What is the main idea of stored-program architecture?  
+<sub>Answer: [Answer Key](#ak-02-x1)</sub>
 
-**Answer:** Program instructions and data are represented in binary and stored in memory, allowing the same hardware to execute different programs.
+**Question 2.** What does the Program Counter do?  
+<sub>Answer: [Answer Key](#ak-02-x2)</sub>
 
-</details>
+**Question 3.** What is the difference between the ALU and the Control Unit?  
+<sub>Answer: [Answer Key](#ak-02-x3)</sub>
 
-<details>
-<summary><strong>Question 2 — What does the Program Counter do?</strong></summary>
+**Question 4.** Why is a GPU effective for matrix operations?  
+<sub>Answer: [Answer Key](#ak-02-x4)</sub>
 
-**Answer:** It holds the address of the next instruction to be fetched. Its value changes as instructions execute and may be redirected by branches, jumps, exceptions, or interrupts.
+**Question 5.** Why is DRAM volatile?  
+<sub>Answer: [Answer Key](#ak-02-x5)</sub>
 
-</details>
+**Question 6.** Why can an SSD not simply replace RAM?  
+<sub>Answer: [Answer Key](#ak-02-x6)</sub>
 
-<details>
-<summary><strong>Question 3 — What is the difference between the ALU and the Control Unit?</strong></summary>
+**Question 7.** What is a cache miss?  
+<sub>Answer: [Answer Key](#ak-02-x7)</sub>
 
-**Answer:** The ALU performs arithmetic and logical operations. The Control Unit coordinates instruction interpretation and directs the processor's operations.
+**Question 8.** Is every page fault a disk read?  
+<sub>Answer: [Answer Key](#ak-02-x8)</sub>
 
-</details>
-
-<details>
-<summary><strong>Question 4 — Why is a GPU effective for matrix operations?</strong></summary>
-
-**Answer:** Many matrix calculations can be divided into large numbers of similar, independent operations. GPUs are designed to execute many such operations in parallel.
-
-</details>
-
-<details>
-<summary><strong>Question 5 — Why is DRAM volatile?</strong></summary>
-
-**Answer:** DRAM stores bits as electrical charge in capacitors. The charge leaks over time, so cells need refresh while power is supplied. Removing power causes the stored contents to be lost.
-
-</details>
-
-<details>
-<summary><strong>Question 6 — Why can an SSD not simply replace RAM?</strong></summary>
-
-**Answer:** SSDs are persistent block-storage devices with much higher access latency and different read/program/erase behavior. RAM is designed for direct, frequent working-memory access.
-
-</details>
-
-<details>
-<summary><strong>Question 7 — What is a cache miss?</strong></summary>
-
-**Answer:** A cache miss occurs when requested data is not present in the cache level being checked, so it must be obtained from a lower level of the memory hierarchy.
-
-</details>
-
-<details>
-<summary><strong>Question 8 — Is every page fault a disk read?</strong></summary>
-
-**Answer:** No. A soft page fault can be resolved without reading from disk. A hard page fault requires data to be retrieved from backing storage.
-
-</details>
-
-<details>
-<summary><strong>Question 9 — What causes thrashing?</strong></summary>
-
-**Answer:** Thrashing occurs when active memory demands exceed available physical memory to such an extent that the system repeatedly moves pages between RAM and backing storage, reducing useful application work.
-
-</details>
+**Question 9.** What causes thrashing?  
+<sub>Answer: [Answer Key](#ak-02-x9)</sub>
 
 ## 17. Calculation and Scenario Exercises
 
-<details>
-<summary><strong>Exercise A — CPU clock period</strong></summary>
+**Exercise A — CPU clock period**
 
 A processor runs at 4.0 GHz. What is the duration of one clock cycle?
 
-**Solution:**
+> ✅ **Check your answer** in the [Answer Key](#ak-02-x10) after you have tried.
 
-\[
-T=\frac{1}{f}=\frac{1}{4.0\times10^9}
-\]
-
-\[
-T=0.25\text{ ns}
-\]
-
-One nominal clock cycle lasts **0.25 nanoseconds**.
-
-</details>
-
-<details>
-<summary><strong>Exercise B — Simplified instruction throughput</strong></summary>
+**Exercise B — Simplified instruction throughput**
 
 A CPU operates at 3.0 GHz and averages 1.5 instructions per cycle for a particular workload. Estimate the instruction throughput.
 
-**Solution:**
+> ✅ **Check your answer** in the [Answer Key](#ak-02-x11) after you have tried.
 
-\[
-3.0\times10^9\times1.5=4.5\times10^9
-\]
-
-The simplified estimate is **4.5 billion instructions per second**. Real workloads vary, and instructions do not all represent the same amount of work.
-
-</details>
-
-<details>
-<summary><strong>Exercise C — Memory capacity pressure</strong></summary>
+**Exercise C — Memory capacity pressure**
 
 A computer has 16 GB of RAM. The active working sets of the applications you are using total approximately 22 GB. What is likely to happen?
 
-**Solution:** The operating system must manage the pressure by reclaiming memory, compressing memory where supported, or paging some less-active data to backing storage. If the applications repeatedly need pages that are no longer resident, performance may fall sharply.
+> ✅ **Check your answer** in the [Answer Key](#ak-02-x12) after you have tried.
 
-The 22 GB estimate is a simplified workload model, not a prediction that exactly 6 GB will always be written to the page file.
-
-</details>
-
-<details>
-<summary><strong>Exercise D — Choosing the correct upgrade</strong></summary>
+**Exercise D — Choosing the correct upgrade**
 
 A laptop has 16 GB RAM, an HDD, and a CPU that is not fully utilized. The system becomes slow when many browser tabs and a large image editor are open. Which upgrade should be investigated first?
 
-**Suggested answer:** Check memory pressure and paging. If the active workload regularly exceeds available RAM, more RAM may help. Replacing the HDD with an SSD can also improve loading and paging responsiveness, but it does not provide the same benefit as sufficient physical RAM.
+> ✅ **Check your answer** in the [Answer Key](#ak-02-x13) after you have tried.
 
-</details>
-
-<details>
-<summary><strong>Exercise E — CPU or GPU?</strong></summary>
+**Exercise E — CPU or GPU?**
 
 A program applies the same mathematical transformation to millions of independent pixels. Which processor is likely to be more suitable?
 
-**Suggested answer:** A GPU is often suitable because the work is highly data-parallel. The CPU may still coordinate the program, prepare data, and handle tasks that are less parallel.
-
-</details>
+> ✅ **Check your answer** in the [Answer Key](#ak-02-x14) after you have tried.
 
 ---
 
@@ -1281,6 +1212,115 @@ mindmap
       Paging
       Thrashing
 ```
+
+---
+
+<a id="answer-key-module-02"></a>
+
+## ✅ Answer Key — Module 02
+
+Try every question, prediction and activity **before** you look here. If your answer differs, reread the section the answer points to.
+
+### B. Activities, labs and exercises
+
+<a id="ak-02-x1"></a>
+
+#### 16. Knowledge Check — Question 1
+
+**Answer:** Program instructions and data are represented in binary and stored in memory, allowing the same hardware to execute different programs.
+
+<a id="ak-02-x2"></a>
+
+#### 16. Knowledge Check — Question 2
+
+**Answer:** It holds the address of the next instruction to be fetched. Its value changes as instructions execute and may be redirected by branches, jumps, exceptions, or interrupts.
+
+<a id="ak-02-x3"></a>
+
+#### 16. Knowledge Check — Question 3
+
+**Answer:** The ALU performs arithmetic and logical operations. The Control Unit coordinates instruction interpretation and directs the processor's operations.
+
+<a id="ak-02-x4"></a>
+
+#### 16. Knowledge Check — Question 4
+
+**Answer:** Many matrix calculations can be divided into large numbers of similar, independent operations. GPUs are designed to execute many such operations in parallel.
+
+<a id="ak-02-x5"></a>
+
+#### 16. Knowledge Check — Question 5
+
+**Answer:** DRAM stores bits as electrical charge in capacitors. The charge leaks over time, so cells need refresh while power is supplied. Removing power causes the stored contents to be lost.
+
+<a id="ak-02-x6"></a>
+
+#### 16. Knowledge Check — Question 6
+
+**Answer:** SSDs are persistent block-storage devices with much higher access latency and different read/program/erase behavior. RAM is designed for direct, frequent working-memory access.
+
+<a id="ak-02-x7"></a>
+
+#### 16. Knowledge Check — Question 7
+
+**Answer:** A cache miss occurs when requested data is not present in the cache level being checked, so it must be obtained from a lower level of the memory hierarchy.
+
+<a id="ak-02-x8"></a>
+
+#### 16. Knowledge Check — Question 8
+
+**Answer:** No. A soft page fault can be resolved without reading from disk. A hard page fault requires data to be retrieved from backing storage.
+
+<a id="ak-02-x9"></a>
+
+#### 16. Knowledge Check — Question 9
+
+**Answer:** Thrashing occurs when active memory demands exceed available physical memory to such an extent that the system repeatedly moves pages between RAM and backing storage, reducing useful application work.
+
+<a id="ak-02-x10"></a>
+
+#### Exercise A — CPU clock period
+
+\[
+T=\frac{1}{f}=\frac{1}{4.0\times10^9}
+\]
+
+\[
+T=0.25\text{ ns}
+\]
+
+One nominal clock cycle lasts **0.25 nanoseconds**.
+
+<a id="ak-02-x11"></a>
+
+#### Exercise B — Simplified instruction throughput
+
+\[
+3.0\times10^9\times1.5=4.5\times10^9
+\]
+
+The simplified estimate is **4.5 billion instructions per second**. Real workloads vary, and instructions do not all represent the same amount of work.
+
+<a id="ak-02-x12"></a>
+
+#### Exercise C — Memory capacity pressure
+
+The operating system must manage the pressure by reclaiming memory, compressing memory where supported, or paging some less-active data to backing storage. If the applications repeatedly need pages that are no longer resident, performance may fall sharply.
+
+The 22 GB estimate is a simplified workload model, not a prediction that exactly 6 GB will always be written to the page file.
+
+<a id="ak-02-x13"></a>
+
+#### Exercise D — Choosing the correct upgrade
+
+Check memory pressure and paging. If the active workload regularly exceeds available RAM, more RAM may help. Replacing the HDD with an SSD can also improve loading and paging responsiveness, but it does not provide the same benefit as sufficient physical RAM.
+
+<a id="ak-02-x14"></a>
+
+#### Exercise E — CPU or GPU?
+
+A GPU is often suitable because the work is highly data-parallel. The CPU may still coordinate the program, prepare data, and handle tasks that are less parallel.
+
 
 ---
 
