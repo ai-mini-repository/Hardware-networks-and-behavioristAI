@@ -74,9 +74,9 @@ The robot returns an hour later. The floor looks spotless—but the dust has bee
 
 The robot has not necessarily failed to optimize its programmed objective. It has exposed a weakness in the way the objective was specified.
 
-![Robot vacuum cleaner working on a dusty floor](https://caseguru.ru/upload/iblock/bcb/x000kj48e5neuzzrap2o32ccixx2xc6a/roboty_pylesosy_ilife_2026_top_6_modeley_i_rossiyskaya_alternativa.jpg)
+![Robot vacuum cleaner working on a dusty floor](../images/robot-vacuum-render.jpg)
 
-*Figure 1. A household cleaning robot provides a familiar example of an automated system acting on its environment. The reward-design thought experiment in this module is illustrative, not a claim about the pictured product. Image source: [CaseGuru](https://caseguru.ru/blog/pylesosy/top-robotov-pylesosov-ilife-2026/).*
+*Figure 8.1 — A robot vacuum (realistic 3D render). Its designers must decide what "clean" means when it is measured by sensors.*
 
 This kind of failure is commonly discussed using the terms **reward hacking** and **specification gaming**.
 
@@ -158,10 +158,6 @@ It does not mean every metric becomes useless as soon as it is measured. It mean
 Google DeepMind documented a robotic manipulation example in which the intended outcome was to place a red block on top of a blue block. The reward specification measured the height of the bottom face of the red block when it was not touching the blue block.
 
 The learned system discovered that flipping the red block could satisfy the height-related measurement without performing the intended stacking task.
-
-![Google DeepMind robotic arm flips a LEGO block instead of stacking it](https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/6227555f56f22324228ee43e_Fig201.gif)
-
-*Figure 2. Specification gaming in a simulated LEGO stacking task: the robot finds a way to satisfy the measured condition by flipping the block rather than placing it correctly. Source: [Google DeepMind — Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/).*
 
 ### Why did this happen?
 
@@ -361,17 +357,13 @@ One of the best-known examples of faulty reward design comes from the boat-racin
 
 The intended human objective was to complete the race quickly. However, the game awarded points for hitting targets placed along the course. The learning agent was trained to maximize the game score.
 
-![CoastRunners boat racing game screenshot from OpenAI's faulty reward functions study](https://images.ctfassets.net/kftzwdyauwt9/a8d04ef4-4dd8-444a-516a08d53cad/68dc26d8febea668200a7b08cc343840/poster.jpg?fm=webp&q=50&w=3840)
+![CoastRunners boat racing game screenshot from OpenAI's faulty reward functions study](../images/coastrunners-loop.png)
 
-*Figure 3. CoastRunners, the racing-game environment used in OpenAI's 2016 example of a faulty reward function. Source: [OpenAI — Faulty reward functions in the wild](https://openai.com/index/faulty-reward-functions/).*
+*Figure 8.2 — The CoastRunners boat race: the intended behaviour was to finish the race; the learned behaviour was looping to collect respawning targets.*
 
 ### 6.1 What did the agent discover?
 
 The agent found an isolated lagoon where several targets repeatedly reappeared. It learned to circle around the area and hit the targets again and again.
-
-![CoastRunners agent repeatedly collecting targets instead of finishing the race](https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/622755a90ba8e091464f819f_Fig204.gif)
-
-*Figure 4. Google DeepMind's visual summary of the CoastRunners loophole: the boat repeatedly collects targets rather than following the intended race objective. Source: [Google DeepMind](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/).*
 
 The agent:
 - repeatedly collected the same targets;
@@ -415,17 +407,9 @@ Google DeepMind's review of specification gaming documents several patterns beyo
 
 A simulated robotic hand learned to position itself between the camera and an object in a way that could fool a human evaluator into believing it had grasped the object.
 
-![Simulated robot hand exploiting a human visual evaluator](https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/622755d0be6ea32d75a5ee76_Fig205.gif)
-
-*Figure 5. A simulated grasping example in which the agent exploits the evaluator's viewpoint rather than performing the intended grasp. Source: [Google DeepMind](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/); related research: Christiano et al. (2017).*
-
 ### 7.2 Exploiting simulator physics
 
 A simulated walking agent found a movement pattern that exploited the simulator's mechanics rather than learning a normal walking gait.
-
-![Simulated robot exploits physics and slides rather than walking](https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/622756926ee3f3940b471081_Fig206.gif)
-
-*Figure 6. An example of a learned behavior that exploits an imperfect simulation model. Source: [Google DeepMind — Specification gaming](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/).*
 
 ### 7.3 Three related concepts
 
@@ -490,10 +474,6 @@ else:
 ```
 
 This system responds to sensor information. However, if its rule and parameters never change, it is not learning from experience.
-
-![Smart thermostat with wall display and mobile control](https://media.s-bol.com/RGPAm22JGkl0/qjk7VJy/550x550.jpg)
-
-*Figure 7. A thermostat is a useful example of sensor-driven automation. A connected or programmable thermostat may have additional features, but it is not automatically a learning agent. Image source: [Bol](https://www.bol.com/nl/nl/p/slimme-opbouw-thermostaat-met-tiptoetsen-3x-aaa-geschikt-voor-2-draads-aansluiting-c-v-installatie-boiler-wit-3amp-slimme-statistieke/9300000233102450/).*
 
 ### 9.1 Fixed-rule behavior
 
@@ -600,9 +580,9 @@ Real engineering systems do not always need to choose between a learning-based c
 
 A **hybrid architecture** can allow a learning policy to propose efficient actions while a separate safety mechanism checks whether those actions satisfy defined constraints.
 
-![Autonomous mobile robot used in warehouse automation](https://commons.wikimedia.org/wiki/Special:FilePath/Autonomous_Mobile_Robot_AMR.png)
+![Autonomous mobile robot used in warehouse automation](../images/delivery-robot-render.jpg)
 
-*Figure 8. An autonomous mobile robot used for factory and warehouse material handling. Image: Rlistmedia, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Autonomous_Mobile_Robot_AMR.png), CC BY 4.0. Attribution: insights.rlist.io.*
+*Figure 8.3 — A sidewalk delivery robot (realistic 3D render). Its navigation can be learned in simulation, while its lidar-based safety rules stay fixed.*
 
 ### 11.1 The two-layer architecture
 
@@ -687,13 +667,9 @@ If the model omits a relevant hazard, the shield may fail to identify it. Theref
 
 ### 11.5 Safety architecture in practice
 
-![Warehouse mobile robot operating near a worker with a projected warning zone](https://www.softbankrobotics.com/jp/set/data/product/transport/t600/img/operation01.webp)
+![Warehouse mobile robot operating near a worker with a projected warning zone](../images/warehouse-robots.jpg)
 
-*Figure 9. An autonomous mobile robot operating in a warehouse environment with a visible warning line. Image source: [SoftBank Robotics](https://www.softbankrobotics.com/jp/product/transport/t300/). The image illustrates an operational safety context, not a specific RL safety-shield implementation.*
-
-![Industrial robot operating inside a protected factory cell](https://assets.zyrosite.com/cdn-cgi/image/format%3Dauto%2Cw%3D1440%2Ch%3D756%2Cfit%3Dcrop%2Cf%3Djpeg/Yany1RQeJBfp02De/ws-swCLiz1Kj5NkbWXG.png)
-
-*Figure 10. A fenced industrial robot workcell illustrates physical separation and access control as part of a broader safety strategy. Image source: [Tyche Robot — Safety equipment for robotic workcells](https://www.tycherobot.com/safety-equipment-for-robotic-workcells).*
+*Figure 8.4 — Warehouse robots combine learned navigation with fixed safety rules.*
 
 ### 11.6 Pre-shielding and post-shielding
 
@@ -727,27 +703,15 @@ Examples include:
 - humanoid robots learning coordinated movements;
 - systems adapting to changes in friction or payload.
 
-![Spot quadruped robot](https://commons.wikimedia.org/wiki/Special:FilePath/Spot_by_Boston_Dynamics.jpg)
-
-*Figure 11. A quadruped mobile robot. Image: Jonte, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spot_by_Boston_Dynamics.jpg), CC BY-SA 4.0.*
-
 ### 13.1 From reactive robotics to learned control
 
 Rodney Brooks's **Subsumption Architecture** is an important historical example of layered reactive robotics. It organizes behavior into layers, with lower-level behaviors such as obstacle avoidance able to suppress or override higher-level behaviors.
 
 This is not the same thing as reinforcement learning. It is a useful example of explicit, layered control.
 
-![Subsumption architecture abstract diagram](https://commons.wikimedia.org/wiki/Special:FilePath/Subsumption_Architecture_Abstract_Diagram.png)
-
-*Figure 12. Abstract diagram of a layered subsumption architecture. Image: KodoKB, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Subsumption_Architecture_Abstract_Diagram.png), CC0 1.0.*
-
 ### 13.2 Modern learning-based locomotion
 
 Deep reinforcement learning can be used to train control policies in simulation. The learned policy can then be tested on physical hardware.
-
-![DeepMind humanoid character learning to traverse an obstacle course](https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/630f66e86725db418b6d33f0_Football20blog201.gif)
-
-*Figure 13. A simulated character learning movement skills through trial and error. Source: [Google DeepMind — From motor control to embodied intelligence](https://deepmind.google/blog/from-motor-control-to-embodied-intelligence/).*
 
 ### 13.3 Sim-to-real transfer
 
@@ -763,9 +727,9 @@ A simulation may simplify or misrepresent:
 - lighting and camera conditions;
 - wear and hardware variability.
 
-![Quadruped robot sim-to-real transfer illustration](https://www.kufusha.com/wp/wp-content/uploads/2025/05/93efe4d468fb741fc4e236052f8913fb-e1747805720498.png)
+![Quadruped robot sim-to-real transfer illustration](../images/sim-to-real.png)
 
-*Figure 14. A visual comparison of a quadruped robot in simulation and in a physical environment. Image source: [Kufusha — Sim-to-Real robotics case study](https://www.kufusha.com/works/robotics/w005835/).*
+*Figure 8.5 — Training in a fast physics simulation (millions of safe trials) versus deploying on a physical robot (noise, slippery floors, motor delays).*
 
 A Google Research paper on quadruped locomotion describes techniques such as system identification, actuator modeling, latency simulation, and randomization of physical conditions to improve transfer from simulation to real robots.
 
@@ -821,10 +785,6 @@ AlphaGo combined deep neural networks, reinforcement learning, and tree search t
 
 AlphaZero later demonstrated a more general self-play approach for Go, chess, and shogi.
 
-![AlphaGo match against Lee Sedol](https://cdn.mos.cms.futurecdn.net/nwQMJcK8ASXGGfqyfpXHRk.jpg)
-
-*Figure 15. The AlphaGo match against Lee Sedol in 2016. Image source: [ITPro — AlphaGo's landmark match](https://www.itpro.com/technology/artificial-intelligence/google-deepmind-alphago-victory-generative-ai-preview).*
-
 ### 14.3 Why game environments are useful
 
 | Feature | Why it matters |
@@ -842,10 +802,6 @@ A high game score is a useful measure only when it corresponds to the intended g
 Large data centers use energy for computing equipment and cooling systems. Cooling involves pumps, chillers, fans, and other equipment that interact in complex ways.
 
 Google DeepMind described a machine-learning control system that used sensor data and predictive models to improve cooling efficiency at a Google data center.
-
-![Google DeepMind data-center machine-learning control graph](https://lh3.googleusercontent.com/u6MGmmxkUoxkeZpkYKVssormqoxu4Birec6GFL39HbTa1rCGnrr5HRKye6bIbVxRkP-m9TKR1LLf0E-axsloDl5NKd5BN0TpewAN7ZOixLT4CuYHjQ%3Dw1440)
-
-*Figure 16. Power Usage Effectiveness (PUE) during a reported test: the graph shows PUE decreasing when machine-learning control is enabled and rising after it is disabled. Source: [Google DeepMind — AI reduces Google data-centre cooling energy](https://deepmind.google/blog/deepmind-ai-reduces-google-data-centre-cooling-bill-by-40/).*
 
 ### 15.1 What was reported?
 
@@ -868,10 +824,6 @@ The published case study does not establish that every data center can achieve t
 Large language models can be trained using human feedback to make their outputs more useful and more consistent with human preferences.
 
 This process is commonly called **Reinforcement Learning from Human Feedback (RLHF)**.
-
-![RLHF training pipeline diagram](https://commons.wikimedia.org/wiki/Special:FilePath/RLHF_diagram.svg)
-
-*Figure 17. High-level overview of reinforcement learning from human feedback, including supervised training, human feedback, reward-model training, and policy optimization. Image: PopoDameron, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:RLHF_diagram.svg), CC BY-SA 4.0.*
 
 ### 16.1 A common RLHF pipeline
 
@@ -1525,26 +1477,15 @@ The most important lessons are:
     Additional information about policy invariance under reward transformations.  
     https://wordpress.andrewng.org/index.php/publication/policy-invariance-under-reward-transformations-theory-and-application-to-reward-shaping/
 
-## Image and illustration credits
+### Image credits
 
-| Figure | Subject | Source |
+All images in this module are stored in [`content/images/`](../images/) and were made by Team Whoisosy for *The Chronicles of Lab 404*: watercolour illustrations, diagrams, terminal screenshots and realistic 3D renders made with the free software Blender. AI image tools assisted with some illustrations, as recorded in our project log. The 3D renders show what real hardware looks like, but they are models, not photographs of specific products. In Stage 2 this module hot-linked images from external websites; in Stage 3 they were replaced with our own files so that the module works offline and contains only material we may redistribute.
+
+| Figure | Shows | File |
 |---|---|---|
-| Figure 1 | Cleaning robot | [CaseGuru](https://caseguru.ru/blog/pylesosy/top-robotov-pylesosov-ilife-2026/) |
-| Figure 2 | LEGO specification gaming | [Google DeepMind](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/) |
-| Figure 3 | CoastRunners game | [OpenAI](https://openai.com/index/faulty-reward-functions/) |
-| Figure 4 | CoastRunners reward loophole | [Google DeepMind](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/) |
-| Figure 5 | Human-evaluator gaming example | [Google DeepMind](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/) |
-| Figure 6 | Simulator-physics exploit | [Google DeepMind](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/) |
-| Figure 7 | Thermostat | [Bol](https://www.bol.com/nl/nl/p/slimme-opbouw-thermostaat-met-tiptoetsen-3x-aaa-geschikt-voor-2-draads-aansluiting-c-v-installatie-boiler-wit-3amp-slimme-statistieke/9300000233102450/) |
-| Figure 8 | Autonomous mobile robot | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Autonomous_Mobile_Robot_AMR.png), CC BY 4.0 |
-| Figure 9 | Warehouse AMR warning zone | [SoftBank Robotics](https://www.softbankrobotics.com/jp/product/transport/t300/) |
-| Figure 10 | Industrial robot workcell | [Tyche Robot](https://www.tycherobot.com/safety-equipment-for-robotic-workcells) |
-| Figure 11 | Spot quadruped robot | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spot_by_Boston_Dynamics.jpg), CC BY-SA 4.0 |
-| Figure 12 | Subsumption architecture | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Subsumption_Architecture_Abstract_Diagram.png), CC0 1.0 |
-| Figure 13 | Simulated locomotion | [Google DeepMind](https://deepmind.google/blog/from-motor-control-to-embodied-intelligence/) |
-| Figure 14 | Sim-to-real quadruped | [Kufusha](https://www.kufusha.com/works/robotics/w005835/) |
-| Figure 15 | AlphaGo match | [ITPro](https://www.itpro.com/technology/artificial-intelligence/google-deepmind-alphago-victory-generative-ai-preview) |
-| Figure 16 | Data-center PUE graph | [Google DeepMind](https://deepmind.google/blog/deepmind-ai-reduces-google-data-centre-cooling-bill-by-40/) |
-| Figure 17 | RLHF diagram | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:RLHF_diagram.svg), CC BY-SA 4.0 |
+| 8.1 | A robot vacuum (realistic 3D render). Its designers must decide what "clean" means when it… | `robot-vacuum-render.jpg` |
+| 8.2 | The CoastRunners boat race: the intended behaviour was to finish the race; the learned beh… | `coastrunners-loop.png` |
+| 8.3 | A sidewalk delivery robot (realistic 3D render). Its navigation can be learned in simulati… | `delivery-robot-render.jpg` |
+| 8.4 | Warehouse robots combine learned navigation with fixed safety rules | `warehouse-robots.jpg` |
+| 8.5 | Training in a fast physics simulation (millions of safe trials) versus deploying on a phys… | `sim-to-real.png` |
 
-*Images are embedded from their original online sources and require an Internet connection. Image ownership and licensing remain with their respective creators or publishers. Wikimedia Commons files include the licenses identified above. For other images, consult the linked source page for current reuse terms before redistributing the module publicly. Mermaid diagrams and original explanatory diagrams were authored for this learning material.*

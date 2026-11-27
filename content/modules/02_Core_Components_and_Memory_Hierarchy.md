@@ -3,10 +3,6 @@
 
 > **The big picture:** A computer is not one single “fast machine.” It is a coordinated system of processors, memory, storage, interconnects, and input/output devices. Performance depends on how effectively these components work together—and on whether the right data is available to the processor at the right time.
 
-![Die map of a fourth-generation Intel Core processor](https://commons.wikimedia.org/wiki/Special:FilePath/4th_Generation_Intel%C2%AE_Core%E2%84%A2_Processor_Die_Map.jpg)
-
-<small>A processor die map illustrates how much functionality can be integrated into one silicon device. Image: Intel in Deutschland, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:4th_Generation_Intel%C2%AE_Core%E2%84%A2_Processor_Die_Map.jpg), CC BY-SA 2.0.</small>
-
 ---
 
 ## 🧭 Learning Roadmap
@@ -105,9 +101,9 @@ Its central idea is that **instructions and data are represented in binary and s
 
 This is important because a computer does not need to be physically rewired for every new task. A different program—a different sequence of instructions—can be loaded into memory and executed by the same hardware.
 
-![Modern Von Neumann architecture](https://commons.wikimedia.org/wiki/Special:FilePath/Modern_Von_Neumann_Architecture.svg)
+![Modern Von Neumann architecture](../images/computer-kitchen-analogy.png)
 
-<small>A modern Von Neumann-style block diagram showing the CPU, memory, and input/output paths. Image: Pngwen, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Modern_Von_Neumann_Architecture.svg).</small>
+*Figure 2.1 — The kitchen analogy for the Von Neumann model: the CPU (chef) works on instructions and data held in RAM (worktop), which are brought from storage (pantry).*
 
 ### 2.2 Main architectural elements
 
@@ -164,9 +160,9 @@ Modern designs reduce this pressure through:
 
 A CPU is not just one calculator. It contains several cooperating units, buffers, registers, and control mechanisms.
 
-![Processor die map](https://commons.wikimedia.org/wiki/Special:FilePath/4th_Generation_Intel%C2%AE_Core%E2%84%A2_Processor_Die_Map.jpg)
+![Processor die map](../images/cpu-render.jpg)
 
-<small>Processor die map showing the integrated nature of a modern CPU. Image: Intel in Deutschland, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:4th_Generation_Intel%C2%AE_Core%E2%84%A2_Processor_Die_Map.jpg), CC BY-SA 2.0.</small>
+*Figure 2.2 — A desktop CPU (realistic 3D render). Inside the package, the processor die holds the cores, cache and memory controller.*
 
 ### 3.1 The Control Unit (CU)
 
@@ -406,10 +402,6 @@ Examples include:
 - scientific simulation;
 - machine-learning training and inference.
 
-![NVIDIA GK107 GPU chip](https://commons.wikimedia.org/wiki/Special:FilePath/NVidia_GK107-860-A2.jpg)
-
-<small>Photograph of an NVIDIA GK107 Kepler GPU chip. Image: Phiarc, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NVidia_GK107-860-A2.jpg), CC BY-SA 4.0.</small>
-
 ### 5.3 CPU and GPU compared
 
 | Feature | CPU | GPU |
@@ -458,13 +450,9 @@ A discrete GPU also requires a high-bandwidth path to system memory and often us
 
 The **motherboard** is the main printed circuit board (PCB) that connects the processor, memory, storage, expansion cards, and external interfaces.
 
-![Motherboard block diagram](https://commons.wikimedia.org/wiki/Special:FilePath/Motherboard_diagram.svg)
+![Physical computer motherboard](../images/motherboard-render.jpg)
 
-<small>Block diagram of a motherboard, illustrating major component connections. Image: Moxfyre, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Motherboard_diagram.svg), CC BY-SA / GFDL.</small>
-
-![Physical computer motherboard](https://commons.wikimedia.org/wiki/Special:FilePath/Computer-motherboard.jpg)
-
-<small>Example of a physical computer motherboard. Image source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:ATX_computer_motherboards).</small>
+*Figure 2.3 — A motherboard (realistic 3D render). Find the CPU socket, the four long RAM slots, the expansion slots and the heatsinks.*
 
 Important motherboard areas include:
 
@@ -521,10 +509,6 @@ A cooling system transfers heat from the CPU or GPU into the surrounding air or 
 - heat pipes or vapor chambers;
 - fans or liquid-cooling pumps and radiators.
 
-![CPU fan and heatsink](https://commons.wikimedia.org/wiki/Special:FilePath/CPU_fan_and_heatsink.jpg)
-
-<small>An 80 mm fan directing air through an aluminium-copper heatsink. Image: ZeroOne, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CPU_fan_and_heatsink.jpg), GFDL.</small>
-
 ### 6.6 Thermal throttling
 
 **Thermal throttling** is a protective performance-control mechanism. When a chip approaches its configured thermal or power limits, it can reduce clock frequency and/or voltage to control temperature and power.
@@ -552,9 +536,9 @@ Why?
 
 When an application is running, it keeps active program state and working data in memory. The document editor may hold recent edits in RAM and may also use operating-system file caches. Those changes are not necessarily committed to persistent storage until the application saves or autosaves them.
 
-![Disassembled HDD and SSD](https://commons.wikimedia.org/wiki/Special:FilePath/Disassembled_HDD_and_SSD.JPG)
+![Unsaved work is lost when the power is cut](../images/unsaved-work-power-cut.png)
 
-<small>A disassembled hard disk drive and a solid-state drive. The HDD uses moving magnetic components; the SSD stores data in NAND flash chips. Image: original uploader Rochellesinger, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Disassembled_HDD_and_SSD.JPG).</small>
+*Figure 2.4 — Unsaved work lives only in RAM. When the power is cut, RAM loses its contents; only the version already saved to the SSD survives.*
 
 ### 7.1 What happens when you press Save?
 
@@ -629,9 +613,9 @@ A common DRAM cell design is called **1T1C**:
 
 The charge level represents a bit. Because the capacitor gradually loses charge, the memory controller periodically refreshes DRAM cells.
 
-![1T1C DRAM cell diagram](https://commons.wikimedia.org/wiki/Special:FilePath/Original_1T1C_DRAM_design.svg)
+![1T1C DRAM cell diagram](../images/ram-module-render.jpg)
 
-<small>Schematic of a one-transistor, one-capacitor DRAM cell. Image: Cyferz, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Original_1T1C_DRAM_design.svg), CC BY 2.5 / CC BY-SA / GFDL as listed on the source page.</small>
+*Figure 2.5 — A RAM module (16 GB DDR4, realistic 3D render). Each black chip holds billions of tiny DRAM cells (one transistor + one capacitor each); the gold contacts plug into the motherboard.*
 
 ### 9.2 Why DRAM needs refresh
 
@@ -702,9 +686,9 @@ NAND flash is organized into pages and blocks:
 
 This is why NAND cannot simply overwrite an arbitrary byte in place like RAM.
 
-![Disassembled HDD and SSD](https://commons.wikimedia.org/wiki/Special:FilePath/Disassembled_HDD_and_SSD.JPG)
+![Disassembled HDD and SSD](../images/hdd-ssd-render.jpg)
 
-<small>The SSD's circuit board contains NAND packages and a controller. Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Disassembled_HDD_and_SSD.JPG).</small>
+*Figure 2.6 — An opened hard disk drive (left) and an M.2 solid-state drive (right), realistic 3D render. The HDD has a spinning platter and a moving read/write arm; the SSD has no moving parts.*
 
 ### 10.4 What the SSD controller does
 
@@ -794,9 +778,9 @@ A computer therefore uses a **memory hierarchy**:
 - near the CPU: very fast, very small storage;
 - farther from the CPU: slower, larger, and less expensive storage.
 
-![Computer memory hierarchy](https://commons.wikimedia.org/wiki/Special:FilePath/Computer_Memory_Hierarchy.svg)
+![Computer memory hierarchy](../images/memory-hierarchy-pyramid.png)
 
-<small>Diagram of a computer memory hierarchy. Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Computer_Memory_Hierarchy.svg).</small>
+*Figure 2.7 — The memory hierarchy: small, fast and expensive at the top (registers, cache); large, slow and cheap at the bottom (SSD, HDD).*
 
 ### 12.2 Memory hierarchy table
 
@@ -904,9 +888,9 @@ Benefits include:
 - controlled sharing of memory between processes;
 - the ability to move inactive pages out of physical RAM when needed.
 
-![Virtual memory mapping](https://commons.wikimedia.org/wiki/Special:FilePath/VirtualMem01.png)
+![Virtual memory mapping](../images/virtual-memory-mmu.png)
 
-<small>Conceptual diagram showing how a process's virtual address range can map to non-contiguous physical memory and backing storage. Image: Philcha, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:VirtualMem01.png), public domain.</small>
+*Figure 2.8 — The memory management unit (MMU) translates virtual pages into physical RAM frames. Pages that do not fit are swapped to the SSD, which is far slower.*
 
 ### 13.2 Virtual address translation
 
@@ -977,9 +961,9 @@ Imagine a laptop with 16 GB of physical RAM running applications whose active wo
 4. Other pages may need to be removed to make room.
 5. If this happens repeatedly, the computer spends substantial time paging.
 
-![Virtual memory mapping](https://commons.wikimedia.org/wiki/Special:FilePath/VirtualMem01.png)
+![When RAM is full the computer freezes while it pages](../images/ram-full-freeze.png)
 
-<small>Virtual memory lets a process see a logical address space while physical pages may be distributed across RAM and backing storage. Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:VirtualMem01.png).</small>
+*Figure 2.9 — When the active programs need more memory than the RAM has, the operating system keeps moving pages to and from the SSD, and the computer appears to freeze.*
 
 ### 13.8 Why free SSD space does not solve RAM pressure
 
@@ -1336,18 +1320,19 @@ mindmap
 
 ### Image credits
 
-| Image | Source | License / attribution |
+All images in this module are stored in [`content/images/`](../images/) and were made by Team Whoisosy for *The Chronicles of Lab 404*: watercolour illustrations, diagrams, terminal screenshots and realistic 3D renders made with the free software Blender. AI image tools assisted with some illustrations, as recorded in our project log. The 3D renders show what real hardware looks like, but they are models, not photographs of specific products. In Stage 2 this module hot-linked images from external websites; in Stage 3 they were replaced with our own files so that the module works offline and contains only material we may redistribute.
+
+| Figure | Shows | File |
 |---|---|---|
-| 4th Generation Intel Core processor die map | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:4th_Generation_Intel%C2%AE_Core%E2%84%A2_Processor_Die_Map.jpg) | Intel in Deutschland, CC BY-SA 2.0 |
-| Modern Von Neumann architecture | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Modern_Von_Neumann_Architecture.svg) | Pngwen; see source page |
-| Motherboard block diagram | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Motherboard_diagram.svg) | Moxfyre; CC BY-SA / GFDL |
-| Physical motherboard photograph | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Computer-motherboard.jpg) | Marcin Wieclaw, CC BY-SA 4.0 |
-| NVIDIA GK107 GPU chip | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NVidia_GK107-860-A2.jpg) | Phiarc, CC BY-SA 4.0 |
-| CPU fan and heatsink | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CPU_fan_and_heatsink.jpg) | ZeroOne, GFDL |
-| DRAM 1T1C cell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Original_1T1C_DRAM_design.svg) | Cyferz; see source page for applicable license |
-| Disassembled HDD and SSD | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Disassembled_HDD_and_SSD.JPG) | Original uploader Rochellesinger; see source page |
-| Computer memory hierarchy | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Computer_Memory_Hierarchy.svg) | See source page |
-| Virtual memory diagram | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:VirtualMem01.png) | Philcha, public domain |
+| 2.1 | The kitchen analogy for the Von Neumann model: the CPU (chef) works on instructions and da… | `computer-kitchen-analogy.png` |
+| 2.2 | A desktop CPU (realistic 3D render). Inside the package, the processor die holds the cores… | `cpu-render.jpg` |
+| 2.3 | A motherboard (realistic 3D render). Find the CPU socket, the four long RAM slots, the exp… | `motherboard-render.jpg` |
+| 2.4 | Unsaved work lives only in RAM. When the power is cut, RAM loses its contents; only the ve… | `unsaved-work-power-cut.png` |
+| 2.5 | A RAM module (16 GB DDR4, realistic 3D render). Each black chip holds billions of tiny DRA… | `ram-module-render.jpg` |
+| 2.6 | An opened hard disk drive (left) and an M.2 solid-state drive (right), realistic 3D render… | `hdd-ssd-render.jpg` |
+| 2.7 | The memory hierarchy: small, fast and expensive at the top (registers, cache); large, slow… | `memory-hierarchy-pyramid.png` |
+| 2.8 | The memory management unit (MMU) translates virtual pages into physical RAM frames. Pages… | `virtual-memory-mmu.png` |
+| 2.9 | When the active programs need more memory than the RAM has, the operating system keeps mov… | `ram-full-freeze.png` |
 
 ---
 

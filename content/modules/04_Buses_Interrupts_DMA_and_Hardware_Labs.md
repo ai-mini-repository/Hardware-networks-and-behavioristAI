@@ -3,10 +3,6 @@
 
 > **The big idea:** A computer is not a collection of independent parts. The CPU, memory, storage, graphics processor, network interface, and input devices cooperate through communication pathways and carefully coordinated events. Buses and interconnects move information, interrupts notify the processor that attention is needed, and DMA allows capable devices to transfer data to or from memory without requiring the CPU to copy every byte itself.
 
-![Computer buses: address, data, and control](https://commons.wikimedia.org/wiki/Special:FilePath/Computer_buses.svg)
-
-<small>Conceptual illustration of address, data, and control buses. This is a simplified teaching model; modern computers use more complex interconnects. Image: [Wikimedia Commons — Computer buses.svg](https://commons.wikimedia.org/wiki/File:Computer_buses.svg), public domain.</small>
-
 ---
 
 ## 🧭 Module Roadmap
@@ -87,9 +83,9 @@ Computers solve these problems using three complementary ideas:
 2. **Interrupts** allow a device to notify the processor when attention is needed.
 3. **Direct Memory Access (DMA)** allows a capable device or DMA engine to transfer blocks of data to or from memory with limited CPU involvement.
 
-![Desktop motherboard](https://commons.wikimedia.org/wiki/Special:FilePath/Desktop_Computer_Motherboard.jpg)
+![Desktop motherboard](../images/motherboard-render.jpg)
 
-<small>A desktop motherboard contains sockets, memory slots, expansion connectors, storage connections, and supporting controllers. The physical layout helps illustrate why communication pathways are essential. Image: [Wikimedia Commons — Desktop Computer Motherboard](https://commons.wikimedia.org/wiki/File:Desktop_Computer_Motherboard.jpg).</small>
+*Figure 4.1 — A desktop motherboard (realistic 3D render). The copper traces between the CPU socket, RAM slots and expansion slots are the physical communication paths.*
 
 ---
 
@@ -106,10 +102,6 @@ The traditional model separates bus communication into three logical categories:
 - **Address bus:** identifies the location or device involved in a transaction.
 - **Data bus:** carries the actual information being transferred.
 - **Control bus:** carries commands, status, and coordination signals.
-
-![Computer system bus architecture](https://commons.wikimedia.org/wiki/Special:FilePath/Computer_system_bus.svg)
-
-<small>Simplified single-system-bus architecture connecting the CPU, memory, and I/O. This historical model is useful for understanding the basic roles of communication pathways. Image: [Wikimedia Commons — Computer system bus.svg](https://commons.wikimedia.org/wiki/File:Computer_system_bus.svg), CC BY-SA 3.0.</small>
 
 ### 2.2 Address bus
 
@@ -230,9 +222,9 @@ PCIe uses point-to-point links built from one or more lanes. A link may be descr
 
 A larger lane count generally provides more aggregate link bandwidth at a given PCIe generation, although the actual throughput depends on generation, encoding, protocol overhead, and device capabilities.
 
-![PCI slots and expansion connectors](https://commons.wikimedia.org/wiki/Special:FilePath/PCI_slots.jpg)
+![PCI slots and expansion connectors](../images/pcie-slots-render.jpg)
 
-<small>Example of PCI/PCIe expansion connectors on a motherboard. Connector appearance and electrical capabilities differ between legacy PCI and PCI Express. Image: [Wikimedia Commons — PCI slots](https://commons.wikimedia.org/wiki/File:PCI_slots.jpg), CC BY-SA 2.0.</small>
+*Figure 4.2 — Expansion slots (realistic 3D render): the long dark slots below the CPU socket are PCIe slots. The top one, with a metal edge, is an x16 slot for a graphics card.*
 
 ### 3.2 Common communication pathways
 
@@ -427,9 +419,9 @@ These terms should not be confused:
 
 DMA is especially useful for large or frequent I/O transfers.
 
-![DMA controller architecture](https://commons.wikimedia.org/wiki/Special:FilePath/Controleur_DMA.svg)
+![DMA controller architecture](../images/dma-conveyor-analogy.jpg)
 
-<small>Illustration of a DMA controller and data-transfer organization. The diagram is a conceptual hardware model; modern bus-mastering devices may implement DMA engines inside the device controller itself. Image: [Wikimedia Commons — Controleur DMA.svg](https://commons.wikimedia.org/wiki/File:Controleur_DMA.svg), CC0.</small>
+*Figure 4.3 — Boxes travelling on a conveyor: like DMA, data moves into RAM without the CPU carrying each item itself.*
 
 ### 7.1 Programmed I/O vs. DMA
 
@@ -919,7 +911,9 @@ Use a desktop motherboard photograph or a physical computer (with power disconne
 - chipset or platform controller;
 - rear I/O connectors.
 
-![Motherboard and PCIe connectors](https://commons.wikimedia.org/wiki/Special:FilePath/PCI_slots.jpg)
+![Storage pathways (realistic 3D render): a SATA hard disk drive (left) and an M](../images/hdd-ssd-render.jpg)
+
+*Figure 4.4 — Storage pathways (realistic 3D render): a SATA hard disk drive (left) and an M.2 NVMe solid-state drive (right), which connects directly to PCIe lanes.*
 
 ### Questions
 
@@ -1241,13 +1235,13 @@ mindmap
 
 ### Image credits
 
-| Illustration | Source and licensing information |
-|---|---|
-| Computer buses | [Wikimedia Commons — Computer buses.svg](https://commons.wikimedia.org/wiki/File:Computer_buses.svg), public domain |
-| Computer system bus | [Wikimedia Commons — Computer system bus.svg](https://commons.wikimedia.org/wiki/File:Computer_system_bus.svg), CC BY-SA 3.0 |
-| Desktop motherboard | [Wikimedia Commons — Desktop Computer Motherboard.jpg](https://commons.wikimedia.org/wiki/File:Desktop_Computer_Motherboard.jpg), CC BY-SA (see source page for the exact terms) |
-| PCI expansion slots | [Wikimedia Commons — PCI slots.jpg](https://commons.wikimedia.org/wiki/File:PCI_slots.jpg), CC BY-SA 2.0 |
-| DMA controller | [Wikimedia Commons — Controleur DMA.svg](https://commons.wikimedia.org/wiki/File:Controleur_DMA.svg), CC0 |
-| LMC simulator | [Peter Higginson — Little Man Computer](https://peterhigginson.co.uk/LMC/) |
+All images in this module are stored in [`content/images/`](../images/) and were made by Team Whoisosy for *The Chronicles of Lab 404*: watercolour illustrations, diagrams, terminal screenshots and realistic 3D renders made with the free software Blender. AI image tools assisted with some illustrations, as recorded in our project log. The 3D renders show what real hardware looks like, but they are models, not photographs of specific products. In Stage 2 this module hot-linked images from external websites; in Stage 3 they were replaced with our own files so that the module works offline and contains only material we may redistribute.
+
+| Figure | Shows | File |
+|---|---|---|
+| 4.1 | A desktop motherboard (realistic 3D render). The copper traces between the CPU socket, RAM… | `motherboard-render.jpg` |
+| 4.2 | Expansion slots (realistic 3D render): the long dark slots below the CPU socket are PCIe s… | `pcie-slots-render.jpg` |
+| 4.3 | Boxes travelling on a conveyor: like DMA, data moves into RAM without the CPU carrying eac… | `dma-conveyor-analogy.jpg` |
+| 4.4 | Storage pathways (realistic 3D render): a SATA hard disk drive (left) and an M.2 NVMe soli… | `hdd-ssd-render.jpg` |
 
 > **Final thought:** A computer performs well not simply because it has a fast CPU, but because its components communicate efficiently. Buses and interconnects move information, interrupts coordinate events, and DMA reduces the processor's role in bulk data movement. Understanding these mechanisms makes it easier to explain real-world performance, identify bottlenecks, and reason about how hardware and software cooperate.

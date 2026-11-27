@@ -56,9 +56,9 @@ flowchart TD
 
 ## 🧠 Core Idea in One Picture
 
-![Reinforcement learning agent–environment interaction diagram](https://spinningup.openai.com/en/latest/_images/rl_diagram_transparent_bg.png)
+![Byte in the maze](../images/byte-in-maze.jpg)
 
-*Figure 1. The agent chooses actions; the environment returns observations, rewards, and new states. Source: OpenAI Spinning Up, “Key Concepts in RL.” See the official [reinforcement-learning introduction](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html).*
+*Figure 7.1 — Byte in the maze. Nobody tells him the route; he discovers it through many attempts, guided only by rewards and penalties.*
 
 ---
 
@@ -107,13 +107,9 @@ B. F. Skinner developed the systematic study of **operant conditioning**. An ope
 
 A classic example is the operant conditioning chamber, commonly called a **Skinner box**. A chamber may include a lever or response key, a food dispenser, lights, and other experimental controls. Researchers can observe how the frequency of a behavior changes when consequences are delivered according to a schedule.
 
-![Diagram of a Skinner box operant conditioning chamber](https://commons.wikimedia.org/wiki/Special:FilePath/Skinner_box_scheme_01.svg)
+![Diagram of a Skinner box operant conditioning chamber](../images/skinner-box-render.jpg)
 
-*Figure 2. A diagram of an operant conditioning chamber (Skinner box). The apparatus makes it possible to study how a response is related to its consequences. Image: AndreasJS / Pixelsquid, Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Source page: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Skinner_box_scheme_01.svg).*
-
-![Photograph of an operant conditioning chamber](https://commons.wikimedia.org/wiki/Special:FilePath/Skinner_box_photo_02.jpg)
-
-*Figure 3. A historical operant conditioning chamber. Image source: [Wikimedia Commons — Skinner box photo 02](https://commons.wikimedia.org/wiki/File:Skinner_box_photo_02.jpg). Check the source page for the file's attribution and license details.*
+*Figure 7.2 — An operant conditioning chamber ("Skinner box", realistic 3D render): a lever, a signal light and a food tray. Pressing the lever is followed by food, so lever-pressing becomes more frequent.*
 
 ### 2.3 Reinforcement and Punishment: A Crucial Vocabulary Distinction
 
@@ -131,10 +127,6 @@ In everyday speech, “positive” often means good and “negative” means bad
 | Positive punishment | A stimulus is added | Behavior becomes less likely | An additional corrective task follows a rule violation |
 | Negative punishment | A stimulus is removed | Behavior becomes less likely | A privilege is temporarily removed after a rule violation |
 
-<figure>
-  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Operant_Conditioning_Involves_Choice.png" alt="Operant conditioning choice illustration" />
-  <figcaption><strong>Figure 4.</strong> An illustration of choice in an operant conditioning setting. Image by Mark E. Bouton, Wikimedia Commons, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source: <a href="https://commons.wikimedia.org/wiki/File:Operant_Conditioning_Involves_Choice.png">Wikimedia Commons</a>.</figcaption>
-</figure>
 
 **Do not confuse negative reinforcement with punishment.** Negative reinforcement strengthens a behavior by removing a stimulus. Punishment, whether positive or negative, is intended to reduce a behavior.
 
@@ -338,9 +330,9 @@ At time step \(t\):
 5. The environment moves to a new state.
 6. The process repeats.
 
-![Agent and environment interaction loop](https://spinningup.openai.com/en/latest/_images/rl_diagram_transparent_bg.png)
+![Agent and environment interaction loop](../images/agent-environment-loop.png)
 
-*Figure 5. The agent–environment loop. The agent selects an action; the environment returns a reward and a new state or observation. Source: [OpenAI Spinning Up — Key Concepts in RL](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html).*
+*Figure 7.3 — The agent–environment loop in Lab 404 terms: Byte's learning agent sends an action; the grid-world environment returns the new observation and the reward.*
 
 ### 8.1 Formal time-step notation
 
@@ -481,9 +473,9 @@ Example: a robot attempts to move Right on a slippery floor.
 
 The probabilities for all possible next states must sum to 1 for a fixed state and action.
 
-![Illustrative Markov decision process state-transition diagram](https://doc.ecole.ai/py/en/stable/_images/mdp.png)
+![Illustrative Markov decision process state-transition diagram](../images/mdp-one-step.png)
 
-*Figure 6. An MDP interaction diagram showing the agent's policy and the environment's transition-and-reward mechanism. Source: [Ecole documentation — Using Environments](https://doc.ecole.ai/py/en/stable/using-environments.html).*
+*Figure 7.4 — One MDP step from the wet corridor cell: action "Right" reaches the goal with probability 0.9 (+10) or slips into a hazard with probability 0.1.*
 
 ### 9.6 A Small Stochastic MDP
 
@@ -622,9 +614,9 @@ If only the exit provides a reward, the agent must learn that earlier moves cont
 
 ### Reward propagation illustration
 
-![Q-learning maze value propagation across training iterations](https://sabertoaster.github.io/assets/img/projects/mazegame/maze_qlearning.png)
+![Q-learning maze value propagation across training iterations](../images/q-values-after-training.png)
 
-*Figure 7. A sequence of maze visualizations showing how learned values spread through a grid over repeated training iterations. Source: [MazeGame — Huy Mai](https://sabertoaster.github.io/projects/mazegame/). The image illustrates a learning process; exact values and results depend on the environment and training setup.*
+*Figure 7.5 — Left: episode 1, all values are 0. Right: after 100 episodes, values rise towards the exit (+10) and the greedy policy (arrows) avoids the hazard.*
 
 ## 15. Reward, Return, and Discounting
 
@@ -734,10 +726,6 @@ a^*(s)=\arg\max_a Q^*(s,a)
 \]
 
 ### 16.4 Visualizing a value function
-
-![Grid-world value-function heatmap](https://www.math.purdue.edu/~zhan1966/teaching/Matlab_demo/rl_gridworld.png)
-
-*Figure 8. An example grid-world value-function visualization. Cell values represent estimated state values; walls and terminal regions constrain movement. Source: [Purdue University — MATLAB educational demos](https://www.math.purdue.edu/~zhan1966/teaching/Matlab_demo/demos.html).*
 
 A heatmap makes the idea of a value landscape easier to understand:
 
@@ -954,10 +942,9 @@ Q_{\text{new}}(A,\text{Right})
 \end{aligned}
 \]
 
-<figure>
-  <img src="https://sabertoaster.github.io/assets/img/projects/mazegame/maze_qlearning.png" alt="Q-learning value propagation through a maze" />
-  <figcaption><strong>Figure 9.</strong> A maze-based visualization of how value estimates can develop over training. The update above illustrates one numerical step in that learning process. Source: <a href="https://sabertoaster.github.io/projects/mazegame/">MazeGame</a>.</figcaption>
-</figure>
+![Our offline Q-learning demo (activities/qlearn](../images/qlearning-demo-screenshot.png)
+
+*Figure 7.6 — Our offline Q-learning demo (activities/qlearn.html) after 100 training episodes: each square shows its best Q-value and the greedy arrow; values rise towards the exit.*
 
 ### Interpretation
 
@@ -1027,9 +1014,9 @@ Imagine two choices:
 
 Choosing the known apple tree is exploitation. Investigating the unknown trail is exploration.
 
-![Epsilon-greedy action selection illustration](https://www.tutorialspoint.com/machine_learning/images/epsilon_greedy_selection_algo.jpg)
+![Epsilon-greedy action selection illustration](../images/explore-or-exploit.jpg)
 
-*Figure 10. An illustration of ε-greedy action selection. The agent explores with probability ε and exploits its current best action with probability approximately 1−ε. Source: [TutorialsPoint — Exploration and Exploitation](https://www.tutorialspoint.com/machine_learning/machine_learning_exploitation_and_exploration.htm).*
+*Figure 7.7 — The familiar path or the unexplored one? Exploration sometimes means trying an action that currently looks worse, to find out whether it is actually better.*
 
 ## 23. The ε-Greedy Strategy
 
@@ -1947,18 +1934,17 @@ The most important ideas are:
    Background on the psychological tradition that influenced behavior-based learning concepts.  
    https://www.britannica.com/science/behaviorism
 
-## Image and illustration credits
+### Image credits
 
-| Figure | Source |
-|---|---|
-| Figure 1 — Agent–environment loop | [OpenAI Spinning Up](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html) |
-| Figure 2 — Skinner box diagram | [Wikimedia Commons — Skinner box scheme 01.svg](https://commons.wikimedia.org/wiki/File:Skinner_box_scheme_01.svg), CC BY-SA 3.0 / GFDL |
-| Figure 3 — Skinner box photograph | [Wikimedia Commons — Skinner box photo 02.jpg](https://commons.wikimedia.org/wiki/File:Skinner_box_photo_02.jpg) |
-| Figure 4 — Operant conditioning choice | [Wikimedia Commons — Operant Conditioning Involves Choice.png](https://commons.wikimedia.org/wiki/File:Operant_Conditioning_Involves_Choice.png), CC BY-SA 4.0 |
-| Figure 5 — Agent–environment loop | [OpenAI Spinning Up](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html) |
-| Figure 6 — MDP interaction diagram | [Ecole documentation](https://doc.ecole.ai/py/en/stable/using-environments.html) |
-| Figure 7 / 9 — Q-learning maze progression | [MazeGame — Huy Mai](https://sabertoaster.github.io/projects/mazegame/) |
-| Figure 8 — Grid-world value heatmap | [Purdue University — MATLAB educational demos](https://www.math.purdue.edu/~zhan1966/teaching/Matlab_demo/demos.html) |
-| Figure 10 — Epsilon-greedy illustration | [TutorialsPoint — Exploration and Exploitation](https://www.tutorialspoint.com/machine_learning/machine_learning_exploitation_and_exploration.htm) |
+All images in this module are stored in [`content/images/`](../images/) and were made by Team Whoisosy for *The Chronicles of Lab 404*: watercolour illustrations, diagrams, terminal screenshots and realistic 3D renders made with the free software Blender. AI image tools assisted with some illustrations, as recorded in our project log. The 3D renders show what real hardware looks like, but they are models, not photographs of specific products. In Stage 2 this module hot-linked images from external websites; in Stage 3 they were replaced with our own files so that the module works offline and contains only material we may redistribute.
 
-*Images are embedded from their online sources and therefore require an Internet connection. Image ownership and licenses remain with their respective creators or publishers. Before redistributing this module publicly, review the source page for each image's current license, attribution requirements, and permitted uses. The Mermaid diagrams and original explanatory diagrams in this module were authored for this learning material.*
+| Figure | Shows | File |
+|---|---|---|
+| 7.1 | Byte in the maze. Nobody tells him the route; he discovers it through many attempts, guide… | `byte-in-maze.jpg` |
+| 7.2 | An operant conditioning chamber ("Skinner box", realistic 3D render): a lever, a signal li… | `skinner-box-render.jpg` |
+| 7.3 | The agent–environment loop in Lab 404 terms: Byte's learning agent sends an action; the gr… | `agent-environment-loop.png` |
+| 7.4 | One MDP step from the wet corridor cell: action "Right" reaches the goal with probability… | `mdp-one-step.png` |
+| 7.5 | Left: episode 1, all values are 0. Right: after 100 episodes, values rise towards the exit… | `q-values-after-training.png` |
+| 7.6 | Our offline Q-learning demo (activities/qlearn.html) after 100 training episodes: each squ… | `qlearning-demo-screenshot.png` |
+| 7.7 | The familiar path or the unexplored one? Exploration sometimes means trying an action that… | `explore-or-exploit.jpg` |
+

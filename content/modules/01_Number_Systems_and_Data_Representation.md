@@ -3,9 +3,9 @@
 
 > **Core idea:** Computers do not “see” numbers, letters, photographs, or music the way humans do. They store and process patterns of bits. Software and data formats determine how those patterns are interpreted.
 
-![Motorola 68040 processor die](https://upload.wikimedia.org/wikipedia/commons/a/ac/Motorola68040die.jpg)
+![Motorola 68040 processor die](../images/cpu-render.jpg)
 
-<small>Macro photograph of the Motorola 68040 processor die. It shows the physical structure of a chip, not an individual transistor. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Motorola68040die.jpg), Farwestern / Gregg M. Erickson, CC BY 3.0.</small>
+*Figure 1.1 — A desktop CPU (realistic 3D render made by Team Whoisosy). The metal lid spreads heat; the processor die, with billions of transistor switches, sits underneath.*
 
 ---
 
@@ -76,15 +76,11 @@ Why are two states more practical than ten? A circuit can reliably distinguish t
 
 ### 1.2 A real-world example: the binary clock
 
-![Binary clock at St. Gallen railway station](https://upload.wikimedia.org/wikipedia/commons/1/19/Binary_clock_Swiss_railway_station.jpg)
+![Binary clock at St. Gallen railway station](../images/binary-clock-render.jpg)
 
-<small>A binary clock at St. Gallen railway station in Switzerland. Rows of lights represent time using binary patterns. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Binary_clock_Swiss_railway_station.jpg), BBCLCD, CC BY-SA 4.0.</small>
+*Figure 1.2 — A binary clock (realistic 3D render). Each column is one decimal digit of the time, read from the bottom up with place values 1, 2, 4, 8: a lit lamp is 1, a dark lamp is 0.*
 
 The binary concept predates modern computers. In 1703, Gottfried Wilhelm Leibniz published an explanation of binary arithmetic using only two symbols: 0 and 1.
-
-![Leibniz manuscript on binary arithmetic](https://upload.wikimedia.org/wikipedia/commons/a/ac/Leibniz_binary_system_1703.png)
-
-<small>A binary-number table from Leibniz's 1703 work. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Leibniz_binary_system_1703.png), public domain.</small>
 
 ---
 
@@ -538,10 +534,6 @@ Examples:
 | `0` | 48 | `30` | `00110000` |
 | Space | 32 | `20` | `00100000` |
 
-![ASCII code chart](https://upload.wikimedia.org/wikipedia/commons/4/4c/USASCII_code_chart.svg)
-
-<small>Standard ASCII code chart. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:USASCII_code_chart.svg), work of the United States federal government, public domain.</small>
-
 ### 9.2 Unicode and UTF-8
 
 ASCII is not sufficient to represent all writing systems, mathematical symbols, and emoji. **Unicode** provides a code-point space for characters from many languages. **UTF-8** is one way to encode Unicode code points into bytes.
@@ -567,9 +559,9 @@ An important advantage of UTF-8 is **ASCII compatibility**: the first 128 code p
 
 A raster image consists of rows and columns of **pixels**. Each pixel stores color information. Camera photographs and screenshots generally use raster representation.
 
-![Bitmap versus vector illustration](https://upload.wikimedia.org/wikipedia/commons/e/e8/Bitmap_vs_vector.svg)
+![Bitmap versus vector illustration](../images/bits-many-meanings.png)
 
-<small>Illustration of the difference between bitmap and vector graphics. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bitmap_vs_vector.svg), CC BY-SA.</small>
+*Figure 1.3 — Numbers, text, images, audio and video are all stored as bits. Each format uses different rules to turn the same kind of bits into meaning.*
 
 Two important raster-image parameters are:
 
@@ -579,10 +571,6 @@ Two important raster-image parameters are:
 ### 10.2 RGB and color depth
 
 The additive RGB color model combines red, green, and blue light.
-
-![RGB color cube](https://upload.wikimedia.org/wikipedia/commons/d/d6/RGB_color_cube.svg)
-
-<small>Illustration of the RGB color space. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:RGB_color_cube.svg), Maklaan, CC BY-SA 3.0.</small>
 
 In 24-bit RGB:
 
@@ -650,9 +638,9 @@ Sound in the air is a continuous pressure wave. A microphone converts it into an
 2. **Quantization:** rounding each measurement to one of the available amplitude levels.
 3. **Encoding:** storing the quantized level as a binary code.
 
-![PCM sampling and quantization](https://upload.wikimedia.org/wikipedia/commons/b/bf/Pcm.svg)
+![PCM sampling and quantization](../images/audio-sampling.png)
 
-<small>Pulse-code modulation (PCM) illustration showing sampling and quantization. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pcm.svg), CC BY-SA / GFDL.</small>
+*Figure 1.4 — Sampling: the red dots are measurements of the blue sound wave, each rounded to the nearest level the bit depth allows.*
 
 ### 11.2 Sampling rate
 
@@ -1007,15 +995,14 @@ mindmap
 
 ### Image credits
 
-| Illustration | Source | License |
+All images in this module are stored in [`content/images/`](../images/) and were made by Team Whoisosy for *The Chronicles of Lab 404*: watercolour illustrations, diagrams, terminal screenshots and realistic 3D renders made with the free software Blender. AI image tools assisted with some illustrations, as recorded in our project log. The 3D renders show what real hardware looks like, but they are models, not photographs of specific products. In Stage 2 this module hot-linked images from external websites; in Stage 3 they were replaced with our own files so that the module works offline and contains only material we may redistribute.
+
+| Figure | Shows | File |
 |---|---|---|
-| Motorola 68040 processor die | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Motorola68040die.jpg) | CC BY 3.0 |
-| St. Gallen binary clock | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Binary_clock_Swiss_railway_station.jpg) | CC BY-SA 4.0 |
-| Leibniz manuscript, 1703 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Leibniz_binary_system_1703.png) | Public domain |
-| ASCII code chart | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:USASCII_code_chart.svg) | Public domain |
-| Bitmap vs. vector | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bitmap_vs_vector.svg) | CC BY-SA |
-| RGB color cube | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:RGB_color_cube.svg) | CC BY-SA 3.0 |
-| PCM diagram | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pcm.svg) | CC BY-SA / GFDL |
+| 1.1 | A desktop CPU (realistic 3D render made by Team Whoisosy). The metal lid spreads heat; the… | `cpu-render.jpg` |
+| 1.2 | A binary clock (realistic 3D render). Each column is one decimal digit of the time, read f… | `binary-clock-render.jpg` |
+| 1.3 | Numbers, text, images, audio and video are all stored as bits. Each format uses different… | `bits-many-meanings.png` |
+| 1.4 | Sampling: the red dots are measurements of the blue sound wave, each rounded to the neares… | `audio-sampling.png` |
 
 ---
 

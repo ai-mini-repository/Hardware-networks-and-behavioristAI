@@ -3,9 +3,9 @@
 
 > **The central idea:** A network allows independent devices to exchange information through shared rules, addressing systems, communication media, and forwarding devices. Understanding how packets travel—and how each network component contributes—makes it easier to diagnose connectivity problems and explain what happens when you open a website, print a document, or join a video call.
 
-![Network topology illustration](https://commons.wikimedia.org/wiki/Special:FilePath/Nettopoc.png)
+![The Lab 404 classroom LAN](../images/classroom-lan.png)
 
-<small>Network topology examples, including star, mesh, bus, ring, and tree. Source: [Wikimedia Commons — Nettopoc.png](https://commons.wikimedia.org/wiki/File:Nettopoc.png).</small>
+*Figure 5.1 — The Lab 404 classroom LAN. A print job (laptop → access point → switch → printer) stays inside the LAN; a web request must go through the router (default gateway) to the Internet.*
 
 ---
 
@@ -79,9 +79,9 @@ Because the **Local Area Network (LAN)** and the **Internet** are not the same t
 
 A LAN connects devices within a limited local area, such as a home, classroom, or office. Local traffic can travel through the local wireless access point and Ethernet switch without needing to leave the building or reach the ISP.
 
-![Home wireless router](https://commons.wikimedia.org/wiki/Special:FilePath/Netgear-Nighthawk-AC1900-WiFi-Router.jpg)
+![Home wireless router](../images/home-router-render.jpg)
 
-<small>A consumer wireless gateway commonly combines wireless access, Ethernet switching, and routing functions in one enclosure. Source: [Wikimedia Commons — Netgear Nighthawk AC1900 WiFi Router](https://commons.wikimedia.org/wiki/File:Netgear-Nighthawk-AC1900-WiFi-Router.jpg).</small>
+*Figure 5.2 — A home wireless router (realistic 3D render): a router, a small switch and a Wi-Fi access point in one case.*
 
 ### 1.1 Local communication versus Internet communication
 
@@ -143,9 +143,9 @@ A common introductory description is:
 - **Packet:** the Layer 3 network unit, such as an IP packet.
 - **Frame:** the Layer 2 link unit, such as an Ethernet or Wi-Fi frame.
 
-![UDP encapsulation diagram](https://commons.wikimedia.org/wiki/Special:FilePath/UDP_encapsulation.svg)
+![UDP encapsulation diagram](../images/encapsulation-layers.png)
 
-<small>Encapsulation example showing application data, a transport header, an IP header, and a link-layer frame header. Source: [Wikimedia Commons — UDP encapsulation.svg](https://commons.wikimedia.org/wiki/File:UDP_encapsulation.svg).</small>
+*Figure 5.3 — Encapsulation as nesting dolls: the Ethernet/Wi-Fi frame wraps the IP packet, which wraps the TCP segment, which wraps the TLS record, which wraps the HTTP request.*
 
 ### 2.3 Encapsulation: Wrapping data as it travels down the network stack
 
@@ -319,7 +319,9 @@ A Wide Area Network connects networks across large geographic areas. The Interne
 
 A **network topology** describes how devices and connections are arranged.
 
-![Network topologies](https://commons.wikimedia.org/wiki/Special:FilePath/Nettopoc.png)
+![Network topologies](../images/network-scales-topologies.png)
+
+*Figure 5.4 — Left: network scales from PAN to WAN. Right: a star topology (every device connects to a central switch, common in LANs) and a mesh topology (many redundant links, common between routers).*
 
 ### 5.1 Common topologies
 
@@ -359,10 +361,6 @@ In a mesh, devices or network nodes have multiple paths between them. A mesh des
 
 These are network architecture models rather than physical cable layouts.
 
-![Client-server and peer-to-peer comparison](https://commons.wikimedia.org/wiki/Special:FilePath/Client-server_Vs_peer-to-peer_-_en.png)
-
-<small>Conceptual comparison of a central server model and a peer-to-peer model. Source: [Wikimedia Commons — Client-server vs peer-to-peer](https://commons.wikimedia.org/wiki/File:Client-server_Vs_peer-to-peer_-_en.png).</small>
-
 | Model | How it works | Example |
 |---|---|---|
 | **Client–Server** | Clients request services or data from a central server | A browser requests a page from a web server |
@@ -384,7 +382,9 @@ A typical home networking device is often called a *Wi-Fi router*. In practice, 
 2. An **Ethernet switch** for local wired connections.
 3. A **router** to connect the local network to other IP networks, such as the ISP network.
 
-![Consumer wireless gateway](https://commons.wikimedia.org/wiki/Special:FilePath/Netgear-Nighthawk-AC1900-WiFi-Router.jpg)
+![Inside one consumer "Wi-Fi router": (1) a wireless access point, (2) a small switch with LAN ports, and (3) a router that forwards traffic to the ISP](../images/inside-wifi-router.png)
+
+*Figure 5.5 — Inside one consumer "Wi-Fi router": (1) a wireless access point, (2) a small switch with LAN ports, and (3) a router that forwards traffic to the ISP.*
 
 This combination is convenient for homes and small offices. Larger organizations often deploy access points, switches, and routers as separate devices so that each can be positioned and managed according to network requirements.
 
@@ -423,9 +423,9 @@ A Layer 2 switch uses MAC addresses to learn where devices are located. It maint
 
 When a frame arrives, the switch uses its forwarding information to decide where to send the frame.
 
-![Gigabit Ethernet switch](https://commons.wikimedia.org/wiki/Special:FilePath/Netgear_Gigabit_Switch_5-port.jpg)
+![Gigabit Ethernet switch](../images/network-switch-render.jpg)
 
-<small>Example of a compact Gigabit Ethernet switch. Source: [Wikimedia Commons — Netgear Gigabit Switch 5-port](https://commons.wikimedia.org/wiki/File:Netgear_Gigabit_Switch_5-port.jpg).</small>
+*Figure 5.6 — A 24-port network switch (realistic 3D render). Each cable goes to one device or wall socket; green lights show active links.*
 
 ## 7.4 Router — forwarding between IP networks
 
@@ -474,10 +474,6 @@ A network needs a medium through which signals travel. The source distinguishes 
 
 Twisted-pair Ethernet cable contains pairs of copper conductors twisted together. The twisting helps reduce electromagnetic interference and crosstalk.
 
-![Twisted-pair cable structure](https://commons.wikimedia.org/wiki/Special:FilePath/F-FTP_twisted_pair_cable_shielding.svg)
-
-<small>Illustration of twisted-pair cable construction and shielding. Source: [Wikimedia Commons — F-FTP twisted pair cable shielding](https://commons.wikimedia.org/wiki/File:F-FTP_twisted_pair_cable_shielding.svg).</small>
-
 Common cable categories in the source:
 - Cat5e;
 - Cat6;
@@ -495,9 +491,9 @@ Common use cases:
 
 Fiber-optic cable carries light pulses through glass or other optical material.
 
-![Optical fiber cable](https://commons.wikimedia.org/wiki/Special:FilePath/Optical_fiber_cable.jpg)
+![Optical fiber cable](../images/optical-fibre-render.jpg)
 
-<small>Optical fiber cable example. Source: [Wikimedia Commons — Optical fiber cable](https://commons.wikimedia.org/wiki/File:Optical_fiber_cable.jpg).</small>
+*Figure 5.7 — Optical fibre (realistic 3D render). Glass fibres as thin as a hair carry data as pulses of light.*
 
 The source distinguishes:
 - **Single-mode fiber**;
@@ -645,10 +641,6 @@ These addresses are used inside private networks and are not globally routed as 
 
 A common home-network example is that multiple private LAN devices share an external public IPv4 address when communicating with the Internet.
 
-![Bidirectional NAT diagram](https://commons.wikimedia.org/wiki/Special:FilePath/Bidirectional_NAT-en.svg)
-
-<small>Conceptual Network Address Translation illustration. Source: [Wikimedia Commons — Bidirectional NAT](https://commons.wikimedia.org/wiki/File:Bidirectional_NAT-en.svg).</small>
-
 ### 10.4 Subnet masks
 
 A **subnet mask** identifies which part of an IPv4 address represents the network prefix and which part identifies a host within that subnet.
@@ -728,9 +720,9 @@ The source describes the four-step process using the acronym **DORA**:
 3. Request
 4. Acknowledge
 
-![DHCP DORA exchange](https://commons.wikimedia.org/wiki/Special:FilePath/DHCP_session.svg)
+![DHCP DORA exchange](../images/dhcp-dora-and-arp.png)
 
-<small>Four-step DHCP exchange. Source: [Wikimedia Commons — DHCP session.svg](https://commons.wikimedia.org/wiki/File:DHCP_session.svg).</small>
+*Figure 5.8 — Left: DHCP's four-step DORA exchange (Discover, Offer, Request, Acknowledge). Right: ARP finding the MAC address that belongs to an IP address on the local network.*
 
 ### 11.1 DORA explained
 
@@ -788,10 +780,6 @@ Who has 192.168.1.20?
 
 The device using that IPv4 address responds with its MAC address.
 
-![ARP request and reply](https://commons.wikimedia.org/wiki/Special:FilePath/Protocol_ARP.svg)
-
-<small>ARP request and reply example. Source: [Wikimedia Commons — Protocol ARP.svg](https://commons.wikimedia.org/wiki/File:Protocol_ARP.svg).</small>
-
 ### 12.1 ARP sequence
 
 1. The sender checks whether it already knows the destination's MAC address.
@@ -838,9 +826,9 @@ The source describes a resolver consulting several levels of the DNS hierarchy:
 2. Top-Level Domain (TLD) servers, such as `.org`
 3. Authoritative name servers for the domain
 
-![Iterative DNS resolver](https://commons.wikimedia.org/wiki/Special:FilePath/Example_of_an_iterative_DNS_resolver.svg)
+![Iterative DNS resolver](../images/dns-lookup.png)
 
-<small>Illustration of an iterative DNS resolver query. Source: [Wikimedia Commons — Example of an iterative DNS resolver](https://commons.wikimedia.org/wiki/File:Example_of_an_iterative_DNS_resolver.svg).</small>
+*Figure 5.9 — The laptop asks its DNS resolver, which asks the root, .com and example.com name servers. DNS returns the IP address, never the web page itself.*
 
 ### 13.2 DNS does not download the website
 
@@ -1347,18 +1335,18 @@ A developer is comparing TCP and UDP for an application.
 
 ### Image credits
 
-| Illustration | Source |
-|---|---|
-| Network topologies | [Wikimedia Commons — Nettopoc.png](https://commons.wikimedia.org/wiki/File:Nettopoc.png) |
-| UDP encapsulation | [Wikimedia Commons — UDP encapsulation.svg](https://commons.wikimedia.org/wiki/File:UDP_encapsulation.svg) |
-| Client–server vs. P2P | [Wikimedia Commons — Client-server vs peer-to-peer](https://commons.wikimedia.org/wiki/File:Client-server_Vs_peer-to-peer_-_en.png) |
-| Home wireless gateway | [Wikimedia Commons — Netgear Nighthawk AC1900](https://commons.wikimedia.org/wiki/File:Netgear-Nighthawk-AC1900-WiFi-Router.jpg) |
-| Gigabit Ethernet switch | [Wikimedia Commons — Netgear Gigabit Switch 5-port](https://commons.wikimedia.org/wiki/File:Netgear_Gigabit_Switch_5-port.jpg) |
-| Twisted-pair cable | [Wikimedia Commons — F-FTP twisted pair cable shielding](https://commons.wikimedia.org/wiki/File:F-FTP_twisted_pair_cable_shielding.svg) |
-| Optical fiber | [Wikimedia Commons — Optical fiber cable](https://commons.wikimedia.org/wiki/File:Optical_fiber_cable.jpg) |
-| NAT | [Wikimedia Commons — Bidirectional NAT](https://commons.wikimedia.org/wiki/File:Bidirectional_NAT-en.svg) |
-| DHCP | [Wikimedia Commons — DHCP session](https://commons.wikimedia.org/wiki/File:DHCP_session.svg) |
-| ARP | [Wikimedia Commons — Protocol ARP](https://commons.wikimedia.org/wiki/File:Protocol_ARP.svg) |
-| DNS resolver | [Wikimedia Commons — Iterative DNS resolver](https://commons.wikimedia.org/wiki/File:Example_of_an_iterative_DNS_resolver.svg) |
+All images in this module are stored in [`content/images/`](../images/) and were made by Team Whoisosy for *The Chronicles of Lab 404*: watercolour illustrations, diagrams, terminal screenshots and realistic 3D renders made with the free software Blender. AI image tools assisted with some illustrations, as recorded in our project log. The 3D renders show what real hardware looks like, but they are models, not photographs of specific products. In Stage 2 this module hot-linked images from external websites; in Stage 3 they were replaced with our own files so that the module works offline and contains only material we may redistribute.
+
+| Figure | Shows | File |
+|---|---|---|
+| 5.1 | The Lab 404 classroom LAN. A print job (laptop → access point → switch → printer) stays in… | `classroom-lan.png` |
+| 5.2 | A home wireless router (realistic 3D render): a router, a small switch and a Wi-Fi access… | `home-router-render.jpg` |
+| 5.3 | Encapsulation as nesting dolls: the Ethernet/Wi-Fi frame wraps the IP packet, which wraps… | `encapsulation-layers.png` |
+| 5.4 | Left: network scales from PAN to WAN. Right: a star topology (every device connects to a c… | `network-scales-topologies.png` |
+| 5.5 | Inside one consumer "Wi-Fi router": (1) a wireless access point, (2) a small switch with L… | `inside-wifi-router.png` |
+| 5.6 | A 24-port network switch (realistic 3D render). Each cable goes to one device or wall sock… | `network-switch-render.jpg` |
+| 5.7 | Optical fibre (realistic 3D render). Glass fibres as thin as a hair carry data as pulses o… | `optical-fibre-render.jpg` |
+| 5.8 | Left: DHCP's four-step DORA exchange (Discover, Offer, Request, Acknowledge). Right: ARP f… | `dhcp-dora-and-arp.png` |
+| 5.9 | The laptop asks its DNS resolver, which asks the root, .com and example.com name servers… | `dns-lookup.png` |
 
 > **Final thought:** Networking is a coordinated process. Applications create data, protocols add the information needed for delivery, devices forward frames and packets, and transmission media carry signals between systems. Domain names, IP addresses, MAC addresses, DHCP, ARP, DNS, TCP, UDP, and HTTPS each solve a different part of the communication problem.

@@ -94,15 +94,10 @@ Then you press **Enter**. The browser eventually displays the requested page. Th
 
 The original lesson organizes this into eight stages. The stages below retain that learning structure while adding important details about modern web communication.
 
-<figure>
-  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/3-way-handshake.JPG" alt="TCP three-way handshake sequence" />
-  <figcaption><strong>Figure 1.</strong> TCP three-way handshake: SYN → SYN-ACK → ACK. Source: <a href="https://commons.wikimedia.org/wiki/File:3-way-handshake.JPG">Wikimedia Commons</a>.</figcaption>
-</figure>
+![TCP three-way handshake sequence](../images/tcp-tls-handshakes.png)
 
-<figure>
-  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/TLS_1.3_Handshake.png" alt="TLS 1.3 handshake sequence" />
-  <figcaption><strong>Figure 2.</strong> TLS 1.3 handshake. It establishes cryptographic parameters and authenticates the server according to the client's certificate-validation process. Source: <a href="https://commons.wikimedia.org/wiki/File:TLS_1.3_Handshake.png">Wikimedia Commons</a>.</figcaption>
-</figure>
+*Figure 6.1 — The TCP three-way handshake (SYN, SYN-ACK, ACK) followed by the TLS 1.3 handshake, then the encrypted request and response.*
+
 
 ## 2. The Eight Stages at a Glance
 
@@ -545,10 +540,9 @@ A firewall controls network traffic according to a security policy. Depending on
 
 A firewall can help enforce boundaries between systems with different trust levels.
 
-<figure>
-  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gateway_firewall.svg" alt="Firewall gateway between an internal network and an external network" />
-  <figcaption><strong>Figure 3.</strong> Conceptual gateway firewall between a local network and an external network. Source: <a href="https://commons.wikimedia.org/wiki/File:Gateway_firewall.svg">Wikimedia Commons</a>.</figcaption>
-</figure>
+![Firewall gateway between an internal network and an external network](../images/firewall-gatekeeper.jpg)
+
+*Figure 6.2 — A firewall as a gatekeeper between networks: it checks each parcel against its list, but a parcel wrapped as a gift can still contain a problem.*
 
 ### 12.1 A firewall is not an antivirus guarantee
 
@@ -1184,10 +1178,9 @@ Compare:
 | Did the page request CSS, JavaScript, images, or fonts? | |
 | What difference did you observe between the two sites? | |
 
-<figure>
-  <img src="https://developer.chrome.com/static/docs/devtools/network/reference/image/network-panel.png" alt="Chrome DevTools Network panel reference illustration" />
-  <figcaption><strong>Figure 4.</strong> The Chrome DevTools Network panel records requests and provides request details and timing views. See the <a href="https://developer.chrome.com/docs/devtools/network/reference/">official Network panel reference</a> for current screenshots and instructions.</figcaption>
-</figure>
+![Chrome DevTools Network panel reference illustration](../images/offline-timing-waterfall.png)
+
+*Figure 6.3 — Offline sample of a browser timing waterfall: DNS lookup, TCP connection, TLS handshake, request sent, waiting for the server (TTFB) and content download.*
 
 ---
 
@@ -1583,16 +1576,15 @@ The local LAN may still be functioning. Investigate the default gateway, router 
    https://developer.chrome.com/docs/devtools/network/  
    Recording and analyzing browser network activity.
 
-## Image credits
+### Image credits
 
-| Illustration | Source |
-|---|---|
-| TCP three-way handshake | [Wikimedia Commons — 3-way-handshake.JPG](https://commons.wikimedia.org/wiki/File:3-way-handshake.JPG) |
-| TLS 1.3 handshake | [Wikimedia Commons — TLS 1.3 Handshake.png](https://commons.wikimedia.org/wiki/File:TLS_1.3_Handshake.png) |
-| Gateway firewall | [Wikimedia Commons — Gateway_firewall.svg](https://commons.wikimedia.org/wiki/File:Gateway_firewall.svg) |
-| Browser Network panel reference | [Chrome for Developers — Network reference](https://developer.chrome.com/docs/devtools/network/reference/) |
+All images in this module are stored in [`content/images/`](../images/) and were made by Team Whoisosy for *The Chronicles of Lab 404*: watercolour illustrations, diagrams, terminal screenshots and realistic 3D renders made with the free software Blender. AI image tools assisted with some illustrations, as recorded in our project log. The 3D renders show what real hardware looks like, but they are models, not photographs of specific products. In Stage 2 this module hot-linked images from external websites; in Stage 3 they were replaced with our own files so that the module works offline and contains only material we may redistribute.
 
-*External images and official documentation require an Internet connection. Check each image's source page for its current license and attribution requirements before reusing it in a public publication.*
+| Figure | Shows | File |
+|---|---|---|
+| 6.1 | The TCP three-way handshake (SYN, SYN-ACK, ACK) followed by the TLS 1.3 handshake, then th… | `tcp-tls-handshakes.png` |
+| 6.2 | A firewall as a gatekeeper between networks: it checks each parcel against its list, but a… | `firewall-gatekeeper.jpg` |
+| 6.3 | Offline sample of a browser timing waterfall: DNS lookup, TCP connection, TLS handshake, r… | `offline-timing-waterfall.png` |
 
 ---
 

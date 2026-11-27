@@ -3,10 +3,6 @@
 
 > **The big idea:** A computer does not move directly from “off” to “ready.” It passes control through a sequence of hardware and software components. Later, when you open an application, the operating system creates a process, prepares its memory, schedules its threads, and coordinates input, processing, display, storage, and network activity.
 
-![UEFI boot process](https://commons.wikimedia.org/wiki/Special:FilePath/UEFI_boot_process.png)
-
-<small>Illustration of the UEFI startup process. Image: [Wikimedia Commons — UEFI boot process](https://commons.wikimedia.org/wiki/File:UEFI_boot_process.png). Consult the source page for attribution and licensing.</small>
-
 ---
 
 ## 🧭 Learning Roadmap
@@ -80,10 +76,6 @@ The answer is **firmware**.
 A small amount of non-volatile firmware is stored on the motherboard or system platform. The processor is designed to begin execution from a predefined reset location. Firmware performs the earliest initialization, makes enough hardware usable to locate a boot device, and transfers control to a bootloader. The bootloader then loads the operating-system kernel.
 
 This self-starting sequence is called **bootstrapping**, commonly shortened to **booting**.
-
-![UEFI boot sequence](https://commons.wikimedia.org/wiki/Special:FilePath/UEFI_boot_process.png)
-
-<small>The firmware initializes the platform and eventually transfers control to a bootloader and operating system. Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:UEFI_boot_process.png).</small>
 
 ### 1.2 The startup relay analogy
 
@@ -217,9 +209,9 @@ A system may communicate a hardware problem using:
 
 The meaning of a beep or LED pattern is manufacturer- and model-specific. Always consult the motherboard or laptop service manual before interpreting a code.
 
-![UEFI boot priority menu](https://commons.wikimedia.org/wiki/Special:FilePath/Lenovo_ThinkPad_T430_UEFI_BIOS_1.16_boot_order_menu.jpg)
+![UEFI boot priority menu](../images/uefi-setup-screen.jpg)
 
-<small>Example of a ThinkPad firmware boot-priority menu. It allows the user to configure the order in which bootable devices are considered. Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lenovo_ThinkPad_T430_UEFI_BIOS_1.16_boot_order_menu.jpg).</small>
+*Figure 3.1 — A UEFI firmware setup screen (recreated by Team Whoisosy): the boot priority list tells the firmware which device to try first; Secure Boot is enabled.*
 
 ---
 
@@ -357,10 +349,6 @@ Linux boot paths often involve a bootloader loading the kernel image and an **in
 
 macOS uses Apple-specific boot components and platform security mechanisms. Its startup flow differs across Intel-based Macs and Apple silicon systems.
 
-![Illustrated Linux boot process](https://prepcity.io/library-images/linux-boot-process-illustrated.png)
-
-<small>Illustration of a Linux boot path from firmware and bootloader through kernel, root file-system mounting, system initialization, and login. This is one Linux-oriented example; other operating systems and distributions differ. Image: [PrepCity — Linux Boot Process Illustrated](https://www.prepcity.io/library/linux-boot-process-illustrated).</small>
-
 ### 7.3 Device drivers
 
 A **device driver** is software that allows the operating system to communicate with a hardware device or controller.
@@ -444,10 +432,6 @@ After authentication, the OS creates or activates a user session and starts sess
 **Secure Boot** is a UEFI security feature designed to help ensure that only trusted, authorized boot software is allowed to execute during the early boot process.
 
 It uses cryptographic signatures, certificates, and firmware-maintained databases to verify boot applications.
-
-![UEFI Secure Boot settings](https://commons.wikimedia.org/wiki/Special:FilePath/InsydeH20_UEFI_security_custom_Secure_Boot_screenshot.jpg)
-
-<small>Example of a firmware Secure Boot configuration screen. Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:InsydeH20_UEFI_security_custom_Secure_Boot_screenshot.jpg).</small>
 
 ### 9.2 The Secure Boot key databases
 
@@ -545,10 +529,6 @@ sequenceDiagram
     Boot-->>PC: Boot environment data
     PC->>PC: Launch installer or operating system
 ```
-
-![PXE network boot sequence](https://matchbox.psdn.io/img/pxelinux.png)
-
-<small>Example PXE sequence showing the client, DHCP service, and TFTP server exchanging configuration and boot files. Image: [Matchbox network booting guide](https://matchbox.psdn.io/network-booting/).</small>
 
 PXE is useful in:
 - enterprise desktop deployment;
@@ -652,10 +632,6 @@ When you open the application, the operating system:
 6. creates an initial thread;
 7. schedules that thread on a CPU;
 8. coordinates libraries, devices, windows, and user input.
-
-![Linux 64-bit virtual memory layout](https://commons.wikimedia.org/wiki/Special:FilePath/Linux_Virtual_Memory_Layout_64bit.svg)
-
-<small>Illustrative 64-bit Linux process virtual-memory layout. Actual address-space layouts vary by architecture, kernel, process, and security configuration. Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Linux_Virtual_Memory_Layout_64bit.svg).</small>
 
 ### 12.2 The six-stage application lifecycle
 
@@ -853,9 +829,9 @@ flowchart TB
 
 This is not a universal physical arrangement. Address-space direction, region placement, and layout vary across platforms and security configurations.
 
-![Typical user-space process memory layout](https://cs465.zappala.org/_astro/figure-6.3.CNAbVV4f_2qvkKv.webp)
+![Typical user-space process memory layout](../images/process-in-ram.png)
 
-<small>Illustrative process layout showing code, data, heap, and stack regions. Actual placement and growth directions depend on the architecture and operating system. Image: [CS 465 — Introduction to Security and Privacy](https://cs465.zappala.org/winter2025/notes/stack-overflows/).</small>
+*Figure 3.2 — A process in RAM. Your unsaved text lives in the heap, which is volatile; only an explicit save writes it to the SSD.*
 
 ---
 
@@ -1579,15 +1555,11 @@ mindmap
 
 ### Image credits
 
-| Image | Source |
-|---|---|
-| UEFI boot process | [Wikimedia Commons — UEFI boot process](https://commons.wikimedia.org/wiki/File:UEFI_boot_process.png) |
-| ThinkPad UEFI boot-order menu | [Wikimedia Commons — Lenovo ThinkPad T430 boot order](https://commons.wikimedia.org/wiki/File:Lenovo_ThinkPad_T430_UEFI_BIOS_1.16_boot_order_menu.jpg) |
-| UEFI Secure Boot settings | [Wikimedia Commons — InsydeH2O Secure Boot screen](https://commons.wikimedia.org/wiki/File:InsydeH20_UEFI_security_custom_Secure_Boot_screenshot.jpg) |
-| Linux 64-bit virtual memory layout | [Wikimedia Commons — Linux Virtual Memory Layout](https://commons.wikimedia.org/wiki/File:Linux_Virtual_Memory_Layout_64bit.svg) |
-| SPI flash chip on a circuit board | [Electrical Engineering Stack Exchange — SPI flash device](https://electronics.stackexchange.com/questions/348847/clip-type-for-in-system-programming-soic8-vs-dip8) |
-| PXE network boot sequence | [Matchbox — Network booting guide](https://matchbox.psdn.io/network-booting/) |
-| Linux boot process illustration | [PrepCity — Linux Boot Process Illustrated](https://www.prepcity.io/library/linux-boot-process-illustrated) |
-| User-space process memory layout | [CS 465 — Introduction to Security and Privacy](https://cs465.zappala.org/winter2025/notes/stack-overflows/) |
+All images in this module are stored in [`content/images/`](../images/) and were made by Team Whoisosy for *The Chronicles of Lab 404*: watercolour illustrations, diagrams, terminal screenshots and realistic 3D renders made with the free software Blender. AI image tools assisted with some illustrations, as recorded in our project log. The 3D renders show what real hardware looks like, but they are models, not photographs of specific products. In Stage 2 this module hot-linked images from external websites; in Stage 3 they were replaced with our own files so that the module works offline and contains only material we may redistribute.
+
+| Figure | Shows | File |
+|---|---|---|
+| 3.1 | A UEFI firmware setup screen (recreated by Team Whoisosy): the boot priority list tells th… | `uefi-setup-screen.jpg` |
+| 3.2 | A process in RAM. Your unsaved text lives in the heap, which is volatile; only an explicit… | `process-in-ram.png` |
 
 > **Final thought:** A computer's startup process is a carefully ordered handoff from hardware to firmware, from firmware to a bootloader, and from the bootloader to the operating-system kernel. Application execution follows the same systems principle: the OS prepares resources, schedules threads, and coordinates devices. Once you understand these handoffs, startup errors and application problems become much easier to diagnose logically.
