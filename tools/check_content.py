@@ -7,13 +7,14 @@ Checks every Markdown file in content/ (and README.md) for:
   4. gaps or jumps in section numbers (## 1., ## 2., ...) inside each module
   5. topic numbers 1-21 appearing once each, in order, across Modules 01-08
   6. figure numbers (Figure M.1, M.2, ...) in order inside each module
-  7. placeholder text (TODO, TBD, lorem ipsum, "coming soon", unfinished image notes)
+  7. every topic has a Lab 404 story block and a checkpoint; every module has an answer key
+  8. placeholder text (TODO, TBD, lorem ipsum, "coming soon", unfinished image notes)
 Exit code 0 = all checks passed.
 """
 import re, os, sys, glob, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-files = sorted(glob.glob(os.path.join(ROOT, 'content', '**', '*.md'), recursive=True)) + [os.path.join(ROOT, 'README.md')]
+files = sorted(glob.glob(os.path.join(ROOT, 'content', '**', '*.md'), recursive=True)) + [os.path.join(ROOT, 'README.md'), os.path.join(ROOT, 'activities', 'README.md')] + sorted(glob.glob(os.path.join(ROOT, 'docs', '*.md')))
 problems = []
 
 def strip_code(text):
@@ -74,6 +75,13 @@ for f in modules:
     figs = re.findall(r'^\*Figure (\d+)\.(\d+) — ', text, re.M)
     if any(int(a) != mod for a, _ in figs) or [int(b) for _, b in figs] != list(range(1, len(figs) + 1)):
         problems.append(f'{rel}: figure numbers out of order: {figs}')
+    cases = len(re.findall(r'^> 🧪 \*\*Lab 404 Case File', text, re.M))
+    checks = len(re.findall(r'^### ✋ Checkpoint — Topic', text, re.M))
+    ntop = len(re.findall(r'^# .*?Topic (\d+)\s*[:—]', text, re.M))
+    if not (cases == checks == ntop):
+        problems.append(f'{rel}: {ntop} topics but {cases} story blocks and {checks} checkpoints')
+    if 'Answer Key — Module' not in text:
+        problems.append(f'{rel}: no answer key')
 if topics != list(range(1, 22)):
     problems.append(f'topic numbers across modules are {topics}, expected 1-21')
 
