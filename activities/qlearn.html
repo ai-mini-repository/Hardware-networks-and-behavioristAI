@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lab 404 · Q-learning maze (offline demo)</title>
+<style>
+body{margin:0;font-family:Calibri,Arial,sans-serif;background:#fffdf7;color:#2b2220}
+header{background:#1f2a4a;color:#fff;padding:14px 24px;font-size:26px;font-weight:700}header span{color:#ff8a7a}
+main{display:flex;gap:24px;padding:20px 24px;flex-wrap:wrap}
+#grid{display:grid;grid-template-columns:repeat(5,96px);gap:6px}
+.c{width:96px;height:96px;border:3px solid #2b2220;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#e9eef6;font:700 18px Consolas,monospace;position:relative}
+.c .a{font-size:30px;color:#6b4fa3}.c.w{background:#5b6475;color:#fff}.c.x{background:#5cc48c}.c.b::after{content:'🤖';position:absolute;font-size:40px}
+.panel{max-width:440px}.card{background:#fff;border:3px solid #2b2220;border-radius:16px;box-shadow:4px 4px 0 rgba(43,34,32,.35);padding:14px 18px;margin-bottom:14px}
+button{font:700 20px Calibri,Arial;border:3px solid #2b2220;border-radius:12px;padding:8px 16px;margin:4px 4px 0 0;cursor:pointer;background:#ffd34d}
+#ep{font:700 40px Calibri;color:#e2574c} label{font-size:18px}
+</style></head><body>
+<header>Lab 404 · <span>Q-learning maze</span> — offline demo · exit +10 · wall −2 · step −0.1</header>
+<main><div id="grid"></div>
+<div class="panel"><div class="card"><div>Episode</div><div id="ep">0</div><div id="msg" style="font-size:20px">All Q-values start at 0.</div></div>
+<div class="card"><button onclick="episode(true)">Play 1 episode ▶</button><button onclick="many(10)">+10 episodes</button><button onclick="many(100)">+100</button><button style="background:#fff" onclick="reset()">Reset</button>
+<p><label>α (learning rate) <input id="al" type="number" step="0.1" value="0.5" style="width:60px"></label> &nbsp; <label>γ <input id="ga" type="number" step="0.1" value="0.9" style="width:60px"></label> &nbsp; <label>ε <input id="ep2" type="number" step="0.05" value="0.1" style="width:60px"></label></p>
+<p style="font-size:18px">Q ← Q + α · ( r + γ · best next Q − Q ). Each square shows its best Q-value and the action it now prefers.</p></div></div></main>
+<script>
+const G=5,W=new Set(['1,1','2,3','3,1']),X='0,4',S='4,0',A={'↑':[-1,0],'↓':[1,0],'←':[0,-1],'→':[0,1]};let Q,epn,bot,seed;
+function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+function reset(){Q={};for(let r=0;r<G;r++)for(let c=0;c<G;c++)for(const a in A)Q[r+','+c+a]=0;epn=0;bot=S;seed=404;draw();document.getElementById('msg').textContent='All Q-values start at 0.';}
+function best(s){return Math.max(...Object.keys(A).map(a=>Q[s+a]));}
+function act(s){const e=+document.getElementById('ep2').value;if(rnd()<e)return Object.keys(A)[Math.floor(rnd()*4)];let b=null,bv=-1e9;for(const a in A){const v=Q[s+a]+rnd()*1e-6;if(v>bv){bv=v;b=a;}}return b;}
+function stepEnv(s,a){const[r,c]=s.split(',').map(Number),[dr,dc]=A[a],n=(r+dr)+','+(c+dc);if(r+dr<0||r+dr>=G||c+dc<0||c+dc>=G||W.has(n))return[s,-2,false];if(n===X)return[n,10,true];return[n,-0.1,false];}
+function episode(show){const al=+document.getElementById('al').value,ga=+document.getElementById('ga').value;let s=S,steps=0;
+ for(let t=0;t<200;t++){const a=act(s),[n,r,d]=stepEnv(s,a);Q[s+a]+=al*(r+(d?0:ga*best(n))-Q[s+a]);s=n;steps++;if(d)break;}
+ epn++;bot=S;if(show){document.getElementById('msg').textContent=`Reached the exit in ${steps} steps.`;draw();}}
+function many(n){for(let i=0;i<n;i++)episode(false);document.getElementById('msg').textContent='Value has flowed backwards from the exit.';draw();}
+function draw(){const g=document.getElementById('grid');g.innerHTML='';document.getElementById('ep').textContent=epn;
+ for(let r=0;r<G;r++)for(let c=0;c<G;c++){const k=r+','+c,d=document.createElement('div');d.className='c';
+  if(W.has(k)){d.className+=' w';d.textContent='WALL';}else if(k===X){d.className+=' x';d.textContent='EXIT +10';}
+  else{const v=best(k);let ba='';if(v!==0){ba=Object.keys(A).reduce((p,a)=>Q[k+a]>Q[k+p]?a:p,'↑');}d.innerHTML=`<span class="a">${ba}</span><span>${v.toFixed(2)}</span>`;if(k===bot&&epn===0)d.className+=' b';}
+  g.appendChild(d);}}
+reset();
+</script></body></html>
